@@ -26,9 +26,10 @@ export const PRODUCT_SCHEMA = {
   required: ["name", "price"],
 };
 
-// Stores such as Khaadi pick currency by visitor location and served USD by default.
-// Olostep has no "PK" location; "SG" gets the PKR store.
-export const SCRAPE_COUNTRY = "SG";
+// Olostep's proxy locations. Stores such as Khaadi pick currency by visitor location, so scrape from the
+// brand's own country when Olostep has it. It has no "PK"; "SG" got Khaadi's PKR store.
+const LOCATIONS = ["IT", "US", "CA", "IN", "RU", "GB", "JP", "MX", "AU", "ID", "UA", "MY", "PH", "SG", "KR", "TW", "TH"];
+export const scrapeLocation = (country: string) => (LOCATIONS.includes(country) ? country : "SG");
 
 export const PRODUCT_PROMPT =
   "Extract the main product on this page. price is the regular price as a plain number. " +

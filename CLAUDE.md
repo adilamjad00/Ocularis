@@ -23,7 +23,8 @@ Run test, typecheck and build before handing work back. A dev server is usually 
 - **The public site must never spend credits.** `/api/run` calls Olostep only when `LIVE_SCAN=1`; keep it unset on deploys, and import `calls.ts` there only dynamically.
 - **No keys in git.** Keys live in `.env` (ignored). `.env.example` lists names only.
 - **Cache plain data only.** SDK result objects hold the client and its API key; copy the fields you need before returning them from `metered()`.
-- Tests must not import `src/lib/olostep.ts` (directly or through `calls.ts`, `scout.ts`, `advise.ts`): the SDK throws at import without a key. Keep logic in pure modules (`catalog.ts`, `brief.ts`, `rivals.ts`, `product.ts`) and test those.
+- Tests must not import `src/lib/olostep.ts` (directly or through `calls.ts`, `scout.ts`, `advise.ts`): the SDK throws at import without a key. Keep logic in pure modules (`catalog.ts`, `brief.ts`, `rivals.ts`, `product.ts`, `ask.ts`) and test those.
+- Brand ids from requests and arguments go through `isBrandId()` in `src/lib/brands.ts` before they touch a path.
 
 ## Olostep gotchas found the hard way
 
@@ -37,6 +38,7 @@ Run test, typecheck and build before handing work back. A dev server is usually 
 
 ## Groq gotchas
 
+- Segmenting a new brand: one call proposes the segment names, then every product type is assigned from that list as an enum. Free-form names per batch drifted ("liner" vs "lip liner") and dropped eyeshadow.
 - Free tier: **8,000 tokens per minute**. Keep `maxOutputTokens` small, use `reasoningEffort: "low"` for simple labelling, and allow retries so the SDK waits out the limit.
 - Given a long list, the model **silently skips items**. Label in batches of 20 and ask again for missing ids.
 - Strict structured output rejects the whole response if one enum value is off. Give every enum an escape value (`other`, `none`) and filter in code.
@@ -51,11 +53,12 @@ src/lib/        olostep.ts (client + cache), calls.ts (all Olostep calls),
                 brief.ts (facts + grounding), advise.ts (Groq),
                 scout.ts / rivals.ts (onboarding + rival discovery), product.ts,
                 pains.ts (complaint snippets + themes),
-                run.ts (load snapshots, make a brief; shared by script and API), csv.ts
-src/app/        page.tsx renders data/brief.json; run-now.tsx is the "Run now" button
-src/app/api/    run/ streams a run as NDJSON; prices/ serves the CSV
-data/           brief.json, pains.json, stores.json and snapshots/ are committed (the demo reads them);
-                cache/ and gate-report.json are ignored
+                run.ts (load snapshots, make a brief; shared by script and API), csv.ts,
+                brands.ts (per-brand folders, ids), ask.ts (agent tools, pure) + agent.ts (tool loop)
+src/app/        page.tsx renders a brand's brief (?brand=id); run-now.tsx is "Run now"; ask-nazar.tsx is the chat
+src/app/api/    run/ streams a run; ask/ streams the agent's tool calls and answer; prices/ serves the CSV
+data/brands/    one folder per brand (brand, stores, segments, snapshots, pains, brief), committed: the demo reads them
+data/           cache/ and gate-report.json are ignored
 docs/           architecture, progress, plan, demo runbook
 ```
 

@@ -1,36 +1,46 @@
 # Architecture
 
-Nazar is a batch pipeline, not a long-running agent. Scripts read the web through Olostep, save plain JSON to `data/`, and a Next.js page renders the result. A model is used in two places only, both behind validation: wording the brief's actions, and (in onboarding) reading a brand profile.
+Nazar is a batch pipeline plus a question-answering agent. Scripts read the web through Olostep and save plain JSON to `data/brands/<id>/`, one folder per brand; a Next.js page renders each brand's brief. A model is used only behind validation: wording the brief's actions, labelling complaints, building segments for a new category, reading a brand profile in onboarding, and answering questions with read-only tools.
 
 ```
              Olostep                          plain code                    Groq
  ┌──────────────────────────┐   ┌───────────────────────────────┐   ┌────────────────┐
  │ scout: Scrape+llm_extract│   │                               │   │                │
  │        Answers (rivals)  │   │ catalog.ts                    │   │ advise.ts      │
- │ scan:  Scrape of each    │──▶│  parseFeed → segments, prices │──▶│  picks + words │──▶ data/brief.json ──▶ page.tsx
+ │ scan:  Scrape of each    │──▶│  parseFeed → segments, prices │──▶│  picks + words │──▶ brief.json ──▶ page.tsx
  │        /products.json    │   │  pricePosition, diff          │   │  3 actions     │
  └──────────────────────────┘   │ brief.ts                      │   └───────┬────────┘
               │                 │  buildFacts (numbers + links) │◀── ground() rejects
               ▼                 └───────────────────────────────┘    bad drafts
-     data/cache/ (every call)   data/snapshots/<time>.json
+     data/cache/ (every call)   data/brands/<id>/snapshots/<time>.json
 ```
 
 ## Stages
 
 | Stage | Entry | Olostep call | Output |
 |---|---|---|---|
-| Onboard | `npm run scout` | Scrape with `llm_extract` on the brand URL (10) | `Profile`: name, categories, audience |
-| Rivals | `npm run scout` | Answers with `json_format` (20) | 5 to 8 `Rival`s, `NOT_FOUND` kept as null |
-| Catalog | `npm run scan` | Scrape of `<store>/products.json?limit=250&country=PK` (1 each) | `data/snapshots/<ISO time>.json` |
+| Onboard | `npm run scout` | Scrape with `llm_extract` on the brand URL, from the brand's country (10) | `brand.json`: name, country, currency, market, segment mode |
+| Rivals | `npm run scout` | Answers with `json_format` (20) | `stores.json`: 5 to 8 rivals, plus owner `--add`/`--drop` |
+| Catalog | `npm run scan -- <id>` | Scrape of `<store>/products.json?limit=250&country=<CC>` (1 each) | `snapshots/<ISO time>.json` |
+| Segments | `npm run scan` (type mode, new types only) | none (Groq) | `segments.json`: product type → segment |
+| Complaints | `npm run radar -- <id>` | Search with page text (~20 per query) | `pains.json` |
 | Compare | `npm run scan` / `brief` | none | price position table, change list |
-| Brief | `npm run brief` | none (Groq) | `data/brief.json` |
-| Show | `npm run dev` | none | `/` page |
+| Brief | `npm run brief -- <id>` | none (Groq) | `brief.json` |
+| Show | `npm run dev` | none | `/?brand=<id>` |
 
-Scout saves the brand and its rivals to `data/stores.json`; the scan reads it. A store with no product feed is marked `feed: false` after one try and skipped afterwards.
+All paths above are inside `data/brands/<id>/`. A store with no product feed is marked `feed: false` after one try and skipped afterwards.
+
+## Segments
+
+Limelight uses fashion rules on product titles (`segmentOf`, mode `titles`). Any other brand uses mode `types`: the model proposes 8 to 12 segment names from the commonest product types, then assigns every type from that list only (an enum with `other`). `cleanSegments` keeps the 10 names covering the most products, and known types keep their segment between scans so prices stay comparable. A product whose type says nothing ("Bundle", a collection name) takes the one segment its title names, if any.
+
+## Ask Nazar
+
+`POST /api/ask` with `{ brand, question }` (3 to 300 characters) streams NDJSON: one `tool` event per call, then `answer` or `error`. `agent.ts` runs a Groq tool loop, capped at 6 steps, over five read-only tools in `ask.ts`: store overview, price gaps, product search, complaints, and changes. Tools read the saved snapshot and complaints only, never Olostep, and return small objects to stay inside Groq's token limit. `unsupportedNumbers` checks that every figure in the answer appears in a tool result or the question; if not, the agent tries once more and the page flags what it couldn't check. Links shown under an answer are only https URLs that tools returned. One question every 5 seconds per server.
 
 ## Live run
 
-`POST /api/run` streams NDJSON events (`step`, then `done` with the brief, or `error`). The page's "Run now" button shows them as a trace. Steps: read stores, compare with the previous scan, gather complaints, write actions. With `LIVE_SCAN=1` the first step reads each store's feed (cached per hour, so about 8 credits an hour at most); otherwise it replays the newest snapshot and spends nothing. The run never writes files, so it works on a read-only deploy. One run every 10 seconds at most. `src/lib/run.ts` holds the logic shared with `npm run brief`.
+`POST /api/run?brand=<id>` streams NDJSON events (`step`, then `done` with the brief, or `error`). The page's "Run now" button shows them as a trace. Steps: read stores, compare with the previous scan, gather complaints, write actions. With `LIVE_SCAN=1` the first step reads each store's feed (cached per hour, so about 8 credits an hour at most); otherwise it replays the newest snapshot and spends nothing. The run never writes files, so it works on a read-only deploy. One run every 10 seconds at most. `src/lib/run.ts` holds the logic shared with `npm run brief`.
 
 ## Modules (`src/lib`)
 
@@ -39,11 +49,14 @@ Scout saves the brand and its rivals to `data/stores.json`; the scan reads it. A
 | `olostep.ts` | One SDK client (60 s timeout, 1 retry) and `metered()`, a disk cache keyed by call name and args | yes |
 | `calls.ts` | Every Olostep call: `mapSite`, `extractJson`, `answer`, `fetchFeed`. Records documented credit cost | yes |
 | `product.ts` | Product schema for `llm_extract`, `parseJson`, `parseProduct`, `isProductUrl`, `SCRAPE_COUNTRY` | no |
-| `catalog.ts` | `parseFeed`, `segmentOf`, `summarize`, `pricePosition`, `diff`, `median` | no |
+| `brands.ts` | Per-brand folders: `isBrandId`, `loadBrand`, `listBrands`, read and write JSON | no (disk) |
+| `catalog.ts` | `parseFeed`, `segmentOf`, `productTypes`, `cleanSegments`, `applySegments`, `summarize`, `pricePosition`, `diff`, `median` | no |
 | `rivals.ts` | `parseRivals`: cleans the Answers output (drops self, repeats, `NOT_FOUND`) | no |
 | `scout.ts` | `onboard`, `findRivals` | yes |
 | `brief.ts` | `buildFacts` (all figures and source links), `ground` (validates model drafts), `Brief` type | no |
-| `advise.ts` | Groq call with structured output, up to two attempts | yes (Groq) |
+| `advise.ts` | Groq calls with structured output: actions, complaint labels, segments | yes (Groq) |
+| `ask.ts` | The agent's tools and answer checks, pure | no |
+| `agent.ts` | The tool loop behind "Ask Nazar" | yes (Groq) |
 
 Pure modules have unit tests next to them (`*.test.ts`). Modules that import the Olostep client can't be imported by tests, because the SDK throws without a key.
 
@@ -65,11 +78,13 @@ This stops invented numbers. It does not judge whether advice is sensible, so a 
 
 | Path | In git | Contents |
 |---|---|---|
-| `data/snapshots/*.json` | yes | `{ takenAt, stores: Store[] }`, about 200 KB each |
-| `data/brief.json` | yes | the `Brief` the page renders |
+| `data/brands/<id>/brand.json` | yes | name, URL, country, currency, market, segment mode |
+| `data/brands/<id>/stores.json` | yes | the watch list, with `feed` flags and who added each store |
+| `data/brands/<id>/segments.json` | yes | product type → segment (type mode only) |
+| `data/brands/<id>/snapshots/*.json` | yes | `{ takenAt, stores: Store[] }`, 200 to 650 KB each |
+| `data/brands/<id>/pains.json` | yes | complaint themes from the radar |
+| `data/brands/<id>/brief.json` | yes | the `Brief` the page renders |
 | `data/cache/*.json` | no | raw cached Olostep results |
-| `data/stores.json` | yes | the watch list from scout, with `feed` flags |
-| `data/pains.json` | yes | complaint themes from the radar |
 | `data/gate-report.json` | no | gate output |
 
-The page is statically rendered at build time from `data/brief.json`, so a deploy needs no API keys. Rebuild after writing a new brief.
+The page renders on request from the saved briefs (it reads `?brand=`), so it needs no API keys to show. "Run now" and "Ask Nazar" need the Groq key.

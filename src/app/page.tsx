@@ -1,41 +1,66 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
-import type { Brief } from "../lib/brief";
+import { DEFAULT_BRAND, isBrandId, listBrands } from "../lib/brands";
 import { brandName } from "../lib/pains";
+import { loadBrief } from "../lib/run";
+import { AskNazar } from "./ask-nazar";
 import { RunNow } from "./run-now";
-
-async function latestBrief(): Promise<Brief | null> {
-  try {
-    return JSON.parse(await readFile(path.join(process.cwd(), "data", "brief.json"), "utf8"));
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
-    throw error;
-  }
-}
 
 const when = (iso: string) =>
   new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Karachi" }).format(
     new Date(iso),
   ) + " PKT";
 
-const num = (n: number) => Math.round(n).toLocaleString("en-US");
+// Whole units for prices in the thousands (PKR), cents below that (USD).
+const num = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: n >= 1000 ? 0 : 2 });
 
-// Store ids are lowercase hostnames.
-const title = (name: string) => name.charAt(0).toUpperCase() + name.slice(1);
+// Starter questions built from the brief, so they always have an answer in the data.
+function examplesFor(brief: NonNullable<Awaited<ReturnType<typeof loadBrief>>>) {
+  const above = brief.position.find((p) => p.gapPct > 0);
+  const below = brief.position.find((p) => p.gapPct < 0);
+  return [
+    above ? `Why are we pricier on ${above.segment}?` : "Where are we priced above our rivals?",
+    below ? `Who discounts ${below.segment} the most?` : "Which rival discounts the most?",
+    "What do customers complain about most?",
+  ];
+}
 
-export default async function Home() {
-  const brief = await latestBrief();
+export default async function Home({ searchParams }: { searchParams: Promise<{ brand?: string | string[] }> }) {
+  const brands = await listBrands();
+  const asked = (await searchParams).brand;
+  // Only a brand with a saved folder is read; anything else shows the default.
+  const current = brands.find((b) => b.id === asked && isBrandId(asked)) ?? brands.find((b) => b.id === DEFAULT_BRAND) ?? brands[0];
+  const brief = current ? await loadBrief(current.id) : null;
+  const currency = brief?.currency ?? current?.currency ?? "PKR";
+  const nameOf = (id: string) => (id === current?.id ? current.name : brandName(id));
 
   return (
     <main className="mx-auto max-w-3xl px-5 py-10 sm:py-16">
       <header>
         <p className="text-sm font-medium text-amber-400">Nazar</p>
         <h1 className="mt-1 text-3xl font-semibold text-balance">
-          {brief ? `Morning brief for ${title(brief.brand)}` : "Your market, watched overnight."}
+          {brief ? `Morning brief for ${current!.name}` : "Your market, watched overnight."}
         </h1>
+        {brands.length > 1 && (
+          <nav aria-label="Brands" className="mt-4 flex flex-wrap gap-2 text-sm">
+            {brands.map((b) => (
+              <a
+                key={b.id}
+                href={b.id === DEFAULT_BRAND ? "/" : `/?brand=${b.id}`}
+                aria-current={b.id === current?.id ? "page" : undefined}
+                className={
+                  b.id === current?.id
+                    ? "rounded-full bg-amber-400 px-3 py-1 font-medium text-stone-950"
+                    : "rounded-full border border-stone-700 px-3 py-1 text-stone-300 hover:border-stone-500"
+                }
+              >
+                {b.name} <span className="opacity-70">· {b.market}</span>
+              </a>
+            ))}
+          </nav>
+        )}
         {brief && (
           <p className="mt-2 text-sm text-stone-400">
-            Store data read {when(brief.snapshotAt)} from {brief.stores.length} online stores.{" "}
+            {current!.market} · prices in {currency}. Store data read {when(brief.snapshotAt)} from {brief.stores.length} online
+            stores.{" "}
             {brief.previousAt ? `Compared with ${when(brief.previousAt)}.` : "First scan, so no changes to compare yet."}
           </p>
         )}
@@ -48,7 +73,9 @@ export default async function Home() {
         </p>
       ) : (
         <>
-          <RunNow />
+          <AskNazar brand={current!.id} examples={examplesFor(brief)} />
+
+          <RunNow brand={current!.id} />
 
           <section className="mt-10" aria-labelledby="actions">
             <h2 id="actions" className="text-lg font-semibold">
@@ -93,8 +120,9 @@ export default async function Home() {
               Price position
             </h2>
             <p className="mt-1 text-sm text-stone-400">
-              Median in-stock price in PKR, from each store's newest 250 listings. Some rivals are premium labels.{" "}
-              <a href="/api/prices" className="text-amber-300 underline">
+              Median in-stock price in {currency}, from each store's newest 250 listings, grouped into comparable
+              segments. Some rivals are premium labels.{" "}
+              <a href={`/api/prices?brand=${current!.id}`} className="text-amber-300 underline">
                 Download CSV
               </a>
             </p>
@@ -103,7 +131,7 @@ export default async function Home() {
                 <thead className="text-left text-stone-400">
                   <tr className="border-b border-stone-800">
                     <th className="py-2 font-medium">Segment</th>
-                    <th className="py-2 text-right font-medium">{title(brief.brand)}</th>
+                    <th className="py-2 text-right font-medium">{current!.name}</th>
                     <th className="py-2 text-right font-medium">Rivals</th>
                     <th className="py-2 text-right font-medium">Gap</th>
                   </tr>
@@ -138,7 +166,7 @@ export default async function Home() {
                   <li key={`${t.brand}-${t.category}`} className="rounded-lg border border-stone-800 p-3">
                     <details>
                       <summary className="cursor-pointer">
-                        <span className="font-medium">{brandName(t.brand)}</span>: {t.category}
+                        <span className="font-medium">{nameOf(t.brand)}</span>: {t.category}
                         <span className="text-stone-400">
                           {" "}
                           · {t.count} complaints on {t.pages} {t.pages === 1 ? "page" : "pages"}
@@ -178,7 +206,7 @@ export default async function Home() {
                 <tbody>
                   {brief.stores.map((s) => (
                     <tr key={s.name} className="border-b border-stone-900">
-                      <td className="py-2">{title(s.name)}</td>
+                      <td className="py-2">{nameOf(s.name)}</td>
                       <td className="py-2 text-right">{s.products}</td>
                       <td className="py-2 text-right">{s.onSale}</td>
                       <td className="py-2 text-right">{s.soldOut}</td>

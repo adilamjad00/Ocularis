@@ -1,6 +1,6 @@
-import { readdir, readFile } from "node:fs/promises";
-import path from "node:path";
+import { readdir } from "node:fs/promises";
 import { advise } from "./advise";
+import { brandPath, readBrandJson, type Brand } from "./brands";
 import { buildFacts, type Brief } from "./brief";
 import { diff, pricePosition, summarize, type Store, type WatchList } from "./catalog";
 import type { Theme } from "./pains";
@@ -8,35 +8,32 @@ import type { Theme } from "./pains";
 export type Snapshot = { takenAt: string; stores: Store[] };
 export type Pains = { themes: Theme[]; credits: number };
 
-const DATA = path.join(process.cwd(), "data");
+export const loadPains = (brand: string) => readBrandJson<Pains>(brand, "pains.json");
+export const loadWatchList = (brand: string) => readBrandJson<WatchList>(brand, "stores.json");
+export const loadBrief = (brand: string) => readBrandJson<Brief>(brand, "brief.json");
 
-async function readJson<T>(file: string): Promise<T | null> {
+async function snapshotFiles(brand: string): Promise<string[]> {
   try {
-    return JSON.parse(await readFile(path.join(DATA, file), "utf8"));
+    return (await readdir(brandPath(brand, "snapshots"))).filter((f) => f.endsWith(".json")).sort().reverse();
   } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
     throw error;
   }
 }
 
-export const loadPains = () => readJson<Pains>("pains.json");
-export const loadWatchList = () => readJson<WatchList>("stores.json");
-
 // The newest snapshot, and one at least 6 hours older when there is one, so changes mean "overnight".
-export async function loadSnapshots(): Promise<{ now: Snapshot; previous: Snapshot | null }> {
-  const files = (await readdir(path.join(DATA, "snapshots"))).filter((f) => f.endsWith(".json")).sort().reverse();
-  const [latest, ...older] = files;
-  if (!latest) throw new Error('No snapshot yet. Run "npm run scan" first.');
-  const now = (await readJson<Snapshot>(`snapshots/${latest}`))!;
-  return { now, previous: await previousTo(now, older) };
+export async function loadSnapshots(brand: string): Promise<{ now: Snapshot; previous: Snapshot | null }> {
+  const [latest, ...older] = await snapshotFiles(brand);
+  if (!latest) throw new Error(`No snapshot yet. Run "npm run scan -- ${brand}" first.`);
+  const now = (await readBrandJson<Snapshot>(brand, "snapshots", latest))!;
+  return { now, previous: await previousTo(brand, now, older) };
 }
 
-export async function previousTo(now: Snapshot, olderFiles?: string[]): Promise<Snapshot | null> {
-  const files =
-    olderFiles ?? (await readdir(path.join(DATA, "snapshots"))).filter((f) => f.endsWith(".json")).sort().reverse();
+export async function previousTo(brand: string, now: Snapshot, olderFiles?: string[]): Promise<Snapshot | null> {
+  const files = olderFiles ?? (await snapshotFiles(brand));
   let previous: Snapshot | null = null;
   for (const file of files) {
-    const candidate = (await readJson<Snapshot>(`snapshots/${file}`))!;
+    const candidate = (await readBrandJson<Snapshot>(brand, "snapshots", file))!;
     if (Date.parse(candidate.takenAt) >= Date.parse(now.takenAt)) continue;
     previous = candidate;
     if (Date.parse(now.takenAt) - Date.parse(candidate.takenAt) >= 6 * 3600_000) break;
@@ -52,17 +49,26 @@ export function changeCount(now: Snapshot, previous: Snapshot | null): number {
   }, 0);
 }
 
-export async function makeBrief(now: Snapshot, previous: Snapshot | null, pains: Pains | null, scanCredits: number) {
+export async function makeBrief(
+  brand: Brand,
+  now: Snapshot,
+  previous: Snapshot | null,
+  pains: Pains | null,
+  scanCredits: number,
+) {
   const [own, ...rivals] = now.stores;
   if (!own) throw new Error("The snapshot has no stores");
-  const facts = buildFacts(own, rivals, previous?.stores, pains?.themes);
+  const facts = buildFacts(own, rivals, previous?.stores, pains?.themes, brand.currency);
   const t0 = Date.now();
-  const { actions, model } = await advise(own.name, facts);
-  const brief: Brief = {
+  const { actions, model } = await advise(brand, facts);
+  const result: Brief = {
     generatedAt: new Date().toISOString(),
     snapshotAt: now.takenAt,
     previousAt: previous?.takenAt ?? null,
     brand: own.name,
+    brandName: brand.name,
+    market: brand.market,
+    currency: brand.currency,
     model,
     actions,
     position: pricePosition(own, rivals),
@@ -72,7 +78,7 @@ export async function makeBrief(now: Snapshot, previous: Snapshot | null, pains:
     scanCredits,
     briefSeconds: Math.round((Date.now() - t0) / 100) / 10,
   };
-  return { brief, facts };
+  return { brief: result, facts };
 }
 
 // What /api/run streams to the page, one JSON object per line.

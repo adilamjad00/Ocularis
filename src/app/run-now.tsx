@@ -6,7 +6,7 @@ import type { RunEvent } from "@/lib/run";
 
 type Step = Extract<RunEvent, { type: "step" }>;
 
-export function RunNow() {
+export function RunNow({ brand }: { brand: string }) {
   const [running, setRunning] = useState(false);
   const [steps, setSteps] = useState<Step[]>([]);
   const [actions, setActions] = useState<Action[] | null>(null);
@@ -20,7 +20,7 @@ export function RunNow() {
     setCredits(null);
     setError(null);
     try {
-      const res = await fetch("/api/run", { method: "POST" });
+      const res = await fetch(`/api/run?brand=${encodeURIComponent(brand)}`, { method: "POST" });
       if (!res.ok || !res.body) {
         const body = await res.json().catch(() => null);
         throw new Error(body?.error ?? "The run could not start.");

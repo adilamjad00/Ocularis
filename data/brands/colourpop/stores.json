@@ -1,0 +1,50 @@
+[
+  {
+    "id": "colourpop",
+    "url": "https://colourpop.com",
+    "feed": true,
+    "source": "brand"
+  },
+  {
+    "id": "lagirlusa",
+    "url": "https://www.lagirlusa.com",
+    "feed": false,
+    "source": "found by Olostep Answers"
+  },
+  {
+    "id": "shopmissa",
+    "url": "https://www.shopmissa.com",
+    "feed": true,
+    "source": "found by Olostep Answers"
+  },
+  {
+    "id": "kyliecosmetics",
+    "url": "https://kyliecosmetics.com",
+    "feed": true,
+    "source": "added by owner"
+  },
+  {
+    "id": "fentybeauty",
+    "url": "https://fentybeauty.com",
+    "feed": true,
+    "source": "added by owner"
+  },
+  {
+    "id": "rarebeauty",
+    "url": "https://rarebeauty.com",
+    "feed": true,
+    "source": "added by owner"
+  },
+  {
+    "id": "elfcosmetics",
+    "url": "https://elfcosmetics.com",
+    "feed": true,
+    "source": "added by owner"
+  },
+  {
+    "id": "morphe",
+    "url": "https://morphe.com",
+    "feed": true,
+    "source": "added by owner"
+  }
+]

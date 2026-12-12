@@ -14,13 +14,20 @@ Legend: `[ ]` not done · `[~]` partly done (see note).
 
 ## Credits
 
-About **246 left** by our count (check the dashboard). Olostep trial only, no top-ups.
+About **176 left** by our count (check the dashboard). Olostep trial only, no top-ups.
+
+| Since the last count (246) | Credits |
+|---|---|
+| ColourPop onboarding: profile and rival search | ~30 |
+| ColourPop scan, 8 stores | ~8 |
+| ColourPop complaint search (reported) | 24 |
+| Limelight scan at 18:27 PKT (not run by the agent; confirm) | ~8 |
 
 | Keep back | Credits |
 |---|---|
-| Sunday morning scan | 8 |
+| Sunday morning scans (Limelight 8, ColourPop 7) | 15 |
 | Retries and surprises | ~30 |
-| **Free for new features** | **~200** |
+| **Free for more features** | **~130** |
 
 Rules: no `llm_extract` in loops, no Olostep calls from the public site, and check for a product feed with a free direct request before spending credits on a new store.
 
@@ -31,7 +38,8 @@ Rules: no `llm_extract` in loops, no Olostep calls from the public site, and che
 - [ ] Record the backup video (2-minute script in [DEMO.md](DEMO.md)) on the live site
 - [ ] Put the video link in [SUBMISSION.md](SUBMISSION.md)
 - [ ] Submit tonight if the form allows edits; otherwise keep this version as the fallback
-- [ ] Sunday 06:30: `npm run scan`, then `npm run brief` (~8 credits); read the three actions; commit and push
+- [ ] Merge `feat/global-brands` into `main` once its Vercel preview checks out (two brands, Ask Nazar, Run now, CSV)
+- [ ] Sunday 06:30: `npm run scan`, then `npm run brief` (~8 credits); optionally the same with `-- colourpop` (~7); read the actions; commit and push
 - [ ] Check that the overnight changes appear in the brief and on the live site
 - [ ] 08:30 code freeze
 - [ ] 09:00 to 09:30: posts and submission form from [SUBMISSION.md](SUBMISSION.md)
@@ -41,16 +49,10 @@ Rules: no `llm_extract` in loops, no Olostep calls from the public site, and che
 - [ ] Try "Run now" once locally with `LIVE_SCAN=1` (feeds cached per hour, ≤ 8 credits)
 - [~] Complaint radar evidence is thin (7 pages; rival themes rest on one page each): present counts as "what we found", don't spend more credits on it
 
-## Next level: Tier 1 (biggest impact for judges, tonight)
+## Next level: Tier 1 (what's left)
 
-Goal: show that Nazar works for any Shopify store in any country, not only Pakistan. Build in this order; each step works on its own.
-
-- [ ] **Currency and country per brand.** Replace the fixed `country=PK` and PKR with values per store in `data/stores.json`. 0 credits.
-- [ ] **Segments for any product type.** Have the model group each store's product types and tags into comparable segments, replacing the fashion-only title rules. Works for cosmetics, electronics, furniture. 0 credits (Groq).
-- [ ] **One global showcase brand.** A brand from another market (for example the US or UK) with its own rivals, local currency and complaints. Check feeds for free first. ~55 credits (scout 30, scan ~8, one complaint search ~20).
-- [ ] **Brand picker on the page.** Switch between Limelight and the showcase brands; each brief is saved, so the public site still spends nothing.
-- [ ] **"Ask Nazar".** A chat where the agent answers questions such as "Why is Beechtree cheaper on 2-pieces?" by choosing its own tools over the saved data, showing each step. The clearest "agent at work" moment. 0 credits (reads saved data, not Olostep).
-- [ ] **A second global showcase brand**, only if credits allow. ~55 credits.
+- [ ] **A second global showcase brand**, only if credits allow. ~55 credits. Check feeds for free first.
+- [ ] **Ask Nazar: follow-up questions.** Keep the last answer as context so "and on blush?" works. 0 credits.
 
 ## Next level: Tier 2 (only if Tier 1 is done before midnight)
 
@@ -69,5 +71,6 @@ Goal: show that Nazar works for any Shopify store in any country, not only Pakis
 
 - Feeds return each store's newest 250 products, so figures describe new listings.
 - Premium rivals pull the median up, so price gaps look large.
-- Segments are title rules until the Tier 1 segment work lands.
+- Limelight segments are fashion title rules; other brands use model-built segments, which can mix unlike products (single eyeshadows and palettes).
+- Olostep Answers can suggest retailers instead of brand rivals; the owner corrects the list with `--add` and `--drop`.
 - Brief wording and complaint counts vary a little between runs.

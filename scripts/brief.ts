@@ -1,12 +1,13 @@
-// Turn the latest snapshot into data/brief.json, which the web page shows.
-// Usage: npm run brief   (run "npm run scan" first; "npm run radar" adds customer complaints)
-import { writeFile } from "node:fs/promises";
+// Turn a brand's latest snapshot into data/brands/<id>/brief.json, which the web page shows.
+// Usage: npm run brief [-- <brand id>]   (run "npm run scan" first; "npm run radar" adds customer complaints)
+import { brandArg, loadBrand, writeBrandJson } from "../src/lib/brands";
 import { loadPains, loadSnapshots, makeBrief } from "../src/lib/run";
 
-const { now, previous } = await loadSnapshots();
+const brand = await loadBrand(brandArg(process.argv[2]));
+const { now, previous } = await loadSnapshots(brand.id);
 // One plain scrape per store when the scan was fresh.
-const { brief, facts } = await makeBrief(now, previous, await loadPains(), now.stores.length);
-await writeFile("data/brief.json", JSON.stringify(brief, null, 2));
+const { brief, facts } = await makeBrief(brand, now, previous, await loadPains(brand.id), now.stores.length);
+await writeBrandJson(brand.id, "brief.json", brief);
 
 console.log(`${facts.length} facts, ${brief.actions.length} actions, ${brief.briefSeconds}s`);
 console.log(previous ? `Compared with ${previous.takenAt}` : "No earlier snapshot to compare with");

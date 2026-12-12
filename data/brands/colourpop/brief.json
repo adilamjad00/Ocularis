@@ -1,0 +1,469 @@
+{
+  "generatedAt": "2026-12-12T13:29:32.799Z",
+  "snapshotAt": "2026-12-12T13:27:44.472Z",
+  "previousAt": null,
+  "brand": "colourpop",
+  "brandName": "ColourPop",
+  "market": "United States",
+  "currency": "USD",
+  "model": "openai/gpt-oss-120b",
+  "actions": [
+    {
+      "title": "Reduce eyeshadow price to match rivals",
+      "why": "Colourpop eyeshadow median price is $23 while rivals average $15, a 53% gap, making it less competitive; lowering the price or adding targeted discounts will improve market appeal.",
+      "facts": [
+        {
+          "id": "f1",
+          "text": "eyeshadow: colourpop median is USD 23, the rivals' median is USD 15 across 3 rivals' newest listings (gap 53%).",
+          "links": [
+            {
+              "label": "colourpop: Fallen Eyeshadow Palette, USD 23",
+              "url": "https://colourpop.com/products/fallen-15-pan-eyeshadow-palette"
+            },
+            {
+              "label": "shopmissa: AOA Single Pressed Eyeshadow - Bunny, USD 1",
+              "url": "https://www.shopmissa.com/products/aoa-single-pressed-eyeshadow-bunny"
+            },
+            {
+              "label": "kyliecosmetics: Eyeshadow All-Over Blending Brush 07, USD 15.4",
+              "url": "https://kyliecosmetics.com/products/eyeshadow-all-over-blending-brush"
+            },
+            {
+              "label": "morphe: ChromaPlus 6-Pan Eyeshadow Palette, USD 16",
+              "url": "https://morphe.com/products/chromaplus-6-pan-eyeshadow-palette"
+            }
+          ]
+        },
+        {
+          "id": "f5",
+          "text": "shopmissa has 92 of 250 newest listings on sale, median discount 21%.",
+          "links": [
+            {
+              "label": "shopmissa: Official Key Items Lace Glasses & Mask Strap, USD 0.2",
+              "url": "https://www.shopmissa.com/products/oki-mask-strap-lanyard"
+            },
+            {
+              "label": "shopmissa: Nail Sanding Block - Orange, USD 0.25",
+              "url": "https://www.shopmissa.com/products/24-piece-slim-sanding-block-pack-orange"
+            },
+            {
+              "label": "shopmissa: Get Well Soon Flowers Greeting Card 1, USD 0.5",
+              "url": "https://www.shopmissa.com/products/get-well-soon-flowers-greeting-card-1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Address product quality complaints",
+      "why": "There are 14 quality‑related complaints across two web pages, indicating a perception problem that can erode brand trust; strengthening quality control will reduce returns and boost satisfaction.",
+      "facts": [
+        {
+          "id": "f11",
+          "text": "Customers complain about colourpop, product quality: 14 complaints across 2 web pages.",
+          "links": [
+            {
+              "label": "reddit.com: \"I also just got my mystery bundle with one of the palettes coming with broken shades :(\"",
+              "url": "https://reddit.com/r/ColourPop/comments/1fjczp7/anyone_else_having_a_lot_of_issues_with_colourpop"
+            },
+            {
+              "label": "reddit.com: \"This also happened to my husband when he ordered a mystery bundle as a gift for me. Two were broken and customer service was so bad about se...\"",
+              "url": "https://reddit.com/r/ColourPop/comments/1fjczp7/anyone_else_having_a_lot_of_issues_with_colourpop"
+            },
+            {
+              "label": "reddit.com: \"Also want to add that one of the mystery eye shadow palettes was the same one as the one I actually had in my order (Blowin’ Smoke), and I g...\"",
+              "url": "https://reddit.com/r/ColourPop/comments/1fjczp7/anyone_else_having_a_lot_of_issues_with_colourpop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Improve delivery reliability",
+      "why": "Six complaints about late or missing deliveries reveal logistics issues that risk customer churn; enhancing fulfillment and communication will cut these incidents.",
+      "facts": [
+        {
+          "id": "f13",
+          "text": "Customers complain about colourpop, late or missing delivery: 6 complaints across 3 web pages.",
+          "links": [
+            {
+              "label": "bbb.org: \"When I contacted Colourpop about this mistake, I was told I had to contact USPS, which I did, and THEY told me I had to contact Colourpop.\"",
+              "url": "https://bbb.org/us/ca/oxnard/profile/cosmetics-sales/colourpop-cosmetics-llc-1236-92014255/complaints"
+            },
+            {
+              "label": "reddit.com: \"It took them 3 days to get back to my through their email and they said they would re-ship in 3-5 business days. It was business day 7 today...\"",
+              "url": "https://reddit.com/r/ColourPop/comments/1fjczp7/anyone_else_having_a_lot_of_issues_with_colourpop"
+            },
+            {
+              "label": "bbb.org: \"Unpursuable: - BBB is unable to locate the business. I ordered a eyeshadow palette and a highlighter from Colourpop thru the TikTok shop and...\"",
+              "url": "https://bbb.org/us/ca/oxnard/profile/cosmetics-sales/colourpop-cosmetics-llc-1236-92014255/complaints"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "position": [
+    {
+      "segment": "eyeshadow",
+      "mine": 23,
+      "market": 15,
+      "gapPct": 53,
+      "rivals": [
+        {
+          "store": "shopmissa",
+          "price": 1
+        },
+        {
+          "store": "kyliecosmetics",
+          "price": 15.4
+        },
+        {
+          "store": "morphe",
+          "price": 15
+        }
+      ]
+    },
+    {
+      "segment": "lipstick",
+      "mine": 15,
+      "market": 16,
+      "gapPct": -6,
+      "rivals": [
+        {
+          "store": "kyliecosmetics",
+          "price": 22
+        },
+        {
+          "store": "elfcosmetics",
+          "price": 10
+        }
+      ]
+    },
+    {
+      "segment": "lip gloss",
+      "mine": 10,
+      "market": 20,
+      "gapPct": -50,
+      "rivals": [
+        {
+          "store": "kyliecosmetics",
+          "price": 21
+        },
+        {
+          "store": "fentybeauty",
+          "price": 26
+        },
+        {
+          "store": "rarebeauty",
+          "price": 20
+        },
+        {
+          "store": "elfcosmetics",
+          "price": 8
+        },
+        {
+          "store": "morphe",
+          "price": 13
+        }
+      ]
+    },
+    {
+      "segment": "blush",
+      "mine": 6,
+      "market": 21,
+      "gapPct": -71,
+      "rivals": [
+        {
+          "store": "kyliecosmetics",
+          "price": 30
+        },
+        {
+          "store": "rarebeauty",
+          "price": 26
+        },
+        {
+          "store": "elfcosmetics",
+          "price": 8
+        },
+        {
+          "store": "morphe",
+          "price": 16
+        }
+      ]
+    }
+  ],
+  "pains": [
+    {
+      "brand": "colourpop",
+      "category": "product quality",
+      "quotes": [
+        {
+          "id": "s11",
+          "url": "https://reddit.com/r/ColourPop/comments/1fjczp7/anyone_else_having_a_lot_of_issues_with_colourpop",
+          "text": "I also just got my mystery bundle with one of the palettes coming with broken shades :("
+        },
+        {
+          "id": "s14",
+          "url": "https://reddit.com/r/ColourPop/comments/1fjczp7/anyone_else_having_a_lot_of_issues_with_colourpop",
+          "text": "This also happened to my husband when he ordered a mystery bundle as a gift for me. Two were broken and customer service was so bad about sending out replacements he just went and repurchased in another order because he felt bad about what he had expected to be a fun gift."
+        },
+        {
+          "id": "s19",
+          "url": "https://reddit.com/r/ColourPop/comments/1fjczp7/anyone_else_having_a_lot_of_issues_with_colourpop",
+          "text": "Also want to add that one of the mystery eye shadow palettes was the same one as the one I actually had in my order (Blowin’ Smoke), and I get it’s a mystery set but it’s pretty lame to duplicate one I had already purchased in the same order."
+        },
+        {
+          "id": "s20",
+          "url": "https://reddit.com/r/ColourPop/comments/flkhp3/order_issues",
+          "text": "I just received my order and the highlighter I received had all of these indentations in it. Like"
+        },
+        {
+          "id": "s22",
+          "url": "https://reddit.com/r/ColourPop/comments/flkhp3/order_issues",
+          "text": "lines and someone’s finger had poked it a few times with nail marks. I emailed them about it and they just gave me store credit. I’m pretty disappointed that they aren’t doing quality checks. The other products I ordered are lip products. How do I know that they were handled in a sanitary way?"
+        },
+        {
+          "id": "s24",
+          "url": "https://reddit.com/r/ColourPop/comments/1fjczp7/anyone_else_having_a_lot_of_issues_with_colourpop",
+          "text": "I’m guessing they might keep them in a specific place for “clearance” or something, but it doesn’t say in the product listing that they may be b grade or broken, so hopefully they start quality checking more so they’re at least usable when people receive them :/"
+        },
+        {
+          "id": "s32",
+          "url": "https://reddit.com/r/ColourPop/comments/1fjczp7/anyone_else_having_a_lot_of_issues_with_colourpop",
+          "text": "Yeah it's really frustrating when I do still like the products, but to me it feels like they're working with the staff of a small business when they really aren't anymore, so they're just cutting corners in everything and it's a mess."
+        },
+        {
+          "id": "s38",
+          "url": "https://reddit.com/r/ColourPop/comments/1fjczp7/anyone_else_having_a_lot_of_issues_with_colourpop",
+          "text": "It feels like they really don't care about anything but replacing what's broken. But like I said, FOUR of six make your own palette tins came with NO plastic packaging, just thrown loose with dirt and stuff on them into the paper sleeve with the giant hole in it, like...are they replacing those?"
+        },
+        {
+          "id": "s40",
+          "url": "https://reddit.com/r/ColourPop/comments/1fjczp7/anyone_else_having_a_lot_of_issues_with_colourpop",
+          "text": "And do I want them to? Because now I'm just kind of questioning the sanitation. And the fact that I was spoken to like a Kindergartener about what amounted to 10% of my issue was just...so frustrating. Been a customer for years like I'm sure most of us here have been, and it's just disappointing."
+        },
+        {
+          "id": "s47",
+          "url": "https://reddit.com/r/ColourPop/comments/1fjczp7/anyone_else_having_a_lot_of_issues_with_colourpop",
+          "text": "Ugh I’m so sorry. Good for you for standing up though. I don’t even know what I’m going to respond with yet. But their quality control is down the drain and they don’t seem to care so. Idk. Might be it for me. So sad."
+        },
+        {
+          "id": "s48",
+          "url": "https://reddit.com/r/ColourPop/comments/1fjczp7/anyone_else_having_a_lot_of_issues_with_colourpop",
+          "text": "Yeah the way they handle things is so weird. Mine were in a single bubble bag (not taped) in a thin bubble mailer. I didn’t even consider the sanitation aspect until you said that, but it’s just all around not a good look. Good luck with whatever you decide to do about yours! Hopefully you get it resolved 😭"
+        },
+        {
+          "id": "s51",
+          "url": "https://reddit.com/r/ColourPop/comments/flkhp3/order_issues",
+          "text": "I see it now! Wow how does that happen? I really love colourpop but this is the second time this has happened to me. They should really look into their quality control."
+        },
+        {
+          "id": "s53",
+          "url": "https://reddit.com/r/ColourPop/comments/flkhp3/order_issues",
+          "text": "I have no idea! The other two are perfectly fine. But god, this is just so frustrating. It makes me regret spending money on their products."
+        },
+        {
+          "id": "s29",
+          "url": "https://reddit.com/r/ColourPop/comments/1fjczp7/anyone_else_having_a_lot_of_issues_with_colourpop",
+          "text": "Yes. My newer coconuts palette fell apart when I took it on a road trip."
+        }
+      ],
+      "count": 14,
+      "pages": 2
+    },
+    {
+      "brand": "colourpop",
+      "category": "wrong or damaged item",
+      "quotes": [
+        {
+          "id": "s2",
+          "url": "https://reddit.com/r/ColourPop/comments/1fjczp7/anyone_else_having_a_lot_of_issues_with_colourpop",
+          "text": "During the Pokémon drop, they sent me entirely the wrong product (Jigglypuff lip balm instead of the Gengar blush) and today I just got an order which included a set of the 3 for $15 eyeshadow palettes and 2 of them are so damaged that at least some of the shadows are unusable. Then their customer service takes days to reply and they send out replacements with the slowest processing and shipping times available. It’s really making me want to stop buying from them, at least online. Is anyone else having problems like this or did I just get really unlucky the last two times I ordered from them?"
+        },
+        {
+          "id": "s3",
+          "url": "https://reddit.com/r/ColourPop/comments/flkhp3/order_issues",
+          "text": "My past two orders have had something missing. The first was missing The Daily Eye cream. I waited two weeks for that order. Now today when I opened my order The Scorpio was missing the eyeshadow. I only got the packaging. I have already emailed support but I have not had this happen before. Not to mention the long shipping times with DHL."
+        },
+        {
+          "id": "s4",
+          "url": "https://bbb.org/us/ca/oxnard/profile/cosmetics-sales/colourpop-cosmetics-llc-1236-92014255/complaints",
+          "text": "Unpursuable: - BBB is unable to locate the business. I placed an order with ColourPop on 1/11/25 and received my order on 1/23/25. My order was missing an eyeshadow palette, so I submitted an inquiry through their website on 1/23/25 explaining the issue."
+        },
+        {
+          "id": "s5",
+          "url": "https://reddit.com/r/ColourPop/comments/1fjczp7/anyone_else_having_a_lot_of_issues_with_colourpop",
+          "text": "I ordered off their TikTok shop thinking it would be faster than usual so-better, right? Nope. I ordered two mystery SS and a brush kit. What I got was 2 brush kits. I msg CS and it took days even in TikTok Shop to respond, which they only did after the CS bot asked my rating of the response and I rated it as a 1 since it had been 3 days since I’d reached out and heard nothing back…then it took over 2 weeks to send me the missing SS. When I got them they were 2 identical shades of one I just ordered. So I’ll have that shade for the next 10 years I guess? They’ve been slipping for the last couple years IMO, so this just showed me why I need to spend my money elsewhere."
+        },
+        {
+          "id": "s12",
+          "url": "https://reddit.com/r/ColourPop/comments/flkhp3/order_issues",
+          "text": "Ugh I'm so sorry! Yeah, i had an issue too and they wouldnt refund me for a blush that came totally shattered AND they forgot a lipgloss in the order. I emailed and tweeted and they came around to giving me store credit. I love CP but I will never go through their website again if I can avoid it"
+        },
+        {
+          "id": "s15",
+          "url": "https://reddit.com/r/ColourPop/comments/flkhp3/order_issues",
+          "text": "Yes!!! My last order, they gave me an empty eye pencil. I emailed them about it and at first they wouldn’t budge, despite me providing pictures! And then they gave me $6 store credit, not applicable to an order with sale items. So frustrating."
+        },
+        {
+          "id": "s17",
+          "url": "https://reddit.com/r/ColourPop/comments/flkhp3/order_issues",
+          "text": "Yes! My most recent order I got 2 SSS and 2 3 pan palettes. Waited almost 2 weeks for it to arrive. Then One of the SSS was completely wrong and was shattered. Luckily for me they sent the correct SSS and it arrived fairly quickly"
+        },
+        {
+          "id": "s23",
+          "url": "https://bbb.org/us/ca/oxnard/profile/cosmetics-sales/colourpop-cosmetics-llc-1236-92014255/complaints",
+          "text": "Unpursuable: - BBB is unable to locate the business. I ordered 3 items (brush sets) from Colourpop on November 29th as Christmas presents. I found that I only received 1 brush set when I opened the box on Dec 23."
+        },
+        {
+          "id": "s41",
+          "url": "https://reddit.com/r/ColourPop/comments/flkhp3/order_issues",
+          "text": "OMG! That is awful! How can they send things empty? That is so frustrating. I'm sorry you had that experience!"
+        },
+        {
+          "id": "s44",
+          "url": "https://reddit.com/r/ColourPop/comments/1fjczp7/anyone_else_having_a_lot_of_issues_with_colourpop",
+          "text": "I actually got my replacement package yesterday and the shadows were broken even worse than the first time. I emailed them and told them at this point I want a refund and if they give me a hard time I’m just going to reverse the charge."
+        },
+        {
+          "id": "s49",
+          "url": "https://reddit.com/r/ColourPop/comments/flkhp3/order_issues",
+          "text": "OMG! The eyeshadow next to the empty one came like that when I opened it. I hear you! I wanted to swatch the color but because of that, I haven't touched it. It makes me feel like it was unsanitary."
+        }
+      ],
+      "count": 11,
+      "pages": 3
+    },
+    {
+      "brand": "colourpop",
+      "category": "late or missing delivery",
+      "quotes": [
+        {
+          "id": "s1",
+          "url": "https://bbb.org/us/ca/oxnard/profile/cosmetics-sales/colourpop-cosmetics-llc-1236-92014255/complaints",
+          "text": "When I contacted Colourpop about this mistake, I was told I had to contact USPS, which I did, and THEY told me I had to contact Colourpop."
+        },
+        {
+          "id": "s8",
+          "url": "https://reddit.com/r/ColourPop/comments/1fjczp7/anyone_else_having_a_lot_of_issues_with_colourpop",
+          "text": "It took them 3 days to get back to my through their email and they said they would re-ship in 3-5 business days. It was business day 7 today and I was about to get charged through Klarna for my next payment so I reported it through there, and what do you know? An hour later Colourpop emailed me tracking for my replacement order"
+        },
+        {
+          "id": "s18",
+          "url": "https://bbb.org/us/ca/oxnard/profile/cosmetics-sales/colourpop-cosmetics-llc-1236-92014255/complaints",
+          "text": "Unpursuable: - BBB is unable to locate the business. I ordered a eyeshadow palette and a highlighter from Colourpop thru the TikTok shop and I was expecting to receive it today as of February 14."
+        },
+        {
+          "id": "s21",
+          "url": "https://bbb.org/us/ca/oxnard/profile/cosmetics-sales/colourpop-cosmetics-llc-1236-92014255/complaints",
+          "text": "Unpursuable: - BBB is unable to locate the business. Hello I have tried to contact Colourpop via email twice regarding a shipment that says \"delivered \" on January 17th. I have still not received my package."
+        },
+        {
+          "id": "s58",
+          "url": "https://reddit.com/r/ColourPop/comments/flkhp3/order_issues",
+          "text": "That is awful! I am sorry it broke you out especially after waiting so long!! I waited a week for the order to ship. It only shipped after I had emailed about how long it was taking. But I was never notified that my shipment was delayed or if the product was out of stock like you were. I was told I have to wait for 5 to 7 business days for my missing item to process PLUS shipping time. It's just so frustrating!"
+        },
+        {
+          "id": "s59",
+          "url": "https://reddit.com/r/ColourPop/comments/flkhp3/order_issues",
+          "text": "Yea that's really frustrating. I wish ulta had all of colourpops collection their shipping only took 3 days to ship my sailormoon pallette. Colourpop needs to work on their shipping and customer service. The eyeshadows are awesome I just hate that 1-2 week shipping lol"
+        }
+      ],
+      "count": 6,
+      "pages": 3
+    },
+    {
+      "brand": "colourpop",
+      "category": "customer service",
+      "quotes": [
+        {
+          "id": "s16",
+          "url": "https://bbb.org/us/ca/oxnard/profile/cosmetics-sales/colourpop-cosmetics-llc-1236-92014255/complaints",
+          "text": "I emailed Colourpop pictures of the box containing 1 brush set as well as the invoice on 12/26 or 27. I have received no response and have sent two follow up emails (12/29 and 1/5)."
+        },
+        {
+          "id": "s27",
+          "url": "https://reddit.com/r/ColourPop/comments/flkhp3/order_issues",
+          "text": "Their customer service is a crapshoot. It really all depends on who answers your email."
+        },
+        {
+          "id": "s34",
+          "url": "https://reddit.com/r/ColourPop/comments/1fjczp7/anyone_else_having_a_lot_of_issues_with_colourpop",
+          "text": "For sure. Their customer service is just odd, too. I got a response completely ignoring the sanitation and packing issues, and saying \"Wow your order must have had a bumpy ride! Can you send one picture of the broken babies?\""
+        },
+        {
+          "id": "s36",
+          "url": "https://reddit.com/r/ColourPop/comments/1fjczp7/anyone_else_having_a_lot_of_issues_with_colourpop",
+          "text": "I'm like, ma'am, it's makeup...like...also, one picture doesn't cut it. I gave you five."
+        },
+        {
+          "id": "s54",
+          "url": "https://bbb.org/us/ca/oxnard/profile/cosmetics-sales/colourpop-cosmetics-llc-1236-92014255/complaints",
+          "text": "I emailed Colourpop.com customer sservice on October 16th asking for an ETA for my order as I paid for expedited shipping, and their response was “Thanks for reaching out!"
+        },
+        {
+          "id": "s60",
+          "url": "https://bbb.org/us/ca/oxnard/profile/cosmetics-sales/colourpop-cosmetics-llc-1236-92014255/complaints",
+          "text": "Per the attached emails, orders would automatically reject when I tried to make a purchase as a new customer and the company labeled me as high risk for fraud, which is highly inaccurate and deeply insulting. Their customer service, rather than escalating the problem to their IT department or any relevant party to investigate, instead told me there was nothing they can do. Having worked in a call center before, this is both poor customer service and frankly untrue."
+        }
+      ],
+      "count": 6,
+      "pages": 3
+    }
+  ],
+  "painCredits": 24,
+  "stores": [
+    {
+      "name": "colourpop",
+      "products": 250,
+      "onSale": 1,
+      "medianDiscountPct": 44,
+      "soldOut": 32
+    },
+    {
+      "name": "shopmissa",
+      "products": 250,
+      "onSale": 92,
+      "medianDiscountPct": 21,
+      "soldOut": 45
+    },
+    {
+      "name": "kyliecosmetics",
+      "products": 222,
+      "onSale": 110,
+      "medianDiscountPct": 10,
+      "soldOut": 14
+    },
+    {
+      "name": "fentybeauty",
+      "products": 245,
+      "onSale": 16,
+      "medianDiscountPct": 33,
+      "soldOut": 43
+    },
+    {
+      "name": "rarebeauty",
+      "products": 143,
+      "onSale": 4,
+      "medianDiscountPct": 20,
+      "soldOut": 25
+    },
+    {
+      "name": "elfcosmetics",
+      "products": 250,
+      "onSale": 11,
+      "medianDiscountPct": 44,
+      "soldOut": 65
+    },
+    {
+      "name": "morphe",
+      "products": 157,
+      "onSale": 0,
+      "medianDiscountPct": null,
+      "soldOut": 22
+    }
+  ],
+  "scanCredits": 7,
+  "briefSeconds": 2.9
+}

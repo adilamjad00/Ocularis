@@ -1,26 +1,29 @@
-// Snapshot the brand and its rivals, then compare with the previous snapshot. About 1 credit per store.
-// Usage: npm run scan [-- https://own.pk https://rival-a.pk ...]   (default: data/stores.json from "npm run scout")
-import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+// Snapshot a brand and its rivals, then compare with the previous snapshot. About 1 credit per store.
+// Usage: npm run scan [-- <brand id>]   (default limelight; run "npm run scout" for a new brand first)
+import { segmentTypes } from "../src/lib/advise";
+import { brandArg, loadBrand, readBrandJson, writeBrandJson } from "../src/lib/brands";
 import { fetchFeed } from "../src/lib/calls";
-import { diff, pricePosition, summarize, watchList, type Store, type WatchList } from "../src/lib/catalog";
+import {
+  applySegments,
+  cleanSegments,
+  diff,
+  pricePosition,
+  productTypes,
+  summarize,
+  type Store,
+  type WatchList,
+} from "../src/lib/catalog";
+import { loadSnapshots } from "../src/lib/run";
 
-const args = process.argv.slice(2);
-const LIST = "data/stores.json";
-let list: WatchList;
-if (args.length) list = watchList(args[0]!, args.slice(1));
-else {
-  try {
-    list = JSON.parse(await readFile(LIST, "utf8"));
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
-    throw new Error('No store list. Run "npm run scout -- <brand url>" first, or pass store URLs.');
-  }
-}
+const brand = await loadBrand(brandArg(process.argv[2]));
+const list = await readBrandJson<WatchList>(brand.id, "stores.json");
+if (!list?.length) throw new Error(`No store list for ${brand.id}. Run "npm run scout" first.`);
+
 // A store that showed it has no product feed is skipped, so it doesn't cost a credit every scan.
 const watched = list.filter((s, i) => i === 0 || s.feed !== false);
 for (const s of list) if (!watched.includes(s)) console.log("SKIP", s.url, "(no product feed)");
 
-const results = await Promise.allSettled(watched.map((s) => fetchFeed(s.url)));
+const results = await Promise.allSettled(watched.map((s) => fetchFeed(s.url, brand.country)));
 
 const stores: Store[] = [];
 let credits = 0;
@@ -34,23 +37,34 @@ results.forEach((r, i) => {
   stores.push({ name: entry.id, url: entry.url, items: r.value.value });
   credits += r.value.credits ?? 0;
 });
-if (!args.length) await writeFile(LIST, JSON.stringify(list, null, 2));
+await writeBrandJson(brand.id, "stores.json", list);
 
 const [own, ...rivals] = stores;
 if (!own || own.url !== watched[0]!.url) throw new Error("The brand's own catalog could not be read, so nothing was saved.");
 
-const DIR = "data/snapshots";
-await mkdir(DIR, { recursive: true });
-const previous = (await readdir(DIR)).filter((f) => f.endsWith(".json")).sort().at(-1);
+if (brand.segments === "types") {
+  // Known types keep their segment between scans, so prices stay comparable; only new types go to the model.
+  const known = (await readBrandJson<Record<string, string>>(brand.id, "segments.json")) ?? {};
+  const fresh = productTypes(stores).filter((t) => !(t.type in known));
+  if (fresh.length) {
+    const assignments = await segmentTypes(brand, fresh);
+    Object.assign(known, cleanSegments(assignments, fresh));
+    await writeBrandJson(brand.id, "segments.json", known);
+  }
+  applySegments(stores, known);
+  console.log(`Segments: ${[...new Set(Object.values(known))].sort().join(", ")}`);
+}
+
+// The newest saved snapshot, if any, before this one is written.
+const before = await loadSnapshots(brand.id).then((s) => s.now, () => null);
 const takenAt = new Date().toISOString();
-await writeFile(`${DIR}/${takenAt.replaceAll(":", "-")}.json`, JSON.stringify({ takenAt, stores }));
+await writeBrandJson(brand.id, `snapshots/${takenAt.replaceAll(":", "-")}.json`, { takenAt, stores });
 
 console.table(Object.fromEntries(stores.map((s) => [s.name, summarize(s.items)])));
 console.table(pricePosition(own, rivals).map(({ rivals: r, ...row }) => ({ ...row, rivals: r.length })));
 console.log(`Credits this run: ${credits}`);
 
-if (previous) {
-  const before: { takenAt: string; stores: Store[] } = JSON.parse(await readFile(`${DIR}/${previous}`, "utf8"));
+if (before) {
   console.log(`\nChanges since ${before.takenAt}`);
   for (const store of stores) {
     const old = before.stores.find((s) => s.url === store.url);

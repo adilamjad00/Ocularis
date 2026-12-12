@@ -10,7 +10,10 @@ export type Brief = {
   generatedAt: string;
   snapshotAt: string;
   previousAt: string | null;
-  brand: string;
+  brand: string; // store id of the brand's own store
+  brandName: string;
+  market: string;
+  currency: string;
   model: string;
   actions: Action[];
   position: ReturnType<typeof pricePosition>;
@@ -21,18 +24,10 @@ export type Brief = {
   briefSeconds: number;
 };
 
-const pkr = (n: number) => `PKR ${Math.round(n).toLocaleString("en-US")}`;
-const link = (store: string, i: Item): Link => ({ label: `${store}: ${i.title}, ${pkr(i.price)}`, url: i.url });
+// "PKR 3,499", "USD 12.5": the code stays in the text, so the grounding check sees plain numbers.
+export const money = (n: number, currency: string) =>
+  `${currency} ${n.toLocaleString("en-US", { maximumFractionDigits: n >= 1000 ? 0 : 2 })}`;
 const pct = (part: number, whole: number) => Math.round((part / whole) * 100);
-
-// The in-stock product closest to the store's median, so a reader can check the figure.
-function typical(store: Store, segment: string): Link[] {
-  const items = store.items.filter((i) => i.available && i.segment === segment);
-  const mid = median(items.map((i) => i.price));
-  if (mid === null) return [];
-  const [closest] = [...items].sort((a, b) => Math.abs(a.price - mid) - Math.abs(b.price - mid));
-  return [link(store.name, closest!)];
-}
 
 const CHANGE_TEXT = {
   new: "listed new products",
@@ -43,7 +38,23 @@ const CHANGE_TEXT = {
 } as const;
 
 // Every figure in the brief comes from here. Scraped titles appear only in link labels, never in fact text.
-export function buildFacts(own: Store, rivals: Store[], previous: Store[] = [], pains: Theme[] = []): Fact[] {
+export function buildFacts(
+  own: Store,
+  rivals: Store[],
+  previous: Store[] = [],
+  pains: Theme[] = [],
+  currency = "PKR",
+): Fact[] {
+  const price = (n: number) => money(n, currency);
+  const link = (store: string, i: Item): Link => ({ label: `${store}: ${i.title}, ${price(i.price)}`, url: i.url });
+  // The in-stock product closest to the store's median, so a reader can check the figure.
+  const typical = (store: Store, segment: string): Link[] => {
+    const items = store.items.filter((i) => i.available && i.segment === segment);
+    const mid = median(items.map((i) => i.price));
+    if (mid === null) return [];
+    const [closest] = [...items].sort((a, b) => Math.abs(a.price - mid) - Math.abs(b.price - mid));
+    return [link(store.name, closest!)];
+  };
   const facts: Fact[] = [];
   const add = (text: string, links: Link[]) => facts.push({ id: `f${facts.length + 1}`, text, links });
 
@@ -64,7 +75,7 @@ export function buildFacts(own: Store, rivals: Store[], previous: Store[] = [], 
   for (const p of pricePosition(own, rivals)) {
     const compared = rivals.filter((r) => p.rivals.some((x) => x.store === r.name));
     add(
-      `${p.segment}: ${own.name} median is ${pkr(p.mine)}, the rivals' median is ${pkr(p.market)} ` +
+      `${p.segment}: ${own.name} median is ${price(p.mine)}, the rivals' median is ${price(p.market)} ` +
         `across ${p.rivals.length} rivals' newest listings (gap ${p.gapPct}%).`,
       [own, ...compared].flatMap((s) => typical(s, p.segment)).slice(0, 6),
     );
@@ -109,7 +120,7 @@ const WORDS = "zero one two three four five six seven eight nine ten eleven twel
 
 // Figures in a text, written as digits or as words up to twenty. "zero" and "one" are skipped: they are
 // mostly pronouns ("one of them") and would reject good drafts.
-const numbers = (text: string) => [
+export const numbers = (text: string) => [
   ...(text.match(/\d[\d,]*(\.\d+)?/g) ?? []).map((n) => n.replaceAll(",", "")),
   ...(text.toLowerCase().match(/\b[a-z]+\b/g) ?? []).flatMap((w) => (WORDS.indexOf(w) > 1 ? [String(WORDS.indexOf(w))] : [])),
 ];

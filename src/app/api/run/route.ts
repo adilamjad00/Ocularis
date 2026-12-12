@@ -1,3 +1,4 @@
+import { DEFAULT_BRAND, isBrandId, loadBrand, type Brand } from "@/lib/brands";
 import { brandName } from "@/lib/pains";
 import {
   changeCount,
@@ -19,10 +20,13 @@ let nextAllowed = 0;
 // Everywhere else (the public site) the run replays the last saved scan.
 const LIVE = process.env.LIVE_SCAN === "1";
 
-async function readStores(send: (e: RunEvent) => void): Promise<{ now: Snapshot; previous: Snapshot | null; credits: number }> {
+async function readStores(
+  brand: Brand,
+  send: (e: RunEvent) => void,
+): Promise<{ now: Snapshot; previous: Snapshot | null; credits: number }> {
   if (!LIVE) {
     const t0 = Date.now();
-    const { now, previous } = await loadSnapshots();
+    const { now, previous } = await loadSnapshots(brand.id);
     const products = now.stores.reduce((n, s) => n + s.items.length, 0);
     send({
       type: "step",
@@ -36,7 +40,7 @@ async function readStores(send: (e: RunEvent) => void): Promise<{ now: Snapshot;
 
   // Imported only here: the Olostep client needs its key at import time.
   const { fetchFeed } = await import("@/lib/calls");
-  const list = (await loadWatchList()) ?? [];
+  const list = (await loadWatchList(brand.id)) ?? [];
   const watched = list.filter((s, i) => i === 0 || s.feed !== false);
   if (!watched.length) throw new Error('No store list. Run "npm run scout" first.');
 
@@ -45,7 +49,7 @@ async function readStores(send: (e: RunEvent) => void): Promise<{ now: Snapshot;
     watched.map(async (entry) => {
       const t0 = Date.now();
       try {
-        const res = await fetchFeed(entry.url);
+        const res = await fetchFeed(entry.url, brand.country);
         credits += res.credits ?? 0;
         send({
           type: "step",
@@ -65,10 +69,14 @@ async function readStores(send: (e: RunEvent) => void): Promise<{ now: Snapshot;
   const stores = results.filter((s) => s !== null);
   if (stores[0]?.url !== watched[0]!.url) throw new Error("The brand's own store could not be read");
   const now: Snapshot = { takenAt: new Date().toISOString(), stores };
-  return { now, previous: await previousTo(now), credits };
+  return { now, previous: await previousTo(brand.id, now), credits };
 }
 
-export async function POST() {
+export async function POST(request: Request) {
+  // Only brands with a saved folder can run; the id never reaches a path unchecked.
+  const id = new URL(request.url).searchParams.get("brand") ?? DEFAULT_BRAND;
+  const brand = isBrandId(id) ? await loadBrand(id).catch(() => null) : null;
+  if (!brand) return Response.json({ error: "Unknown brand" }, { status: 404 });
   if (Date.now() < nextAllowed) {
     return Response.json({ error: "A run just finished. Try again in a few seconds." }, { status: 429 });
   }
@@ -79,7 +87,7 @@ export async function POST() {
     async start(controller) {
       const send = (event: RunEvent) => controller.enqueue(encoder.encode(`${JSON.stringify(event)}\n`));
       try {
-        const { now, previous, credits } = await readStores(send);
+        const { now, previous, credits } = await readStores(brand, send);
 
         let t0 = Date.now();
         const changes = changeCount(now, previous);
@@ -94,7 +102,7 @@ export async function POST() {
         });
 
         t0 = Date.now();
-        const pains = await loadPains();
+        const pains = await loadPains(brand.id);
         send({
           type: "step",
           label: "Gather customer complaints",
@@ -106,7 +114,7 @@ export async function POST() {
         });
 
         t0 = Date.now();
-        const { brief, facts } = await makeBrief(now, previous, pains, credits);
+        const { brief, facts } = await makeBrief(brand, now, previous, pains, credits);
         send({
           type: "step",
           label: "Write the three actions",

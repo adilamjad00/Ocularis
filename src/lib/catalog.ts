@@ -6,6 +6,7 @@ export type Item = {
   title: string;
   url: string;
   segment: string;
+  type?: string; // the store's own product type; absent in Limelight snapshots from before the type-based segments
   price: number; // what a shopper pays now
   was: number | null; // pre-discount price, null when not on sale
   available: boolean;
@@ -60,6 +61,7 @@ export function parseFeed(raw: unknown, origin: string): Item[] {
       title: p.title,
       url: `${origin}/products/${p.handle}`,
       segment: segmentOf([p.title, p.product_type, ...p.tags].join(" ")),
+      type: p.product_type.trim(),
       price: cheapest.price,
       was: was > cheapest.price ? was : null,
       available: priced.some((v) => v.available),
@@ -124,14 +126,66 @@ export function diff(before: Item[], after: Item[]): Change[] {
 export const storeId = (url: string) => new URL(url).hostname.replace(/^(www|pk)\./, "").split(".")[0]!;
 
 // The brand first, then its rivals. feed is false once a store has shown it has no product feed.
-export type WatchList = { id: string; url: string; feed: boolean | null }[];
+export type WatchList = { id: string; url: string; feed: boolean | null; name?: string; source?: string }[];
 
-export function watchList(ownUrl: string, rivalUrls: (string | null)[]): WatchList {
+export function watchList(ownUrl: string, rivals: (string | null | { url: string | null; name: string })[]): WatchList {
   const list: WatchList = [];
-  for (const url of [ownUrl, ...rivalUrls]) {
+  for (const entry of [ownUrl, ...rivals]) {
+    const url = typeof entry === "string" || entry === null ? entry : entry.url;
     if (!url) continue;
     const origin = new URL(url).origin;
-    if (!list.some((s) => s.id === storeId(origin))) list.push({ id: storeId(origin), url: origin, feed: null });
+    const name = typeof entry === "object" && entry ? entry.name : undefined;
+    if (!list.some((s) => s.id === storeId(origin))) list.push({ id: storeId(origin), url: origin, feed: null, ...(name && { name }) });
   }
   return list;
+}
+
+// Store's product types -> segment names from the model. A product whose type says nothing ("Bundle",
+// "COSMETICS", a collection name) gets the segment its title names, if exactly one does.
+export function applySegments(stores: Store[], segments: Record<string, string>) {
+  const names = [...new Set(Object.values(segments))].filter((n) => n !== "other");
+  const inTitle = (title: string) => {
+    const words = ` ${title.toLowerCase().replace(/[^a-z0-9&/ -]+/g, " ")} `;
+    const hits = names.filter((n) => words.includes(` ${n} `) || words.includes(` ${n}s `) || words.includes(` ${n.replace(/s$/, "")} `));
+    return hits.length === 1 ? hits[0]! : "other";
+  };
+  for (const store of stores)
+    for (const item of store.items) {
+      const byType = segments[item.type ?? ""] ?? "other";
+      item.segment = byType === "other" ? inTitle(item.title) : byType;
+    }
+}
+
+// The product types worth naming, most common first, each with a sample title for context.
+export function productTypes(stores: Store[], max = 400): { type: string; count: number; example: string }[] {
+  const byType = new Map<string, { count: number; example: string }>();
+  for (const item of stores.flatMap((s) => s.items)) {
+    if (!item.type) continue;
+    const entry = byType.get(item.type) ?? { count: 0, example: item.title };
+    entry.count++;
+    byType.set(item.type, entry);
+  }
+  return [...byType]
+    .map(([type, e]) => ({ type, ...e }))
+    .sort((a, b) => b.count - a.count)
+    .slice(0, max);
+}
+
+// Model output is untrusted: keep only known types and short plain segment names. Of those names, the `max`
+// covering the most products survive; types under any other name become "other".
+export function cleanSegments(
+  assignments: { type: string; segment: string }[],
+  types: { type: string; count: number }[],
+  max = 10,
+): Record<string, string> {
+  const named: Record<string, string> = {};
+  for (const { type, segment } of assignments) {
+    if (!types.some((t) => t.type === type) || type in named) continue;
+    const name = segment.trim().toLowerCase();
+    named[type] = /^[a-z0-9][a-z0-9 &/-]{0,29}$/.test(name) ? name : "other";
+  }
+  const size = new Map<string, number>();
+  for (const t of types) if (named[t.type] && named[t.type] !== "other") size.set(named[t.type]!, (size.get(named[t.type]!) ?? 0) + t.count);
+  const kept = new Set([...size].sort((a, b) => b[1] - a[1]).slice(0, max).map(([name]) => name));
+  return Object.fromEntries(Object.entries(named).map(([type, name]) => [type, kept.has(name) ? name : "other"]));
 }

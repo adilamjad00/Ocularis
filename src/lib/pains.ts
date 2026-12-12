@@ -6,8 +6,8 @@ export const CATEGORIES = [
   "wrong or damaged item",
   "refunds and exchanges",
   "customer service",
-  "fabric and stitching quality",
-  "size and fit",
+  "product quality",
+  "size, fit or shade",
   "sale and pricing",
   "website and payment",
 ] as const;
@@ -104,6 +104,13 @@ const NAMES: Record<string, string> = {
   mariab: "Maria.B",
   nishatlinen: "Nishat Linen",
   crossstitch: "Cross Stitch",
+  colourpop: "ColourPop",
+  shopmissa: "Shop Miss A",
+  kyliecosmetics: "Kylie Cosmetics",
+  fentybeauty: "Fenty Beauty",
+  rarebeauty: "Rare Beauty",
+  elfcosmetics: "e.l.f. Cosmetics",
+  lagirlusa: "L.A. Girl",
 };
 
 // Store ids are hostnames; searches and readers need the brand's own name.

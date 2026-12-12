@@ -1,15 +1,23 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
-import type { Brief } from "@/lib/brief";
+import { DEFAULT_BRAND, isBrandId, loadBrand } from "@/lib/brands";
 import { toCsv } from "@/lib/csv";
 import { brandName } from "@/lib/pains";
+import { loadBrief } from "@/lib/run";
 
 // The price position table as a spreadsheet: one row per segment, one column per rival.
-export async function GET() {
-  const brief: Brief = JSON.parse(await readFile(path.join(process.cwd(), "data", "brief.json"), "utf8"));
+export async function GET(request: Request) {
+  const id = new URL(request.url).searchParams.get("brand") ?? DEFAULT_BRAND;
+  const brand = isBrandId(id) ? await loadBrand(id).catch(() => null) : null;
+  const brief = brand ? await loadBrief(brand.id) : null;
+  if (!brand || !brief) return Response.json({ error: "Unknown brand" }, { status: 404 });
   const rivals = [...new Set(brief.position.flatMap((p) => p.rivals.map((r) => r.store)))];
   const rows = [
-    ["segment", brandName(brief.brand), "rivals median", "gap %", ...rivals.map(brandName)],
+    [
+      "segment",
+      `${brand.name} (${brand.currency})`,
+      "rivals median",
+      "gap %",
+      ...rivals.map(brandName),
+    ],
     ...brief.position.map((p) => [
       p.segment,
       p.mine,

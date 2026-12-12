@@ -1,24 +1,27 @@
 // Customer pain radar: complaints about the brand and its top rivals, grouped into themes.
-// Writes data/pains.json, which "npm run brief" folds into the brief. About 20 Olostep credits per query.
-// Usage: npm run radar   (run "npm run scan" first: it supplies the brand and rivals)
-import { readdir, readFile, writeFile } from "node:fs/promises";
+// Writes data/brands/<id>/pains.json, which "npm run brief" folds into the brief. About 20 credits per query.
+// Usage: npm run radar [-- <brand id> [queries]]   (run "npm run scan" first: it supplies the brand and rivals)
+// Queries defaults to 3: two about the brand, one about its top 3 rivals. Pass 1 to search only the brand.
 import { labelComplaints } from "../src/lib/advise";
+import { brandArg, loadBrand, writeBrandJson } from "../src/lib/brands";
 import { searchPages } from "../src/lib/calls";
-import type { Store } from "../src/lib/catalog";
 import { brandName, pageBrand, snippetsOf, themesOf, type Page } from "../src/lib/pains";
+import { loadSnapshots } from "../src/lib/run";
 
-const DIR = "data/snapshots";
-const latest = (await readdir(DIR)).filter((f) => f.endsWith(".json")).sort().at(-1);
-if (!latest) throw new Error('No snapshot yet. Run "npm run scan" first.');
-const { stores }: { stores: Store[] } = JSON.parse(await readFile(`${DIR}/${latest}`, "utf8"));
-const [own, ...rivals] = stores.map((s) => ({ id: s.name, name: brandName(s.name) }));
+const brand = await loadBrand(brandArg(process.argv[2]));
+const queryCount = Number(process.argv[3] ?? 3);
+const { stores } = (await loadSnapshots(brand.id)).now;
+const [own, ...rivals] = stores.map((s) => ({ id: s.name, name: s.name === brand.id ? brand.name : brandName(s.name) }));
 const watched = rivals.slice(0, 3);
 
+// The Limelight wording is kept so its cached searches still match.
 const queries = [
   `${own!.name} online order complaint`,
-  `${own!.name} clothing review refund delivery problem`,
+  brand.segments === "titles"
+    ? `${own!.name} clothing review refund delivery problem`
+    : `${own!.name} review refund delivery problem`,
   `${watched.map((r) => `"${r.name}"`).join(" OR ")} online order complaint`,
-];
+].slice(0, queryCount === 1 ? 1 : 3);
 
 const t0 = Date.now();
 const pages: Page[] = [];
@@ -32,7 +35,8 @@ for (const query of queries) {
     const host = new URL(page.url).hostname;
     // The stores' own pages are policy text and product grids, not customers' words.
     const ownStore = stores.some((s) => new URL(s.url).hostname.replace(/^www\./, "") === host.replace(/^www\./, ""));
-    const relevant = !ownStore && /trustpilot|complaint|reddit|facebook|linkedin|instagram|\.pk$/.test(host);
+    const local = new RegExp(`\\.${brand.country.toLowerCase()}$`).test(host);
+    const relevant = !ownStore && (local || /trustpilot|complaint|reddit|facebook|linkedin|instagram|sitejabber|bbb\.org/.test(host));
     if (relevant && !pages.some((p) => p.url === page.url)) pages.push(page);
   }
 }
@@ -43,10 +47,13 @@ const themes = themesOf(snippets, labels, [own!.id, ...watched.map((r) => r.id)]
   pageBrand(url, stores.map((s) => ({ id: s.name, url: s.url }))),
 );
 
-await writeFile(
-  "data/pains.json",
-  JSON.stringify({ generatedAt: new Date().toISOString(), queries, credits, seconds: Math.round((Date.now() - t0) / 1000), themes }, null, 2),
-);
+await writeBrandJson(brand.id, "pains.json", {
+  generatedAt: new Date().toISOString(),
+  queries,
+  credits,
+  seconds: Math.round((Date.now() - t0) / 1000),
+  themes,
+});
 
 console.log(`${labels.length} of ${snippets.length} snippets labelled`);
 const complaints = labels.filter((l) => l.category !== "none").length;
