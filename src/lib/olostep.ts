@@ -1,0 +1,34 @@
+import Olostep from "olostep";
+import { createHash } from "node:crypto";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
+
+// One client. Short timeout and one retry, so a stalled call fails fast in the demo.
+export const olostep = new Olostep({
+  apiKey: process.env.OLOSTEP_API_KEY,
+  timeoutMs: 60_000,
+  retry: { maxRetries: 1, initialDelayMs: 1000 },
+});
+
+const CACHE_DIR = path.join(process.cwd(), "data", "cache");
+
+export type Metered<T> = { value: T; credits: number; ms: number; cached: boolean };
+
+// Disk cache keyed by call name and args. A repeat run costs zero credits.
+export async function metered<T>(
+  name: string,
+  args: unknown,
+  run: () => Promise<{ value: T; credits: number }>,
+): Promise<Metered<T>> {
+  const key = createHash("sha1").update(name + JSON.stringify(args)).digest("hex");
+  const file = path.join(CACHE_DIR, `${name}-${key}.json`);
+  try {
+    const hit = JSON.parse(await readFile(file, "utf8")) as { value: T };
+    return { value: hit.value, credits: 0, ms: 0, cached: true };
+  } catch {}
+  const t0 = Date.now();
+  const out = await run();
+  await mkdir(CACHE_DIR, { recursive: true });
+  await writeFile(file, JSON.stringify({ value: out.value, credits: out.credits }));
+  return { value: out.value, credits: out.credits, ms: Date.now() - t0, cached: false };
+}
