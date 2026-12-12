@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Working notes for coding agents on Nazar. Read [README.md](README.md) for what it is and [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md) for what's next. Update [docs/PROGRESS.md](docs/PROGRESS.md) when a step lands.
+Working notes for coding agents on Nazar. Read [README.md](README.md) for what it is and [docs/PROGRESS.md](docs/PROGRESS.md) for what's left. It lists open work only: when a step lands, remove it from there.
 
 @AGENTS.md
 

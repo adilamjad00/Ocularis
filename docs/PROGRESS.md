@@ -1,135 +1,73 @@
-# Progress
+# Progress: what's left
 
-Last updated: Sat 12 Dec 2026, evening PKT. Code freeze Sun 08:30, submit by 09:30, deadline 10:00.
+Last updated: Sat 12 Dec 2026, evening PKT. Deadline Sun 13 Dec, 10:00 PKT.
 
-Legend: `[x]` done and verified · `[ ]` not done · `[~]` partly done (see note).
+Only open work is listed here. Finished work is in git history and [ARCHITECTURE.md](ARCHITECTURE.md). Live: https://nazar-olostep.vercel.app
 
-## Credit ledger
+Legend: `[ ]` not done · `[~]` partly done (see note).
 
-Olostep trial: 500 credits. **Rule: build and submit within these. No top-ups.**
+## Strategy
 
-| Spent on | Credits |
+1. **Polish and submit first.** Secure a working submission before building more.
+2. **Build new features on a branch.** Vercel gives each branch its own preview URL, so the live demo stays untouched until a feature is proven.
+3. **Hard cutoff at 02:00.** What's finished and tested gets merged; the rest is dropped. Sunday morning is only the scan and submitting.
+
+## Credits
+
+About **246 left** by our count (check the dashboard). Olostep trial only, no top-ups.
+
+| Keep back | Credits |
 |---|---|
-| Gate, first calls, onboarding, rival discovery | ~151 (dashboard showed 349 left after these) |
-| Feed tests and 3 scans | ~30 |
-| Complaint radar (reported by Search) | 62 |
-| Scan from the scout list (8 stores + Sapphire's missing feed) | 9 |
-| **Left, by our count** | **~246** (check the dashboard) |
-
-| Still planned | Credits |
-|---|---|
-| Live run tests on a machine with `LIVE_SCAN=1` | ≤ 8 |
 | Sunday morning scan | 8 |
-| Demo-day live run | ≤ 8 |
-| **Planned total** | **≤ 24**, leaving a reserve of 200+ |
+| Retries and surprises | ~30 |
+| **Free for new features** | **~200** |
 
-Hard stops: no `llm_extract` in loops, no new radar searches, no Olostep calls from the public site.
+Rules: no `llm_extract` in loops, no Olostep calls from the public site, and check for a product feed with a free direct request before spending credits on a new store.
 
-## Phase 0: Setup and feasibility gate
+## Must do: submission
 
-- [x] Next.js 16, Tailwind, TypeScript scaffold; plan locked in [PLAN.md](PLAN.md)
-- [x] Olostep client with 60 s timeout, 1 retry, on-disk cache (`metered()`)
-- [x] Fix: package marked as ES module so scripts run
-- [x] `npm run gate`: product read on Khaadi, Sapphire, Limelight
-- [x] `npm run gate`: complaint search returns real reviews
-- [x] Decision: stay with fashion (gate passed)
-- [x] Fixes found by the gate: one-type-per-field schema, `SG` location for PKR, product URL discovery, retry over sold-out items
-
-## Phase 1: Onboarding and rival discovery
-
-- [x] Brand profile from the brand's own page (`onboard`)
-- [x] 5 to 8 rivals with store URLs via Answers (`findRivals`); `NOT_FOUND` stays null
-- [x] Rival list cleaned in code: no self, no repeats (`parseRivals`, tested)
-- [x] Scout result feeds the scan (`data/stores.json`); a store without a feed is tried once, then skipped (Sapphire)
-- [ ] Brands other than Limelight tried end to end (skipped: costs ~40 credits per brand)
-
-## Phase 2: Catalog and price table
-
-- [x] Shopify `/products.json` reader: 250 products for 1 credit
-- [x] Fix: wrapped lines in Olostep text output
-- [x] Fix: `country=PK` for local prices (Sana Safinaz was +15%)
-- [x] Segments from titles, price position by segment, sale and sold-out summary
-- [x] Snapshot diff: new, price down/up, sold out, restocked (tested)
-- [x] Scan of 8 stores, about 2,000 products, 8 credits
-- [x] Prices checked against direct fetches, one product per store
-- [ ] Non-Shopify rivals (Khaadi, Sapphire): out of scope for the hackathon
-
-## Phase 3: Morning brief
-
-- [x] Facts computed in code, each with source product links
-- [x] Groq writes three actions from the facts
-- [x] Grounding check: unknown facts or invented numbers (digits and words) are rejected
-- [x] Brief page: actions with sources, price table, stores table, "coming next" cards
-- [x] Checked on desktop and mobile widths
-- [ ] Overnight changes in the brief (needs Sunday's scan)
-
-## Phase 4: Customer pain radar
-
-- [x] Olostep Search with page text, 3 queries, 62 credits
-- [x] Snippets: duplicates removed, pages take turns, store pages and same-name foreign shops skipped
-- [x] Model labels comments into fixed categories only; code counts and keeps quotes
-- [x] Page-brand check stops one brand's reviews counting against another
-- [x] Batches of 20 with retry, survives Groq's 8,000 tokens a minute
-- [x] Complaints feed the brief and have their own page section
-- [~] Evidence is thin: 7 pages; rival themes rest on one page each
-
-## Phase 5: Live run, trace, export
-
-- [x] Credits and seconds shown in the page footer
-- [x] "Run now" button streaming each step with seconds and credits (`/api/run`)
-- [x] Credit-safe: without `LIVE_SCAN=1` the run replays the saved scan and never calls Olostep
-- [x] At most one run every 10 seconds; errors show a plain message, details stay in the server log
-- [x] CSV export: price position by segment with each rival's median (`/api/prices`), formula-safe
-- [ ] Live mode (`LIVE_SCAN=1`) exercised through the button (its feed calls are the ones `npm run scan` already proved)
-
-## Phase 6: Always on (optional)
-
-- [x] Scan diffs against an older snapshot (the core of "overnight")
-- [ ] Olostep Monitors and webhook: cut unless everything else is done by 23:00
-
-## Phase 7: Ship
-
-- [x] README, CLAUDE.md, architecture, plan, demo runbook
-- [x] Code on GitHub (`main`)
-- [x] Shared run logic (`src/lib/run.ts`) used by `npm run brief` and the button
-- [ ] Latest work committed and pushed (owner does this)
-- [ ] Deployed to Vercel, public URL checked
-- [ ] Backup video recorded
-- [ ] Sunday 06:30: scan and brief, review the three actions
+- [ ] Commit and push the quote cleanup, refreshed brief, submission kit and live URL
+- [ ] Check whether the submission form can be edited after submitting
+- [ ] Record the backup video (2-minute script in [DEMO.md](DEMO.md)) on the live site
+- [ ] Put the video link in [SUBMISSION.md](SUBMISSION.md)
+- [ ] Submit tonight if the form allows edits; otherwise keep this version as the fallback
+- [ ] Sunday 06:30: `npm run scan`, then `npm run brief` (~8 credits); read the three actions; commit and push
+- [ ] Check that the overnight changes appear in the brief and on the live site
 - [ ] 08:30 code freeze
-- [ ] Posts written, submission form sent by 09:30
+- [ ] 09:00 to 09:30: posts and submission form from [SUBMISSION.md](SUBMISSION.md)
 
-## Measured
+## Should do: small checks
 
-| What | Result |
-|---|---|
-| Product page via `llm_extract` | 10 credits, 6 to 26 s |
-| Product feed scrape | 1 credit, 250 products |
-| Full scan, 8 stores | 8 credits |
-| Answers, rival list | 20 credits, ~17 s, 8 real rivals |
-| Onboarding extract | 10 credits, ~8 s |
-| Complaint radar | 62 credits; 7 relevant pages, 54 snippets, about 30 complaints |
-| Groq brief, `openai/gpt-oss-120b` | 2.5 to 7 s |
+- [ ] Try "Run now" once locally with `LIVE_SCAN=1` (feeds cached per hour, ≤ 8 credits)
+- [~] Complaint radar evidence is thin (7 pages; rival themes rest on one page each): present counts as "what we found", don't spend more credits on it
 
-## Decisions
+## Next level: Tier 1 (biggest impact for judges, tonight)
 
-| Decision | Why |
-|---|---|
-| Stay with fashion | Gate passed on all three brands |
-| Shopify feed instead of Map + `llm_extract` per product | ~300x cheaper and faster |
-| Scrape from `SG`; `country=PK` on feeds | Local PKR prices |
-| Groq `openai/gpt-oss-120b` | The key provided; fast |
-| Facts in code; model only picks, words and labels | Every figure checkable; model output untrusted |
-| Commit `data/` (brief, pains, snapshots) | The deployed page and Sunday's diff need them |
-| Public site never calls Olostep | Anyone could spend the credits |
-| Rival list saved to `data/stores.json` | Scout runs once (30 credits); every scan reuses it |
-| Owner commits and pushes by hand | Owner's choice |
+Goal: show that Nazar works for any Shopify store in any country, not only Pakistan. Build in this order; each step works on its own.
 
-## Known issues
+- [ ] **Currency and country per brand.** Replace the fixed `country=PK` and PKR with values per store in `data/stores.json`. 0 credits.
+- [ ] **Segments for any product type.** Have the model group each store's product types and tags into comparable segments, replacing the fashion-only title rules. Works for cosmetics, electronics, furniture. 0 credits (Groq).
+- [ ] **One global showcase brand.** A brand from another market (for example the US or UK) with its own rivals, local currency and complaints. Check feeds for free first. ~55 credits (scout 30, scan ~8, one complaint search ~20).
+- [ ] **Brand picker on the page.** Switch between Limelight and the showcase brands; each brief is saved, so the public site still spends nothing.
+- [ ] **"Ask Nazar".** A chat where the agent answers questions such as "Why is Beechtree cheaper on 2-pieces?" by choosing its own tools over the saved data, showing each step. The clearest "agent at work" moment. 0 credits (reads saved data, not Olostep).
+- [ ] **A second global showcase brand**, only if credits allow. ~55 credits.
 
-- Feeds give only the newest 250 products; figures describe new listings.
-- Khaadi and Sapphire aren't Shopify, so they're missing from the price table.
+## Next level: Tier 2 (only if Tier 1 is done before midnight)
+
+- [ ] **Price history chart.** Trend lines per segment across snapshots. 0 credits.
+- [ ] **Brief delivered by email each morning.** Makes "watched overnight" real.
+- [ ] **Shareable brief link per brand.**
+
+## Skip for this hackathon
+
+- **Olostep Monitors and webhook diff.** Credit cost undocumented; the scan already diffs snapshots.
+- **Non-Shopify stores (Khaadi, Sapphire).** AI extraction costs 10 credits per product.
+- **More complaint searches for Limelight.** ~60 credits for evidence we already have.
+- **Trying other brands without the showcase plan.** Each new brand costs ~40 credits to onboard.
+
+## Known limits (say them, don't fix them now)
+
+- Feeds return each store's newest 250 products, so figures describe new listings.
 - Premium rivals pull the median up, so price gaps look large.
-- Segments are title rules; unmatched products are skipped.
+- Segments are title rules until the Tier 1 segment work lands.
 - Brief wording and complaint counts vary a little between runs.
-- Some quotes keep Trustpilot page furniture ("Review of LIMELIGHT ... 16 hours ago").

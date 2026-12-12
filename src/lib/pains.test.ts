@@ -31,6 +31,19 @@ test("pages take turns before the cap", () => {
   assert.deepEqual(snippets.map((s) => s.url), ["a", "b", "a", "b"]);
 });
 
+test("strips review-site headers and dates", () => {
+  const text =
+    "Review of LIMELIGHT RE RehnaGul 2 reviews GB 16 hours ago Refund I placed an order and nobody replied to me after that.\n" +
+    "Customer service is zero and my order still has not arrived after weeks. December 3, 2026 Unprompted review";
+  assert.deepEqual(
+    snippetsOf([{ url: "u", title: "", text }]).map((s) => s.text),
+    [
+      "Refund I placed an order and nobody replied to me after that.",
+      "Customer service is zero and my order still has not arrived after weeks.",
+    ],
+  );
+});
+
 test("caps snippets per page", () => {
   const text = Array.from({ length: 10 }, (_, i) => long(`Complaint ${i}`)).join("\n");
   assert.equal(snippetsOf([{ url: "u", title: "", text }], 3).length, 3);

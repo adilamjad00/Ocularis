@@ -4,6 +4,8 @@
 
 Built for the Olostep "Agents at Work" hackathon (submission Sun 13 Dec 2026, 10:00 PKT).
 
+**Live: https://nazar-olostep.vercel.app** (press "Run now" to watch it work; the public site replays the saved scan and spends no credits)
+
 ## What it does
 
 1. **Finds the rivals.** Reads the brand's own site, then asks Olostep Answers for 5 to 8 Pakistani competitors with their store URLs.
@@ -25,7 +27,7 @@ The demo brand is Limelight, watched against Beechtree, Sana Safinaz, Generation
 | Complaint radar, 3 searches with 5 pages each | 62 credits (reported by Search) |
 | Single product page via AI extraction | 10 credits, 6 to 26 seconds (not used in the scan) |
 
-Credit figures are Olostep's documented prices: only Search reports what it used. See [docs/PROGRESS.md](docs/PROGRESS.md) for how they were measured.
+Credit figures are Olostep's documented prices: only Search reports what it used. Times and counts come from real runs on 12 Dec 2026.
 
 ## Run it
 
@@ -83,9 +85,10 @@ Every Olostep response is cached in `data/cache/`, so repeating a command costs 
 ## Docs
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the pipeline and modules fit together
-- [docs/PROGRESS.md](docs/PROGRESS.md): what's built, what was measured, decisions and known issues
+- [docs/PROGRESS.md](docs/PROGRESS.md): open work only: submission checklist, credits, next-level ideas
 - [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md): what's left until submission, step by step
 - [docs/DEMO.md](docs/DEMO.md): morning runbook and demo script
+- [docs/SUBMISSION.md](docs/SUBMISSION.md): form text and launch posts
 - [docs/PLAN.md](docs/PLAN.md): the original locked plan
 - [CLAUDE.md](CLAUDE.md): working notes for coding agents
 

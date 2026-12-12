@@ -25,7 +25,10 @@ const clean = (line: string) =>
     .replace(/^[\s>#*\-\d.]+/, "")
     .replace(/[*_`]+/g, "")
     .replace(/\s+/g, " ")
-    .trim();
+    .trim()
+    // Review-site furniture around the customer's words.
+    .replace(/^Review of .*?\b\d+ (?:minutes?|hours?|days?|weeks?|months?) ago\s+/i, "")
+    .replace(/\s+[A-Z][a-z]+ \d{1,2}, \d{4}(?:\s+(?:Unprompted|Invited|Verified) review)?$/, "");
 
 const norm = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 

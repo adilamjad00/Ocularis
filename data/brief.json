@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-12T12:12:38.142Z",
-  "snapshotAt": "2026-12-12T11:31:49.605Z",
-  "previousAt": null,
+  "generatedAt": "2026-12-12T12:33:02.286Z",
+  "snapshotAt": "2026-12-12T12:18:22.902Z",
+  "previousAt": "2026-12-12T11:31:49.605Z",
   "brand": "limelight",
   "model": "openai/gpt-oss-120b",
   "actions": [
     {
       "title": "Upgrade fabric and stitching quality",
-      "why": "Four complaints cite fabric and stitching problems; fixing these will stop negative reviews and reduce return risk.",
+      "why": "Address the 5 fabric‑and‑stitching complaints reported across two web pages to prevent negative reviews and returns.",
       "facts": [
         {
-          "id": "f16",
-          "text": "Customers complain about limelight, fabric and stitching quality: 4 complaints across 2 web pages.",
+          "id": "f20",
+          "text": "Customers complain about limelight, fabric and stitching quality: 5 complaints across 2 web pages.",
           "links": [
             {
               "label": "trustpilot.com: \"They dont shrink their clothes. I bought a 2 piece khaddar suit from Limelight and it shrunk on the first wash. The sleeves, the daman, the...\"",
@@ -30,41 +30,13 @@
       ]
     },
     {
-      "title": "Streamline delivery and fulfillment",
-      "why": "Four complaints report late or missing deliveries; improving logistics will boost customer satisfaction and lower service tickets.",
+      "title": "Trim discount depth on newest listings",
+      "why": "Limelight’s median discount of 40% on 117 newest listings is higher than beechtree’s 30% and crossstitch’s 25%; lowering the discount will protect margin while still being cheaper than rivals.",
       "facts": [
         {
-          "id": "f17",
-          "text": "Customers complain about limelight, late or missing delivery: 4 complaints across 2 web pages.",
+          "id": "f12",
+          "text": "limelight has 117 of 250 newest listings on sale, median discount 40%.",
           "links": [
-            {
-              "label": "www.trustpilot.com: \"Review of LIMELIGHT RE RehnaGul 2 reviews GB 16 hours ago Refund I placed an order from UK to be delivered in Pakistan. I had an acknowledge...\"",
-              "url": "https://www.trustpilot.com/reviews/6b155536ca78852fb9630049"
-            },
-            {
-              "label": "www.trustpilot.com: \"Very disappointing, from a big brand like them, customer service is zero. Not happy at all. My order still hasn't arrived. Not sure what's h...\"",
-              "url": "https://www.trustpilot.com/reviews/6b155536ca78852fb9630049"
-            },
-            {
-              "label": "trustpilot.com: \"The last order I placed was said to be delivered 3-5 working days on 5th day I reached out to them as my family was returning back to UK and...\"",
-              "url": "https://trustpilot.com/review/limelight.pk"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "title": "Trim median discount to protect margins",
-      "why": "Limelight’s median discount is 40%, higher than beechtree’s 30% and crossstitch’s 25%; lowering discount will align with lower‑priced rivals and preserve profit.",
-      "facts": [
-        {
-          "id": "f8",
-          "text": "limelight has 129 of 250 newest listings on sale, median discount 40%.",
-          "links": [
-            {
-              "label": "limelight: Grip Kurti-Embroidered (Pret), PKR 990",
-              "url": "https://www.limelight.pk/products/p8089tp-xsm-mtd"
-            },
             {
               "label": "limelight: Metallic Gold Earrings, PKR 270",
               "url": "https://www.limelight.pk/products/i6615er-fre-gdn"
@@ -72,12 +44,16 @@
             {
               "label": "limelight: Heart Pompom Drop Earrings, PKR 240",
               "url": "https://www.limelight.pk/products/i5508er-fre-spk"
+            },
+            {
+              "label": "limelight: Pompom Earrings, PKR 120",
+              "url": "https://www.limelight.pk/products/i5510er-fre-brn"
             }
           ]
         },
         {
-          "id": "f9",
-          "text": "beechtree has 38 of 250 newest listings on sale, median discount 30%.",
+          "id": "f13",
+          "text": "beechtree has 39 of 250 newest listings on sale, median discount 30%.",
           "links": [
             {
               "label": "beechtree: 3 PIECE PRINTED LAWN SUIT-SKY SERENITY (UNSTITCHED), PKR 2,495",
@@ -94,7 +70,7 @@
           ]
         },
         {
-          "id": "f13",
+          "id": "f17",
           "text": "crossstitch has 46 of 250 newest listings on sale, median discount 25%.",
           "links": [
             {
@@ -108,6 +84,30 @@
             {
               "label": "crossstitch: BLANC BLOOM, PKR 2,170",
               "url": "https://crossstitch.pk/products/blanc-bloom"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Increase 2‑piece stock for upcoming season",
+      "why": "Beechtree has sold out 60 two‑piece items and limelight has only 12 two‑piece in stock among its newest listings, creating a clear inventory gap to capture demand.",
+      "facts": [
+        {
+          "id": "f14",
+          "text": "beechtree has 118 of 250 newest listings sold out, 60 of them 2-piece; among limelight's newest listings, 12 2-piece are in stock.",
+          "links": [
+            {
+              "label": "beechtree: 2 PIECE SOLID POPLIN VISCOSE SUIT (PRET), PKR 10,990",
+              "url": "https://beechtree.pk/products/bt2260001pr0205-beige"
+            },
+            {
+              "label": "beechtree: 2 PIECE EMBROIDERED TWO TONE MISSOURI SUIT (PRET), PKR 9,990",
+              "url": "https://beechtree.pk/products/bt1260002pr0110aa-shocking-pink"
+            },
+            {
+              "label": "beechtree: 2 PIECE EMBROIDERED TWO WAY SLUB SUIT (HIGH CASUAL), PKR 10,990",
+              "url": "https://beechtree.pk/products/bt1260006hc3045aa-hot-pink"
             }
           ]
         }
@@ -141,9 +141,9 @@
     },
     {
       "segment": "dupatta/shawl",
-      "mine": 1399,
+      "mine": 1449,
       "market": 3950,
-      "gapPct": -65,
+      "gapPct": -63,
       "rivals": [
         {
           "store": "beechtree",
@@ -161,9 +161,9 @@
     },
     {
       "segment": "kids",
-      "mine": 3289,
-      "market": 7000,
-      "gapPct": -53,
+      "mine": 3429.3,
+      "market": 4499,
+      "gapPct": -24,
       "rivals": [
         {
           "store": "beechtree",
@@ -175,7 +175,7 @@
         },
         {
           "store": "edenrobe",
-          "price": 7000
+          "price": 3000
         }
       ]
     },
@@ -270,7 +270,7 @@
     {
       "segment": "trousers",
       "mine": 1499,
-      "market": 6045,
+      "market": 5970,
       "gapPct": -75,
       "rivals": [
         {
@@ -279,7 +279,7 @@
         },
         {
           "store": "crossstitch",
-          "price": 3100
+          "price": 2950
         }
       ]
     }
@@ -305,12 +305,17 @@
           "text": "I am extremely disappointed with the quality of the dress I purchased from limelight. I wore it for the very first time today, and within just an hour, the overlock started coming apart."
         },
         {
+          "id": "s18",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7512899060668997632/",
+          "text": "The dress was clearly not properly stitched and seemed to rely only on overlocking. This was extremely embarrassing, especially as I was in a crowded place when it happened and the entire situation drew unwanted attention."
+        },
+        {
           "id": "s33",
           "url": "https://trustpilot.com/review/limelight.pk",
           "text": "I must say they have bad aftersale service. I order shalwar kameez. But it sound like used and wrinkled. And when i lodge complaint they say customer service is busy"
         }
       ],
-      "count": 4,
+      "count": 5,
       "pages": 2
     },
     {
@@ -318,14 +323,14 @@
       "category": "late or missing delivery",
       "quotes": [
         {
-          "id": "s4",
-          "url": "https://www.trustpilot.com/reviews/6b155536ca78852fb9630049",
-          "text": "Review of LIMELIGHT RE RehnaGul 2 reviews GB 16 hours ago Refund I placed an order from UK to be delivered in Pakistan. I had an acknowledgement of the order and thats it. No email after that."
+          "id": "s1",
+          "url": "https://www.trustpilot.com/users/6ac5670b00f873edfd56db1e",
+          "text": "Subject Very Disappointing Experience - Order Worth Rs. 35,000 Subject: Very Disappointing Experience - Order Worth Rs. 35,000 I am writing to share my extremely disappointing experience with Limelight online shopping. I placed an order for dresses worth Rs. 35,000."
         },
         {
           "id": "s9",
           "url": "https://www.trustpilot.com/reviews/6b155536ca78852fb9630049",
-          "text": "Very disappointing, from a big brand like them, customer service is zero. Not happy at all. My order still hasn't arrived. Not sure what's happening, will not be ordering from Limelight again as they have poor refund policy. December 3, 2026 Unprompted review"
+          "text": "Very disappointing, from a big brand like them, customer service is zero. Not happy at all. My order still hasn't arrived. Not sure what's happening, will not be ordering from Limelight again as they have poor refund policy."
         },
         {
           "id": "s37",
@@ -339,53 +344,7 @@
         }
       ],
       "count": 4,
-      "pages": 2
-    },
-    {
-      "brand": "limelight",
-      "category": "customer service",
-      "quotes": [
-        {
-          "id": "s12",
-          "url": "https://www.trustpilot.com/users/6ac5670b00f873edfd56db1e",
-          "text": "I contacted the Limelight helpline on WhatsApp, but I did not receive any proper help — just the same scripted replies. I wasted two full days, my time and fuel, and it was extremely annoying and frustrating."
-        },
-        {
-          "id": "s39",
-          "url": "https://trustpilot.com/review/limelight.pk",
-          "text": "I had reached out to them to change my address as they had taken too long and no will be there to receive my parcel so I'd asked to parcel to my family friends and they would hopefully find a way to send over to me."
-        },
-        {
-          "id": "s43",
-          "url": "https://trustpilot.com/review/limelight.pk",
-          "text": "Totally rubbish and terrible. I will be contacting my UK bank to get my money back as I am not the one who received the package. Their online should be closed down as they have rubbish customer service and don't know how to deal with customers. A total nightmare to deal with and extremely expensive, found Mariah B clothes just a couple of 1000 Rupees expensive but amazing quality."
-        }
-      ],
-      "count": 3,
-      "pages": 2
-    },
-    {
-      "brand": "sanasafinaz",
-      "category": "refunds and exchanges",
-      "quotes": [
-        {
-          "id": "s10",
-          "url": "https://trustpilot.com/review/sanasafinaz.com",
-          "text": "I then took the suit to the MM Alam Road branch in Lahore to request an exchange or replacement, but the manager told me it could not be handled in-store since the order was placed online and shipped from Karachi."
-        },
-        {
-          "id": "s20",
-          "url": "https://trustpilot.com/review/sanasafinaz.com",
-          "text": "My experience with Sana Safinaz was very disappointing. I ordered 9 articles, but I only received 7 — and one of them was missing the shalwar (bottom piece). I contacted their customer service for a refund, but I haven’t received any response so far."
-        },
-        {
-          "id": "s44",
-          "url": "https://trustpilot.com/review/sanasafinaz.com",
-          "text": "Response time to a question is really slow. why? I am still waiting for a refund or a credit note for a article I placed an order for online which was not available. Now I either want a refund or cr"
-        }
-      ],
-      "count": 3,
-      "pages": 1
+      "pages": 3
     },
     {
       "brand": "limelight",
@@ -400,10 +359,87 @@
           "id": "s14",
           "url": "https://www.trustpilot.com/reviews/6b155536ca78852fb9630049",
           "text": "When I asked them for a refund for the order not in stock which is their fault, as they accepted the order, I was told that they do not provide refund and I will either need to choose another dress or take a credit note."
+        },
+        {
+          "id": "s43",
+          "url": "https://trustpilot.com/review/limelight.pk",
+          "text": "Totally rubbish and terrible. I will be contacting my UK bank to get my money back as I am not the one who received the package. Their online should be closed down as they have rubbish customer service and don't know how to deal with customers. A total nightmare to deal with and extremely expensive, found Mariah B clothes just a couple of 1000 Rupees expensive but amazing quality."
+        }
+      ],
+      "count": 3,
+      "pages": 3
+    },
+    {
+      "brand": "limelight",
+      "category": "customer service",
+      "quotes": [
+        {
+          "id": "s12",
+          "url": "https://www.trustpilot.com/users/6ac5670b00f873edfd56db1e",
+          "text": "I contacted the Limelight helpline on WhatsApp, but I did not receive any proper help — just the same scripted replies. I wasted two full days, my time and fuel, and it was extremely annoying and frustrating."
+        },
+        {
+          "id": "s39",
+          "url": "https://trustpilot.com/review/limelight.pk",
+          "text": "I had reached out to them to change my address as they had taken too long and no will be there to receive my parcel so I'd asked to parcel to my family friends and they would hopefully find a way to send over to me."
         }
       ],
       "count": 2,
       "pages": 2
+    },
+    {
+      "brand": "sanasafinaz",
+      "category": "wrong or damaged item",
+      "quotes": [
+        {
+          "id": "s5",
+          "url": "https://trustpilot.com/review/sanasafinaz.com",
+          "text": "I am extremely disappointed with my online shopping experience with Sana Safinaz. I ordered a suit online, and when it arrived, it was faulty — there were prominent stains on the white fabric, which was embarrassing in itself. What made it worse was the customer service response. I submitted a complaint online and received only an automated reply saying my concern had been forwarded to the relevant department and that I would be contacted soon. More than 10 days have now passed with no follow-up."
+        },
+        {
+          "id": "s20",
+          "url": "https://trustpilot.com/review/sanasafinaz.com",
+          "text": "My experience with Sana Safinaz was very disappointing. I ordered 9 articles, but I only received 7 — and one of them was missing the shalwar (bottom piece). I contacted their customer service for a refund, but I haven’t received any response so far."
+        }
+      ],
+      "count": 2,
+      "pages": 1
+    },
+    {
+      "brand": "sanasafinaz",
+      "category": "refunds and exchanges",
+      "quotes": [
+        {
+          "id": "s10",
+          "url": "https://trustpilot.com/review/sanasafinaz.com",
+          "text": "I then took the suit to the MM Alam Road branch in Lahore to request an exchange or replacement, but the manager told me it could not be handled in-store since the order was placed online and shipped from Karachi."
+        },
+        {
+          "id": "s44",
+          "url": "https://trustpilot.com/review/sanasafinaz.com",
+          "text": "Response time to a question is really slow. why? I am still waiting for a refund or a credit note for a article I placed an order for online which was not available. Now I either want a refund or cr"
+        }
+      ],
+      "count": 2,
+      "pages": 1
+    },
+    {
+      "brand": "beechtree",
+      "category": "refunds and exchanges",
+      "quotes": [
+        {
+          "id": "s11",
+          "url": "https://ca.trustpilot.com/review/beechtree.pk",
+          "text": "Ordered online. Biggest mistake. Never order from this company online. You will not get any response or updates and no chance of money back or delivery. Shocking service."
+        },
+        {
+          "id": "s16",
+          "url": "https://ca.trustpilot.com/review/beechtree.pk",
+          "text": "I am extremely disappointed in Beechtree, I placed a order on 27th April and today in 15th May, they kept telling me my order is in warehouse and when i called again they told me my order was never arranged and it got cancelled. They stole my money and now they aren't sure when I will receive it. This is fraudulent service"
+        }
+      ],
+      "count": 2,
+      "pages": 1
     }
   ],
   "painCredits": 62,
@@ -411,16 +447,16 @@
     {
       "name": "limelight",
       "products": 250,
-      "onSale": 129,
+      "onSale": 117,
       "medianDiscountPct": 40,
       "soldOut": 0
     },
     {
       "name": "beechtree",
       "products": 250,
-      "onSale": 38,
+      "onSale": 39,
       "medianDiscountPct": 30,
-      "soldOut": 119
+      "soldOut": 118
     },
     {
       "name": "sanasafinaz",
@@ -460,11 +496,11 @@
     {
       "name": "edenrobe",
       "products": 250,
-      "onSale": 121,
+      "onSale": 120,
       "medianDiscountPct": 40,
       "soldOut": 139
     }
   ],
   "scanCredits": 8,
-  "briefSeconds": 3.3
+  "briefSeconds": 27.3
 }

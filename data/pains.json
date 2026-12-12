@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T12:10:25.797Z",
+  "generatedAt": "2026-12-12T12:32:28.642Z",
   "queries": [
     "Limelight online order complaint",
     "Limelight clothing review refund delivery problem",
@@ -28,12 +28,17 @@
           "text": "I am extremely disappointed with the quality of the dress I purchased from limelight. I wore it for the very first time today, and within just an hour, the overlock started coming apart."
         },
         {
+          "id": "s18",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7512899060668997632/",
+          "text": "The dress was clearly not properly stitched and seemed to rely only on overlocking. This was extremely embarrassing, especially as I was in a crowded place when it happened and the entire situation drew unwanted attention."
+        },
+        {
           "id": "s33",
           "url": "https://trustpilot.com/review/limelight.pk",
           "text": "I must say they have bad aftersale service. I order shalwar kameez. But it sound like used and wrinkled. And when i lodge complaint they say customer service is busy"
         }
       ],
-      "count": 4,
+      "count": 5,
       "pages": 2
     },
     {
@@ -41,14 +46,14 @@
       "category": "late or missing delivery",
       "quotes": [
         {
-          "id": "s4",
-          "url": "https://www.trustpilot.com/reviews/6b155536ca78852fb9630049",
-          "text": "Review of LIMELIGHT RE RehnaGul 2 reviews GB 16 hours ago Refund I placed an order from UK to be delivered in Pakistan. I had an acknowledgement of the order and thats it. No email after that."
+          "id": "s1",
+          "url": "https://www.trustpilot.com/users/6ac5670b00f873edfd56db1e",
+          "text": "Subject Very Disappointing Experience - Order Worth Rs. 35,000 Subject: Very Disappointing Experience - Order Worth Rs. 35,000 I am writing to share my extremely disappointing experience with Limelight online shopping. I placed an order for dresses worth Rs. 35,000."
         },
         {
           "id": "s9",
           "url": "https://www.trustpilot.com/reviews/6b155536ca78852fb9630049",
-          "text": "Very disappointing, from a big brand like them, customer service is zero. Not happy at all. My order still hasn't arrived. Not sure what's happening, will not be ordering from Limelight again as they have poor refund policy. December 3, 2026 Unprompted review"
+          "text": "Very disappointing, from a big brand like them, customer service is zero. Not happy at all. My order still hasn't arrived. Not sure what's happening, will not be ordering from Limelight again as they have poor refund policy."
         },
         {
           "id": "s37",
@@ -62,53 +67,7 @@
         }
       ],
       "count": 4,
-      "pages": 2
-    },
-    {
-      "brand": "limelight",
-      "category": "customer service",
-      "quotes": [
-        {
-          "id": "s12",
-          "url": "https://www.trustpilot.com/users/6ac5670b00f873edfd56db1e",
-          "text": "I contacted the Limelight helpline on WhatsApp, but I did not receive any proper help — just the same scripted replies. I wasted two full days, my time and fuel, and it was extremely annoying and frustrating."
-        },
-        {
-          "id": "s39",
-          "url": "https://trustpilot.com/review/limelight.pk",
-          "text": "I had reached out to them to change my address as they had taken too long and no will be there to receive my parcel so I'd asked to parcel to my family friends and they would hopefully find a way to send over to me."
-        },
-        {
-          "id": "s43",
-          "url": "https://trustpilot.com/review/limelight.pk",
-          "text": "Totally rubbish and terrible. I will be contacting my UK bank to get my money back as I am not the one who received the package. Their online should be closed down as they have rubbish customer service and don't know how to deal with customers. A total nightmare to deal with and extremely expensive, found Mariah B clothes just a couple of 1000 Rupees expensive but amazing quality."
-        }
-      ],
-      "count": 3,
-      "pages": 2
-    },
-    {
-      "brand": "sanasafinaz",
-      "category": "refunds and exchanges",
-      "quotes": [
-        {
-          "id": "s10",
-          "url": "https://trustpilot.com/review/sanasafinaz.com",
-          "text": "I then took the suit to the MM Alam Road branch in Lahore to request an exchange or replacement, but the manager told me it could not be handled in-store since the order was placed online and shipped from Karachi."
-        },
-        {
-          "id": "s20",
-          "url": "https://trustpilot.com/review/sanasafinaz.com",
-          "text": "My experience with Sana Safinaz was very disappointing. I ordered 9 articles, but I only received 7 — and one of them was missing the shalwar (bottom piece). I contacted their customer service for a refund, but I haven’t received any response so far."
-        },
-        {
-          "id": "s44",
-          "url": "https://trustpilot.com/review/sanasafinaz.com",
-          "text": "Response time to a question is really slow. why? I am still waiting for a refund or a credit note for a article I placed an order for online which was not available. Now I either want a refund or cr"
-        }
-      ],
-      "count": 3,
-      "pages": 1
+      "pages": 3
     },
     {
       "brand": "limelight",
@@ -123,10 +82,87 @@
           "id": "s14",
           "url": "https://www.trustpilot.com/reviews/6b155536ca78852fb9630049",
           "text": "When I asked them for a refund for the order not in stock which is their fault, as they accepted the order, I was told that they do not provide refund and I will either need to choose another dress or take a credit note."
+        },
+        {
+          "id": "s43",
+          "url": "https://trustpilot.com/review/limelight.pk",
+          "text": "Totally rubbish and terrible. I will be contacting my UK bank to get my money back as I am not the one who received the package. Their online should be closed down as they have rubbish customer service and don't know how to deal with customers. A total nightmare to deal with and extremely expensive, found Mariah B clothes just a couple of 1000 Rupees expensive but amazing quality."
+        }
+      ],
+      "count": 3,
+      "pages": 3
+    },
+    {
+      "brand": "limelight",
+      "category": "customer service",
+      "quotes": [
+        {
+          "id": "s12",
+          "url": "https://www.trustpilot.com/users/6ac5670b00f873edfd56db1e",
+          "text": "I contacted the Limelight helpline on WhatsApp, but I did not receive any proper help — just the same scripted replies. I wasted two full days, my time and fuel, and it was extremely annoying and frustrating."
+        },
+        {
+          "id": "s39",
+          "url": "https://trustpilot.com/review/limelight.pk",
+          "text": "I had reached out to them to change my address as they had taken too long and no will be there to receive my parcel so I'd asked to parcel to my family friends and they would hopefully find a way to send over to me."
         }
       ],
       "count": 2,
       "pages": 2
+    },
+    {
+      "brand": "sanasafinaz",
+      "category": "wrong or damaged item",
+      "quotes": [
+        {
+          "id": "s5",
+          "url": "https://trustpilot.com/review/sanasafinaz.com",
+          "text": "I am extremely disappointed with my online shopping experience with Sana Safinaz. I ordered a suit online, and when it arrived, it was faulty — there were prominent stains on the white fabric, which was embarrassing in itself. What made it worse was the customer service response. I submitted a complaint online and received only an automated reply saying my concern had been forwarded to the relevant department and that I would be contacted soon. More than 10 days have now passed with no follow-up."
+        },
+        {
+          "id": "s20",
+          "url": "https://trustpilot.com/review/sanasafinaz.com",
+          "text": "My experience with Sana Safinaz was very disappointing. I ordered 9 articles, but I only received 7 — and one of them was missing the shalwar (bottom piece). I contacted their customer service for a refund, but I haven’t received any response so far."
+        }
+      ],
+      "count": 2,
+      "pages": 1
+    },
+    {
+      "brand": "sanasafinaz",
+      "category": "refunds and exchanges",
+      "quotes": [
+        {
+          "id": "s10",
+          "url": "https://trustpilot.com/review/sanasafinaz.com",
+          "text": "I then took the suit to the MM Alam Road branch in Lahore to request an exchange or replacement, but the manager told me it could not be handled in-store since the order was placed online and shipped from Karachi."
+        },
+        {
+          "id": "s44",
+          "url": "https://trustpilot.com/review/sanasafinaz.com",
+          "text": "Response time to a question is really slow. why? I am still waiting for a refund or a credit note for a article I placed an order for online which was not available. Now I either want a refund or cr"
+        }
+      ],
+      "count": 2,
+      "pages": 1
+    },
+    {
+      "brand": "beechtree",
+      "category": "refunds and exchanges",
+      "quotes": [
+        {
+          "id": "s11",
+          "url": "https://ca.trustpilot.com/review/beechtree.pk",
+          "text": "Ordered online. Biggest mistake. Never order from this company online. You will not get any response or updates and no chance of money back or delivery. Shocking service."
+        },
+        {
+          "id": "s16",
+          "url": "https://ca.trustpilot.com/review/beechtree.pk",
+          "text": "I am extremely disappointed in Beechtree, I placed a order on 27th April and today in 15th May, they kept telling me my order is in warehouse and when i called again they told me my order was never arranged and it got cancelled. They stole my money and now they aren't sure when I will receive it. This is fraudulent service"
+        }
+      ],
+      "count": 2,
+      "pages": 1
     }
   ]
 }
