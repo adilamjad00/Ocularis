@@ -1,41 +1,43 @@
 // Snapshot the brand and its rivals, then compare with the previous snapshot. About 1 credit per store.
-// Usage: npm run scan [-- https://own.pk https://rival-a.pk ...]
+// Usage: npm run scan [-- https://own.pk https://rival-a.pk ...]   (default: data/stores.json from "npm run scout")
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { fetchFeed } from "../src/lib/calls";
-import { diff, pricePosition, summarize, type Store } from "../src/lib/catalog";
+import { diff, pricePosition, summarize, watchList, type Store, type WatchList } from "../src/lib/catalog";
 
 const args = process.argv.slice(2);
-const urls = args.length
-  ? args
-  : [
-      "https://www.limelight.pk",
-      "https://beechtree.pk",
-      "https://sanasafinaz.com",
-      "https://generation.com.pk",
-      "https://www.mariab.pk",
-      "https://nishatlinen.com",
-      "https://crossstitch.pk",
-      "https://edenrobe.com",
-    ];
+const LIST = "data/stores.json";
+let list: WatchList;
+if (args.length) list = watchList(args[0]!, args.slice(1));
+else {
+  try {
+    list = JSON.parse(await readFile(LIST, "utf8"));
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+    throw new Error('No store list. Run "npm run scout -- <brand url>" first, or pass store URLs.');
+  }
+}
+// A store that showed it has no product feed is skipped, so it doesn't cost a credit every scan.
+const watched = list.filter((s, i) => i === 0 || s.feed !== false);
+for (const s of list) if (!watched.includes(s)) console.log("SKIP", s.url, "(no product feed)");
 
-const results = await Promise.allSettled(
-  urls.map(async (url) => {
-    const res = await fetchFeed(new URL(url).origin);
-    const name = new URL(url).hostname.replace(/^www\./, "").split(".")[0]!;
-    return { store: { name, url, items: res.value }, credits: res.credits };
-  }),
-);
+const results = await Promise.allSettled(watched.map((s) => fetchFeed(s.url)));
 
 const stores: Store[] = [];
 let credits = 0;
 results.forEach((r, i) => {
-  if (r.status === "rejected") return console.log("FAIL", urls[i], String(r.reason).slice(0, 200));
-  stores.push(r.value.store);
+  const entry = watched[i]!;
+  if (r.status === "rejected") {
+    if (String(r.reason).includes("No product feed")) entry.feed = false;
+    return console.log("FAIL", entry.url, String(r.reason).slice(0, 200));
+  }
+  entry.feed = true;
+  stores.push({ name: entry.id, url: entry.url, items: r.value.value });
   credits += r.value.credits ?? 0;
 });
+if (!args.length) await writeFile(LIST, JSON.stringify(list, null, 2));
 
 const [own, ...rivals] = stores;
-if (!own || own.url !== urls[0]) throw new Error("The brand's own catalog could not be read, so nothing was saved.");
+if (!own || own.url !== watched[0]!.url) throw new Error("The brand's own catalog could not be read, so nothing was saved.");
 
 const DIR = "data/snapshots";
 await mkdir(DIR, { recursive: true });

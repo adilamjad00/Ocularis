@@ -1,0 +1,47 @@
+[
+  {
+    "id": "limelight",
+    "url": "https://www.limelight.pk",
+    "feed": true
+  },
+  {
+    "id": "sapphireonline",
+    "url": "https://pk.sapphireonline.pk",
+    "feed": false
+  },
+  {
+    "id": "beechtree",
+    "url": "https://beechtree.pk",
+    "feed": true
+  },
+  {
+    "id": "sanasafinaz",
+    "url": "https://sanasafinaz.com",
+    "feed": true
+  },
+  {
+    "id": "generation",
+    "url": "https://generation.com.pk",
+    "feed": true
+  },
+  {
+    "id": "mariab",
+    "url": "https://www.mariab.pk",
+    "feed": true
+  },
+  {
+    "id": "nishatlinen",
+    "url": "https://nishatlinen.com",
+    "feed": true
+  },
+  {
+    "id": "crossstitch",
+    "url": "https://crossstitch.pk",
+    "feed": true
+  },
+  {
+    "id": "edenrobe",
+    "url": "https://edenrobe.com",
+    "feed": true
+  }
+]

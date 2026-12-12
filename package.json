@@ -13,6 +13,7 @@
     "scout": "tsx --env-file=.env scripts/scout.ts",
     "scan": "tsx --env-file=.env scripts/scan.ts",
     "brief": "tsx --env-file=.env scripts/brief.ts",
+    "radar": "tsx --env-file=.env scripts/radar.ts",
     "test": "tsx --test src/**/*.test.ts"
   },
   "dependencies": {

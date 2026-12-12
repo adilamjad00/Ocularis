@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { diff, parseFeed, pricePosition, segmentOf, type Item, type Store } from "./catalog";
+import { diff, parseFeed, pricePosition, segmentOf, storeId, watchList, type Item, type Store } from "./catalog";
 
 const variant = (price: string, was: string | null, available: boolean) => ({
   price,
@@ -67,4 +67,15 @@ test("compares own median price with the rivals", () => {
     { segment: "3-piece", mine: 120, market: 100, gapPct: 20, rivals: [{ store: "a", price: 100 }] },
   ]);
   assert.deepEqual(pricePosition(store("me", 120), [store("a", 100)], 3), []);
+});
+
+test("builds a watch list from the scout result", () => {
+  assert.equal(storeId("https://pk.sapphireonline.pk/sale"), "sapphireonline");
+  assert.deepEqual(
+    watchList("https://www.limelight.pk/", ["https://beechtree.pk/x", null, "https://limelight.pk", "https://beechtree.pk"]),
+    [
+      { id: "limelight", url: "https://www.limelight.pk", feed: null },
+      { id: "beechtree", url: "https://beechtree.pk", feed: null },
+    ],
+  );
 });

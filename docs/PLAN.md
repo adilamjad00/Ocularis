@@ -1,5 +1,7 @@
 # Nazar: locked plan
 
+> Locked on 12 Dec. Since then the catalog moved to Shopify product feeds and a full scan measures 8 credits, not 350 to 450. See [PROGRESS.md](PROGRESS.md) for what changed and [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for what is left.
+
 One line: Nazar is an AI agent that watches a Pakistani retail brand's market overnight from live web data, powered by Olostep, and sends a morning brief with three actions.
 
 Hackathon: Olostep Agents at Work. Submit by Sun Dec 13, 10:00 PKT. Freeze code 08:30. Post and submit by 09:30.

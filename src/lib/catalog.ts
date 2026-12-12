@@ -119,3 +119,19 @@ export function diff(before: Item[], after: Item[]): Change[] {
     return changes;
   });
 }
+
+// A short id from a store's address: pk.sapphireonline.pk -> sapphireonline, www.limelight.pk -> limelight.
+export const storeId = (url: string) => new URL(url).hostname.replace(/^(www|pk)\./, "").split(".")[0]!;
+
+// The brand first, then its rivals. feed is false once a store has shown it has no product feed.
+export type WatchList = { id: string; url: string; feed: boolean | null }[];
+
+export function watchList(ownUrl: string, rivalUrls: (string | null)[]): WatchList {
+  const list: WatchList = [];
+  for (const url of [ownUrl, ...rivalUrls]) {
+    if (!url) continue;
+    const origin = new URL(url).origin;
+    if (!list.some((s) => s.id === storeId(origin))) list.push({ id: storeId(origin), url: origin, feed: null });
+  }
+  return list;
+}

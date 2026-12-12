@@ -13,7 +13,8 @@ export const olostep = new Olostep({
 const CACHE_DIR = path.join(process.cwd(), "data", "cache");
 
 // credits is null when the API does not report it for that call.
-export type Metered<T> = { value: T; credits: number | null; ms: number; cached: boolean };
+// cost is what the call cost when it was made, also on a cache hit.
+export type Metered<T> = { value: T; credits: number | null; cost: number | null; ms: number; cached: boolean };
 
 // Disk cache keyed by call name and args. A repeat run costs zero credits.
 export async function metered<T>(
@@ -24,12 +25,12 @@ export async function metered<T>(
   const key = createHash("sha1").update(name + JSON.stringify(args)).digest("hex");
   const file = path.join(CACHE_DIR, `${name}-${key}.json`);
   try {
-    const hit = JSON.parse(await readFile(file, "utf8")) as { value: T };
-    return { value: hit.value, credits: 0, ms: 0, cached: true };
+    const hit = JSON.parse(await readFile(file, "utf8")) as { value: T; credits?: number | null };
+    return { value: hit.value, credits: 0, cost: hit.credits ?? null, ms: 0, cached: true };
   } catch {}
   const t0 = Date.now();
   const out = await run();
   await mkdir(CACHE_DIR, { recursive: true });
   await writeFile(file, JSON.stringify({ value: out.value, credits: out.credits }));
-  return { value: out.value, credits: out.credits, ms: Date.now() - t0, cached: false };
+  return { value: out.value, credits: out.credits, cost: out.credits, ms: Date.now() - t0, cached: false };
 }

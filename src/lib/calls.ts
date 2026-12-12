@@ -43,3 +43,18 @@ export async function fetchFeed(origin: string) {
     return { value: items, credits: 1 };
   });
 }
+
+// Search plus the markdown of each result page. Costs 15 for the search and 1 per page; Search reports its use.
+export async function searchPages(query: string, limit = 5) {
+  const request = { query, limit, scrapeOptions: { formats: ["markdown"] } };
+  return metered("search-pages", request, async () => {
+    const res = await olostep.searches.create(request);
+    const pages = res.links.map((l) => ({
+      url: l.url,
+      title: l.title,
+      // The search snippet often holds the best quotes; page text is capped to keep the cache small.
+      text: `${l.description ?? ""}\n${(l.markdown_content ?? "").slice(0, 20_000)}`,
+    }));
+    return { value: pages, credits: res.credits_consumed };
+  });
+}
