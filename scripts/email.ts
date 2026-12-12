@@ -12,7 +12,7 @@ const to = process.argv[3] ?? process.env.EMAIL_TO;
 const brief = await loadBrief(brand.id);
 if (!brief) throw new Error(`No brief for ${brand.id}. Run "npm run brief -- ${brand.id}" first.`);
 
-const { subject, html, text } = briefEmail(brand, brief, process.env.SITE_URL ?? "https://nazar-olostep.vercel.app");
+const { subject, html, text } = briefEmail(brand, brief, process.env.SITE_URL ?? "https://ocularis123.vercel.app");
 await mkdir("data/email", { recursive: true });
 await writeFile(`data/email/${brand.id}.html`, html);
 console.log(`Subject: ${subject}\nPreview: data/email/${brand.id}.html`);

@@ -2,8 +2,10 @@
 // Usage: npm run gate [-- https://brand-a.pk https://brand-b.pk https://brand-c.pk]
 import { mkdir, writeFile } from "node:fs/promises";
 import { extractJson, mapSite } from "../src/lib/calls";
-import { metered, olostep } from "../src/lib/olostep";
+import { client, metered } from "../src/lib/olostep";
 import { isProductUrl, parseProduct, PRODUCT_PROMPT, PRODUCT_SCHEMA } from "../src/lib/product";
+
+const olostep = client();
 
 const args = process.argv.slice(2);
 const sites = args.length

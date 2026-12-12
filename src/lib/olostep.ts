@@ -2,13 +2,23 @@ import Olostep from "olostep";
 import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { visitorKeys } from "./keys";
 
-// One client. Short timeout and one retry, so a stalled call fails fast in the demo.
-export const olostep = new Olostep({
-  apiKey: process.env.OLOSTEP_API_KEY,
-  timeoutMs: 60_000,
-  retry: { maxRetries: 1, initialDelayMs: 1000 },
-});
+// Short timeout and one retry, so a stalled call fails fast in the demo.
+const make = (apiKey: string | undefined) => new Olostep({ apiKey, timeoutMs: 60_000, retry: { maxRetries: 1, initialDelayMs: 1000 } });
+
+// Ours is made on first use, not at import, so a deploy without our key can still serve visitors' runs.
+let ours: Olostep | null = null;
+const theirs = new WeakMap<object, Olostep>();
+
+// The visitor's client inside withKeys(), ours everywhere else.
+export function client(): Olostep {
+  const keys = visitorKeys();
+  if (!keys) return (ours ??= make(process.env.OLOSTEP_API_KEY));
+  let c = theirs.get(keys);
+  if (!c) theirs.set(keys, (c = make(keys.olostep)));
+  return c;
+}
 
 const CACHE_DIR = path.join(process.cwd(), "data", "cache");
 
@@ -22,6 +32,13 @@ export async function metered<T>(
   args: unknown,
   run: () => Promise<{ value: T; credits: number | null }>,
 ): Promise<Metered<T>> {
+  // A visitor's run pays with their own credits, and a deploy's disk is read-only, so it is not cached.
+  // TRY_CACHE=1 lets a local test reuse the cache instead of spending credits again.
+  if (visitorKeys() && process.env.TRY_CACHE !== "1") {
+    const t0 = Date.now();
+    const out = await run();
+    return { value: out.value, credits: out.credits, cost: out.credits, ms: Date.now() - t0, cached: false };
+  }
   const key = createHash("sha1").update(name + JSON.stringify(args)).digest("hex");
   const file = path.join(CACHE_DIR, `${name}-${key}.json`);
   try {

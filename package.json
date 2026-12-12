@@ -2,6 +2,8 @@
   "name": "ocularis",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
+  "description": "An AI agent that watches a brand's rivals and customers through Olostep and writes three ranked actions every morning.",
   "type": "module",
   "scripts": {
     "dev": "next dev",
@@ -12,6 +14,7 @@
     "gate": "tsx --env-file=.env scripts/gate.ts",
     "scout": "tsx --env-file=.env scripts/scout.ts",
     "scan": "tsx --env-file=.env scripts/scan.ts",
+    "try": "tsx --env-file=.env scripts/try-local.ts",
     "brief": "tsx --env-file=.env scripts/brief.ts",
     "radar": "tsx --env-file=.env scripts/radar.ts",
     "email": "tsx --env-file=.env scripts/email.ts",

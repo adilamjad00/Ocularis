@@ -12,7 +12,9 @@ export type Item = {
   available: boolean;
 };
 
-export type Store = { name: string; url: string; items: Item[] };
+// stock is false for a store read from a category page: its tiles show prices but not stock,
+// so its sold-out count is unknown rather than zero.
+export type Store = { name: string; url: string; items: Item[]; stock?: false };
 
 const Feed = z.object({
   products: z.array(
@@ -69,6 +71,54 @@ export function parseFeed(raw: unknown, origin: string): Item[] {
   });
 }
 
+const ENTITIES: Record<string, string> = { amp: "&", quot: '"', "#39": "'", "#x27": "'", lt: "<", gt: ">", nbsp: " " };
+const text = (html: string) =>
+  html
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&(amp|quot|#39|#x27|lt|gt|nbsp);/g, (_, e: string) => ENTITIES[e]!)
+    .replace(/\s+/g, " ")
+    .trim();
+
+// A stable numeric id for a product code such as "5-26-401-E-F1-VG_MULTI" (FNV-1a), so diffs work as with Shopify ids.
+const numericId = (code: string) => {
+  let h = 0x811c9dc5;
+  for (const c of code) h = Math.imul(h ^ c.charCodeAt(0), 0x01000193) >>> 0;
+  return h;
+};
+
+// A Salesforce Commerce Cloud category page (Khaadi, Sapphire), read as HTML: each tile has a
+// "pdp-link" with the product link and name, then a price block whose values sit in content="...".
+// One page with ?sz=250 holds 250 products, so a store without a Shopify feed still costs 1 credit.
+// Tiles show no stock, so every item counts as available and the store is marked stock: false.
+export function parseListing(html: string, origin: string): Item[] {
+  const items: Item[] = [];
+  const seen = new Set<string>();
+  for (const tile of html.split(/<div class="pdp-link">/).slice(1)) {
+    const link = tile.match(/<a\b[^>]*\bhref="([^"]+)"[^>]*>([\s\S]*?)<\/a>/);
+    const priceBlock = tile.match(/<div class="price">([\s\S]*?)<\/div>/)?.[1] ?? "";
+    const values = [...priceBlock.matchAll(/content="(\d+(?:\.\d+)?)"/g)].map((m) => Number(m[1])).filter((n) => n > 0);
+    if (!link || !values.length) continue;
+    const path = link[1]!.split("?")[0]!;
+    const title = text(link[2]!);
+    if (!title || seen.has(path)) continue;
+    seen.add(path);
+    const subtitle = text(tile.match(/<div class="subtitle">([\s\S]*?)<\/div>/)?.[1] ?? "");
+    const price = Math.min(...values);
+    const was = Math.max(...values);
+    items.push({
+      id: numericId(path),
+      title,
+      url: new URL(path, origin).href,
+      segment: segmentOf([title, subtitle, path.replace(/[-/]/g, " ")].join(" ")),
+      type: subtitle,
+      price,
+      was: was > price ? was : null,
+      available: true,
+    });
+  }
+  return items;
+}
+
 export function median(values: number[]): number | null {
   if (!values.length) return null;
   const s = [...values].sort((a, b) => a - b);
@@ -76,13 +126,14 @@ export function median(values: number[]): number | null {
   return s.length % 2 ? s[mid]! : Math.round((s[mid - 1]! + s[mid]!) / 2);
 }
 
-export function summarize(items: Item[]) {
+export function summarize(store: Pick<Store, "items" | "stock">) {
+  const { items } = store;
   const onSale = items.filter((i) => i.was !== null);
   return {
     products: items.length,
     onSale: onSale.length,
     medianDiscountPct: median(onSale.map((i) => Math.round((1 - i.price / i.was!) * 100))),
-    soldOut: items.filter((i) => !i.available).length,
+    soldOut: store.stock === false ? null : items.filter((i) => !i.available).length,
   };
 }
 
@@ -132,7 +183,8 @@ export const storeId = (url: string) => {
 };
 
 // The brand first, then its rivals. feed is false once a store has shown it has no product feed.
-export type WatchList = { id: string; url: string; feed: boolean | null; name?: string; source?: string }[];
+// listing is a category page to read instead, for a store whose platform has no feed (see parseListing).
+export type WatchList = { id: string; url: string; feed: boolean | null; listing?: string; name?: string; source?: string }[];
 
 export function watchList(ownUrl: string, rivals: (string | null | { url: string | null; name: string })[]): WatchList {
   const list: WatchList = [];

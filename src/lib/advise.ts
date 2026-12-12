@@ -1,4 +1,5 @@
 import { createGroq } from "@ai-sdk/groq";
+import { visitorKeys } from "./keys";
 import { APICallError, generateText, Output, wrapLanguageModel } from "ai";
 import { z } from "zod";
 import type { Brand } from "./brands";
@@ -27,8 +28,10 @@ const isDailyLimit = (error: unknown) =>
 
 export function groqModel() {
   const main = process.env.AI_MODEL;
-  if (!main || !process.env.AI_PROVIDER_KEY) throw new Error("Set AI_MODEL and AI_PROVIDER_KEY in .env");
-  const groq = createGroq({ apiKey: process.env.AI_PROVIDER_KEY });
+  // Inside a visitor's run their own Groq key is used when they gave one.
+  const apiKey = visitorKeys()?.groq || process.env.AI_PROVIDER_KEY;
+  if (!main || !apiKey) throw new Error("Set AI_MODEL and AI_PROVIDER_KEY in .env");
+  const groq = createGroq({ apiKey });
   const fallback = process.env.AI_FALLBACK_MODEL ?? "openai/gpt-oss-20b";
   const model = wrapLanguageModel({
     model: groq(main),

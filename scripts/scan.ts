@@ -2,7 +2,7 @@
 // Usage: npm run scan [-- <brand id>]   (default limelight; run "npm run scout" for a new brand first)
 import { segmentTypes } from "../src/lib/advise";
 import { brandArg, loadBrand, readBrandJson, writeBrandJson } from "../src/lib/brands";
-import { fetchFeed } from "../src/lib/calls";
+import { fetchFeed, fetchListing } from "../src/lib/calls";
 import {
   applySegments,
   cleanSegments,
@@ -19,11 +19,13 @@ const brand = await loadBrand(brandArg(process.argv[2]));
 const list = await readBrandJson<WatchList>(brand.id, "stores.json");
 if (!list?.length) throw new Error(`No store list for ${brand.id}. Run "npm run scout" first.`);
 
-// A store that showed it has no product feed is skipped, so it doesn't cost a credit every scan.
-const watched = list.filter((s, i) => i === 0 || s.feed !== false);
+// A store that showed it has no product feed is skipped, so it doesn't cost a credit every scan,
+// unless it has a category page to read instead (1 credit for up to 250 products).
+const watched = list.filter((s, i) => i === 0 || s.feed !== false || s.listing);
 for (const s of list) if (!watched.includes(s)) console.log("SKIP", s.url, "(no product feed)");
 
-const results = await Promise.allSettled(watched.map((s) => fetchFeed(s.url, brand.country)));
+const read = (s: WatchList[number]) => (s.listing ? fetchListing(s.listing, brand.country) : fetchFeed(s.url, brand.country));
+const results = await Promise.allSettled(watched.map(read));
 
 const stores: Store[] = [];
 let credits = 0;
@@ -33,8 +35,11 @@ results.forEach((r, i) => {
     if (String(r.reason).includes("No product feed")) entry.feed = false;
     return console.log("FAIL", entry.url, String(r.reason).slice(0, 200));
   }
-  entry.feed = true;
-  stores.push({ name: entry.id, url: entry.url, items: r.value.value });
+  if (entry.listing) stores.push({ name: entry.id, url: entry.url, items: r.value.value, stock: false });
+  else {
+    entry.feed = true;
+    stores.push({ name: entry.id, url: entry.url, items: r.value.value });
+  }
   credits += r.value.credits ?? 0;
 });
 await writeBrandJson(brand.id, "stores.json", list);
@@ -60,7 +65,7 @@ const before = await loadSnapshots(brand.id).then((s) => s.now, () => null);
 const takenAt = new Date().toISOString();
 await writeBrandJson(brand.id, `snapshots/${takenAt.replaceAll(":", "-")}.json`, { takenAt, stores });
 
-console.table(Object.fromEntries(stores.map((s) => [s.name, summarize(s.items)])));
+console.table(Object.fromEntries(stores.map((s) => [s.name, summarize(s)])));
 console.table(pricePosition(own, rivals).map(({ rivals: r, ...row }) => ({ ...row, rivals: r.length })));
 console.log(`Credits this run: ${credits}`);
 

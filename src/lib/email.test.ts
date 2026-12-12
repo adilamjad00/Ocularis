@@ -26,11 +26,11 @@ const brief = {
 } as unknown as Brief;
 
 test("the email escapes scraped text and drops unsafe links", () => {
-  const { subject, html, text } = briefEmail(brand, brief, "https://nazar.example/");
+  const { subject, html, text } = briefEmail(brand, brief, "https://Ocularis.example/");
   assert.equal(subject, "Own Co morning brief: Restock hoodies");
   assert.ok(!html.includes("<img"));
   assert.ok(html.includes("&lt;img src=x onerror=&quot;alert(1)&quot;&gt;"));
   assert.ok(!html.includes("javascript:"));
-  assert.ok(html.includes('href="https://nazar.example/brief/own"'));
+  assert.ok(html.includes('href="https://Ocularis.example/brief/own"'));
   assert.ok(text.includes("1. Restock hoodies"));
 });

@@ -104,6 +104,8 @@ const NAMES: Record<string, string> = {
   mariab: "Maria.B",
   nishatlinen: "Nishat Linen",
   crossstitch: "Cross Stitch",
+  sapphireonline: "Sapphire",
+  khaadi: "Khaadi",
   colourpop: "ColourPop",
   shopmissa: "Shop Miss A",
   kyliecosmetics: "Kylie Cosmetics",

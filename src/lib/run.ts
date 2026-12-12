@@ -74,6 +74,8 @@ export async function makeBrief(
   previous: Snapshot | null,
   pains: Pains | null,
   scanCredits: number,
+  // A visitor's brand has no saved scans, and may share an id with one of ours, so it skips history.
+  { history = true }: { history?: boolean } = {},
 ) {
   const [own, ...rivals] = now.stores;
   if (!own) throw new Error("The snapshot has no stores");
@@ -97,12 +99,12 @@ export async function makeBrief(
     market: brand.market,
     currency: brand.currency,
     model,
-    history: await priceHistory(brand.id, now),
+    history: history ? await priceHistory(brand.id, now) : [],
     actions,
     position: pricePosition(own, rivals),
     pains: pains?.themes ?? [],
     painCredits: pains?.credits ?? 0,
-    stores: now.stores.map((s) => ({ name: s.name, ...summarize(s.items) })),
+    stores: now.stores.map((s) => ({ name: s.name, ...summarize(s) })),
     scanCredits,
     briefSeconds: Math.round((Date.now() - t0) / 100) / 10,
   };

@@ -26,7 +26,7 @@ export const segmentsOf = (data: AskData) => [...new Set(data.stores.flatMap((s)
 
 export function storeOverview(data: AskData) {
   // The brand and its rivals come back apart, so "which rival..." can never pick the brand itself.
-  const row = (s: Store) => ({ store: nameOf(data, s.name), id: s.name, ...summarize(s.items) });
+  const row = (s: Store) => ({ store: nameOf(data, s.name), id: s.name, ...summarize(s) });
   const [own, ...rivals] = data.stores;
   return { ourBrand: own ? row(own) : null, rivals: rivals.map(row) };
 }

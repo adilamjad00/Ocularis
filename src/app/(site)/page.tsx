@@ -3,8 +3,9 @@ import { redirect } from 'next/navigation';
 import { DEFAULT_BRAND, isBrandId } from '@/lib/brands';
 import { brandName } from '@/lib/pains';
 import { fmt, totals, watched } from '../_components/data';
+import { DemoVideo } from '../_components/demo-video';
 import { ProductPreview } from '../_components/preview';
-import { Heading, OLOSTEP } from '../_components/site';
+import { GITHUB, Heading, OLOSTEP } from '../_components/site';
 
 type Props = { searchParams: Promise<{ brand?: string | string[] }> };
 
@@ -95,15 +96,9 @@ export default async function Launch({ searchParams }: Props) {
           <div className='animate-rise delay-3 mt-9 flex flex-wrap items-center justify-center gap-3'>
             <Link
               href={`/brief/${lead?.brand.id ?? DEFAULT_BRAND}`}
-              className='rounded-lg bg-fg px-5 py-3 font-medium text-white transition hover:bg-black'
+              className='group rounded-lg bg-fg px-5 py-3 font-medium text-white transition hover:bg-black'
             >
-              Read today&apos;s brief
-            </Link>
-            <Link
-              href='#how'
-              className='group rounded-lg border border-line-2 bg-white px-5 py-3 font-medium text-fg transition hover:bg-panel-2'
-            >
-              See how it works{' '}
+              Read today&apos;s brief{' '}
               <span
                 aria-hidden
                 className='inline-block transition-transform group-hover:translate-x-0.5'
@@ -111,12 +106,44 @@ export default async function Launch({ searchParams }: Props) {
                 →
               </span>
             </Link>
+            <Link
+              href='/try'
+              className='group rounded-lg bg-fg px-5 py-3 font-medium text-white transition hover:bg-black'
+            >
+              Try it on your store{' '}
+              <span
+                aria-hidden
+                className='inline-block transition-transform group-hover:translate-x-0.5'
+              >
+                →
+              </span>
+            </Link>
+            <span className='flex items-center gap-1.5'>
+              <a
+                href={GITHUB}
+                target='_blank'
+                rel='noreferrer'
+                aria-label='Source code on GitHub'
+                title='Source code on GitHub'
+                className='grid h-12 w-12 place-items-center rounded-lg border border-line-2 bg-white text-muted transition hover:bg-panel-2 hover:text-fg'
+              >
+                <svg
+                  width='20'
+                  height='20'
+                  viewBox='0 0 16 16'
+                  fill='currentColor'
+                  aria-hidden
+                >
+                  <path d='M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z' />
+                </svg>
+              </a>
+            </span>
           </div>
         </div>
 
         {lead && (
           <div className='animate-rise delay-4 relative mx-auto mt-16 max-w-6xl px-5 sm:mt-20'>
-            <div className='backdrop-nazar rounded-2xl p-3 sm:p-12'>
+            <div className='backdrop-Ocularis rounded-2xl p-3 sm:p-12'>
               <div className='relative'>
                 <ProductPreview lead={lead} list={list} />
                 {first && (
@@ -159,6 +186,29 @@ export default async function Launch({ searchParams }: Props) {
             <li key={n}>{n}</li>
           ))}
         </ul>
+      </section>
+
+      {/* Demo film */}
+      <section
+        id='demo'
+        className='mx-auto max-w-6xl px-5 pt-32'
+        aria-labelledby='demo-head'
+      >
+        <Heading
+          id='demo-head'
+          kicker='Two-minute demo'
+          title={
+            <>
+              Watch it read a market. <em>Then ask it why.</em>
+            </>
+          }
+        >
+          The morning brief, its receipts, the agent answering a follow-up, and
+          a live run on a store it had never seen.
+        </Heading>
+        <div className='backdrop-Ocularis mt-12 rounded-2xl p-2 sm:p-6'>
+          <DemoVideo />
+        </div>
       </section>
 
       {/* The brief as a front page */}
@@ -453,30 +503,31 @@ export default async function Launch({ searchParams }: Props) {
             kicker='Measured, not estimated'
             title='Cheap enough to run every single morning.'
           >
-            The first design read product pages with AI extraction: about 2,400
-            credits a scan. Reading each store&apos;s own product feed does the
-            same job for 8. That is roughly 500 credits a month per brand,
-            inside Olostep&apos;s $8 starter plan.
+            The first design read product pages with AI extraction, 10 credits
+            each. Reading each store&apos;s own product feed, or one category
+            page for stores without a feed, does the same job for 1 credit per
+            store. With weekly complaint checks that is about 550 credits a
+            month per brand, inside Olostep&apos;s $8 starter plan.
           </Heading>
           <div className='flex flex-col justify-center gap-6'>
             <div>
               <div className='flex items-baseline justify-between text-sm text-subtle'>
-                <span>AI extraction per product</span>
-                <span className='font-mono tabular-nums'>~2,400 credits</span>
+                <span>AI extraction, 30 products a store</span>
+                <span className='font-mono tabular-nums'>~3,000 credits</span>
               </div>
               <div className='mt-2 h-3 rounded-full bg-rival/80' />
             </div>
             <div>
               <div className='flex items-baseline justify-between text-sm text-subtle'>
-                <span>Product feed per store</span>
+                <span>One feed or category page per store</span>
                 <span className='font-mono tabular-nums text-fg'>
-                  8 credits
+                  10 credits
                 </span>
               </div>
               <div className='mt-2 h-3 w-[0.5%] min-w-2 rounded-full bg-own' />
             </div>
             <p className='font-mono text-[11px] text-subtle'>
-              One full scan of 8 stores and about 2,000 products. Bars to scale;
+              One full scan of 10 stores and 2,499 products. Bars to scale;
               the short one is drawn at its smallest visible width.
             </p>
           </div>

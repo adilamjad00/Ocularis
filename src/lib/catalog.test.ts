@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { applySegments, cleanSegments, diff, parseFeed, pricePosition, segmentOf, storeId, watchList, type Item, type Store } from "./catalog";
+import { applySegments, cleanSegments, diff, parseFeed, parseListing, pricePosition, segmentOf, storeId, summarize, watchList, type Item, type Store } from "./catalog";
 
 const variant = (price: string, was: string | null, available: boolean) => ({
   price,
@@ -120,4 +120,42 @@ test("a vague product type falls back to the segment its title names", () => {
   };
   applySegments([store], { "Lip Gloss": "gloss", Eyeshadow: "eyeshadow", Blush: "blush", Lipstick: "lipstick", Bundle: "other" });
   assert.deepEqual(store.items.map((i) => i.segment), ["gloss", "eyeshadow", "other", "other"]);
+});
+
+// Trimmed from real Commerce Cloud tiles: Khaadi puts the name in an h2, Sapphire in the link with a subtitle.
+const khaadiTile = `<div class="pdp-link"> <a class="link plpRedirectPdp" href="/formal-2-piece-set/5-26-401-E-F1-VG_MULTI.html?source=plp">
+  <h2 class="pdp-link-heading">Formal 2-Piece Set</h2></a> </div>
+  <div class="price"> <span> <span class="sales d-inline-block"> <span class="value cc-price" content="35000.00"> PKR 35,000 </span> </span> </span> </div>`;
+const sapphireTile = `<div class="pdp-link"> <a class="link" href="/collections/unstitched/products/PESTS26V1138.html">3 Piece - Embroidered Viscose &amp; Linen Suit</a> </div>
+  <div class="subtitle"> Unstitched Winter &#x27;26 - New Arrivals </div>
+  <div class="price"> <span class="strike-through list"><span class="value" content="9990.00">Rs.9,990</span></span>
+  <span class="sales d-inline-block"> <span class="value cc-price" content="6990.00"> Rs.6,990 </span> </span> </div>`;
+
+test("parseListing reads Commerce Cloud tiles: name, link, price, sale price, segment", () => {
+  const [khaadi] = parseListing(`<html>${khaadiTile}</html>`, "https://pk.khaadi.com");
+  assert.equal(khaadi!.title, "Formal 2-Piece Set");
+  assert.equal(khaadi!.url, "https://pk.khaadi.com/formal-2-piece-set/5-26-401-E-F1-VG_MULTI.html");
+  assert.equal(khaadi!.price, 35000);
+  assert.equal(khaadi!.was, null);
+  assert.equal(khaadi!.segment, "2-piece");
+
+  const [sapphire] = parseListing(sapphireTile, "https://pk.sapphireonline.pk");
+  assert.equal(sapphire!.title, "3 Piece - Embroidered Viscose & Linen Suit");
+  assert.equal(sapphire!.price, 6990);
+  assert.equal(sapphire!.was, 9990);
+  assert.equal(sapphire!.segment, "3-piece unstitched"); // "unstitched" is only in the subtitle and path
+});
+
+test("parseListing keeps one item per product, a stable id, and skips tiles without a price", () => {
+  const noPrice = `<div class="pdp-link"><a href="/x.html">Gift card</a></div><div class="price"></div>`;
+  const items = parseListing(khaadiTile + khaadiTile + noPrice, "https://pk.khaadi.com");
+  assert.equal(items.length, 1);
+  assert.equal(items[0]!.id, parseListing(khaadiTile, "https://pk.khaadi.com")[0]!.id);
+  assert.deepEqual(parseListing("<html>no tiles</html>", "https://pk.khaadi.com"), []);
+});
+
+test("summarize reports stock as unknown for a store read from category pages", () => {
+  const items = parseListing(khaadiTile, "https://pk.khaadi.com");
+  assert.equal(summarize({ items, stock: false }).soldOut, null);
+  assert.equal(summarize({ items }).soldOut, 0);
 });

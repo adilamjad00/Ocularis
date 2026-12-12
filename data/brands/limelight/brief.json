@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-12T14:06:39.550Z",
-  "snapshotAt": "2026-12-12T13:27:35.541Z",
+  "generatedAt": "2026-12-12T17:53:54.279Z",
+  "snapshotAt": "2026-12-12T17:53:42.417Z",
   "previousAt": "2026-12-12T11:31:49.605Z",
   "brand": "limelight",
   "brandName": "Limelight",
   "market": "Pakistan",
   "currency": "PKR",
-  "model": "openai/gpt-oss-20b",
+  "model": "openai/gpt-oss-120b",
   "history": [
     {
       "segment": "kurta/shirt",
@@ -25,6 +25,11 @@
           "at": "2026-12-12T13:27:35.541Z",
           "mine": 3519,
           "market": 5870
+        },
+        {
+          "at": "2026-12-12T17:53:42.417Z",
+          "mine": 3995,
+          "market": 6995
         }
       ]
     },
@@ -45,6 +50,11 @@
           "at": "2026-12-12T13:27:35.541Z",
           "mine": 1449,
           "market": 3950
+        },
+        {
+          "at": "2026-12-12T17:53:42.417Z",
+          "mine": 1499,
+          "market": 4350
         }
       ]
     },
@@ -64,6 +74,11 @@
         {
           "at": "2026-12-12T13:27:35.541Z",
           "mine": 3429.3,
+          "market": 5000
+        },
+        {
+          "at": "2026-12-12T17:53:42.417Z",
+          "mine": 3989.3,
           "market": 5000
         }
       ]
@@ -85,6 +100,11 @@
           "at": "2026-12-12T13:27:35.541Z",
           "mine": 3899,
           "market": 10925
+        },
+        {
+          "at": "2026-12-12T17:53:42.417Z",
+          "mine": 4199,
+          "market": 10399
         }
       ]
     },
@@ -105,6 +125,11 @@
           "at": "2026-12-12T13:27:35.541Z",
           "mine": 3649.5,
           "market": 9999
+        },
+        {
+          "at": "2026-12-12T17:53:42.417Z",
+          "mine": 3145,
+          "market": 8496
         }
       ]
     },
@@ -125,6 +150,11 @@
           "at": "2026-12-12T13:27:35.541Z",
           "mine": 6649.3,
           "market": 16950
+        },
+        {
+          "at": "2026-12-12T17:53:42.417Z",
+          "mine": 6649.3,
+          "market": 16990
         }
       ]
     },
@@ -145,101 +175,22 @@
           "at": "2026-12-12T13:27:35.541Z",
           "mine": 1499,
           "market": 5970
+        },
+        {
+          "at": "2026-12-12T17:53:42.417Z",
+          "mine": 1099,
+          "market": 4000
         }
       ]
     }
   ],
   "actions": [
     {
-      "title": "Restock 2‑piece inventory to avoid stock‑outs",
-      "why": "Limelight has only 11 2‑piece items in stock while Beechtree sold out 60 of its 2‑piece items. Restocking will reduce potential loss of sales and meet customer demand.",
+      "title": "Fix fabric and stitching quality",
+      "why": "5 complaints across 2 web pages show recurring fabric and stitching issues; audit production, tighten quality control, and communicate improvements to customers.",
       "facts": [
         {
-          "id": "f15",
-          "text": "Beechtree has 118 of 250 newest listings sold out, 60 of them 2-piece; among Limelight's newest listings, 11 2-piece are in stock.",
-          "links": [
-            {
-              "label": "Beechtree: 2 PIECE SOLID POPLIN VISCOSE SUIT (PRET), PKR 10,990",
-              "url": "https://beechtree.pk/products/bt2260001pr0205-beige"
-            },
-            {
-              "label": "Beechtree: 2 PIECE EMBROIDERED TWO TONE MISSOURI SUIT (PRET), PKR 9,990",
-              "url": "https://beechtree.pk/products/bt1260002pr0110aa-shocking-pink"
-            },
-            {
-              "label": "Beechtree: 2 PIECE EMBROIDERED TWO WAY SLUB SUIT (HIGH CASUAL), PKR 10,990",
-              "url": "https://beechtree.pk/products/bt1260006hc3045aa-hot-pink"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "title": "Cap discount on new listings to protect margin",
-      "why": "Limelight offers 40% discount on 113 of 250 new listings, higher than Beechtree’s 30% and comparable to premium Sana Safinaz’s 50%. Reducing the discount will preserve margin while keeping price advantage.",
-      "facts": [
-        {
-          "id": "f13",
-          "text": "Limelight has 113 of 250 newest listings on sale, median discount 40%.",
-          "links": [
-            {
-              "label": "Limelight: Metallic Gold Earrings, PKR 269.7",
-              "url": "https://www.limelight.pk/products/i6615er-fre-gdn"
-            },
-            {
-              "label": "Limelight: Heart Pompom Drop Earrings, PKR 239.7",
-              "url": "https://www.limelight.pk/products/i5508er-fre-spk"
-            },
-            {
-              "label": "Limelight: Pompom Earrings, PKR 119.7",
-              "url": "https://www.limelight.pk/products/i5510er-fre-brn"
-            }
-          ]
-        },
-        {
-          "id": "f14",
-          "text": "Beechtree has 39 of 250 newest listings on sale, median discount 30%.",
-          "links": [
-            {
-              "label": "Beechtree: 3 PIECE PRINTED LAWN SUIT-AQUA BREEZE (UNSTITCHED), PKR 2,495",
-              "url": "https://beechtree.pk/products/bt12603un004761-multi"
-            },
-            {
-              "label": "Beechtree: 3 PIECE PRINTED LAWN SUIT-SKY SERENITY (UNSTITCHED), PKR 2,495",
-              "url": "https://beechtree.pk/products/bt12603un004837-multi"
-            },
-            {
-              "label": "Beechtree: 3 PIECE EMBROIDERED LENO KARRA SUIT-PAISLEY MAJESTY (UNSTITCHED), PKR 3,245",
-              "url": "https://beechtree.pk/products/bt12603un004916-black"
-            }
-          ]
-        },
-        {
-          "id": "f16",
-          "text": "Sana Safinaz has 49 of 249 newest listings on sale, median discount 50%.",
-          "links": [
-            {
-              "label": "Sana Safinaz: S2s2tre704exe, PKR 1,173",
-              "url": "https://sanasafinaz.com/products/s2s2tre704exe-s2s2tre704exe"
-            },
-            {
-              "label": "Sana Safinaz: SS23TSGE341, PKR 2,016",
-              "url": "https://sanasafinaz.com/products/ss23tsge341-ss23tsge341"
-            },
-            {
-              "label": "Sana Safinaz: F2w2tsge521, PKR 1,386",
-              "url": "https://sanasafinaz.com/products/f2w2tsge521-f2w2tsge521"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "title": "Improve fabric and stitching quality to reduce complaints",
-      "why": "There are 5 complaints about fabric and stitching, the highest complaint category. Addressing quality will improve customer satisfaction and reduce returns.",
-      "facts": [
-        {
-          "id": "f21",
+          "id": "f24",
           "text": "Customers complain about Limelight, fabric and stitching quality: 5 complaints across 2 web pages.",
           "links": [
             {
@@ -257,42 +208,142 @@
           ]
         }
       ]
-    }
-  ],
-  "position": [
+    },
     {
-      "segment": "kurta/shirt",
-      "mine": 3519,
-      "market": 5870,
-      "gapPct": -40,
-      "rivals": [
+      "title": "Promote in‑stock 2‑piece and kurta/shirt items to capture rival sell‑out demand",
+      "why": "Beechtree and Sana Safinaz have many 2‑piece and kurta/shirt items sold out while Limelight still has stock, offering an immediate chance to attract those shoppers.",
+      "facts": [
         {
-          "store": "beechtree",
-          "price": 4290
+          "id": "f17",
+          "text": "Beechtree has 127 of 250 newest listings sold out, 62 of them 2-piece; among Limelight's newest listings, 8 2-piece are in stock.",
+          "links": [
+            {
+              "label": "Beechtree: 2 PIECE SOLID POPLIN VISCOSE SUIT (PRET), PKR 10,990",
+              "url": "https://beechtree.pk/products/bt2260001pr0205-beige"
+            },
+            {
+              "label": "Beechtree: 2 PIECE EMBROIDERED TWO TONE MISSOURI SUIT (PRET), PKR 9,990",
+              "url": "https://beechtree.pk/products/bt1260002pr0110aa-shocking-pink"
+            },
+            {
+              "label": "Beechtree: 2 PIECE EMBROIDERED TWO WAY SLUB SUIT (HIGH CASUAL), PKR 10,990",
+              "url": "https://beechtree.pk/products/bt1260006hc3045aa-hot-pink"
+            }
+          ]
         },
         {
-          "store": "mariab",
-          "price": 1145
+          "id": "f19",
+          "text": "Sana Safinaz has 47 of 249 newest listings sold out, 9 of them kurta/shirt; among Limelight's newest listings, 52 kurta/shirt are in stock.",
+          "links": [
+            {
+              "label": "Sana Safinaz: Stitched Embroidered Muzlin Lawn Shirt, PKR 3,650",
+              "url": "https://sanasafinaz.com/products/stitched-embroidered-muzlin-lawn-suit-copy-1"
+            },
+            {
+              "label": "Sana Safinaz: Stitched Embroidered Lawn Shirt, PKR 3,650",
+              "url": "https://sanasafinaz.com/products/stitched-dyed-cotton-culotte-copy"
+            },
+            {
+              "label": "Sana Safinaz: Stitched Basic Lawn Shirt, PKR 2,320",
+              "url": "https://sanasafinaz.com/products/ss24bsp225"
+            }
+          ]
         },
         {
-          "store": "crossstitch",
-          "price": 7450
-        },
-        {
-          "store": "edenrobe",
-          "price": 9500
+          "id": "f23",
+          "text": "Edenrobe has 118 of 250 newest listings sold out, 113 of them kurta/shirt; among Limelight's newest listings, 52 kurta/shirt are in stock.",
+          "links": [
+            {
+              "label": "Edenrobe: Embroidered Lawn Shirt - EWU5V1-31082AS, PKR 2,000",
+              "url": "https://edenrobe.com/products/embroidered-lawn-shirt-ewu5v1-31082as"
+            },
+            {
+              "label": "Edenrobe: Printed Lawn Shirt - EWU6A1-36508S, PKR 1,000",
+              "url": "https://edenrobe.com/products/printed-lawn-shirt-ewu6a1-36508s"
+            },
+            {
+              "label": "Edenrobe: Printed Lawn Shirt Trouser - EWU6A1-36555ST, PKR 1,500",
+              "url": "https://edenrobe.com/products/printed-lawn-shirt-trouser-ewu6a1-36555st"
+            }
+          ]
         }
       ]
     },
     {
+      "title": "Reduce discount depth on new listings to protect margin",
+      "why": "Limelight's median discount is 40%, higher than Beechtree (30%) and Cross Stitch (25%); lowering discounts leverages the brand's price advantage and improves profitability.",
+      "facts": [
+        {
+          "id": "f15",
+          "text": "Limelight has 106 of 250 newest listings on sale, median discount 40%.",
+          "links": [
+            {
+              "label": "Limelight: Pompom Earrings, PKR 119.7",
+              "url": "https://www.limelight.pk/products/i5510er-fre-brn"
+            },
+            {
+              "label": "Limelight: Curved Earrings, PKR 399",
+              "url": "https://www.limelight.pk/products/j3457er-fre-168"
+            },
+            {
+              "label": "Limelight: Grip Co-ord set- Embroidered, PKR 3,499",
+              "url": "https://www.limelight.pk/products/a4018st-xsl-374"
+            }
+          ]
+        },
+        {
+          "id": "f16",
+          "text": "Beechtree has 30 of 250 newest listings on sale, median discount 30%.",
+          "links": [
+            {
+              "label": "Beechtree: 3 PIECE PRINTED LAWN SUIT-SKY SERENITY (UNSTITCHED), PKR 2,495",
+              "url": "https://beechtree.pk/products/bt12603un004837-multi"
+            },
+            {
+              "label": "Beechtree: 3 PIECE EMBROIDERED LAWN SUIT-IVORY FLEUR (UNSTITCHED), PKR 3,245",
+              "url": "https://beechtree.pk/products/bt12603un004922-multi"
+            },
+            {
+              "label": "Beechtree: 3 PIECE EMBROIDERED LAWN SUIT-EMERALD GLEAM (UNSTITCHED), PKR 4,495",
+              "url": "https://beechtree.pk/products/bt12603un004720-green"
+            }
+          ]
+        },
+        {
+          "id": "f20",
+          "text": "Cross Stitch has 46 of 250 newest listings on sale, median discount 25%.",
+          "links": [
+            {
+              "label": "Cross Stitch: ZARK (SHIRT WITH DUPATTA), PKR 6,300",
+              "url": "https://crossstitch.pk/products/zark-ss22"
+            },
+            {
+              "label": "Cross Stitch: OBSIDIAN BLOOM, PKR 2,040",
+              "url": "https://crossstitch.pk/products/dup-obsidian-bloom"
+            },
+            {
+              "label": "Cross Stitch: BLANC BLOOM, PKR 2,170",
+              "url": "https://crossstitch.pk/products/blanc-bloom"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "position": [
+    {
       "segment": "3-piece unstitched",
-      "mine": 3649.5,
-      "market": 9999,
-      "gapPct": -64,
+      "mine": 3145,
+      "market": 8496,
+      "gapPct": -63,
       "rivals": [
         {
+          "store": "sapphireonline",
+          "price": 6990
+        },
+        {
           "store": "beechtree",
-          "price": 4893
+          "price": 6993
         },
         {
           "store": "sanasafinaz",
@@ -308,35 +359,51 @@
         },
         {
           "store": "crossstitch",
-          "price": 11950
+          "price": 12450
         }
       ]
     },
     {
-      "segment": "dupatta/shawl",
-      "mine": 1449,
-      "market": 3950,
-      "gapPct": -63,
+      "segment": "3-piece",
+      "mine": 6649.3,
+      "market": 16990,
+      "gapPct": -61,
       "rivals": [
         {
-          "store": "beechtree",
-          "price": 2490
+          "store": "sapphireonline",
+          "price": 16990
+        },
+        {
+          "store": "sanasafinaz",
+          "price": 14999
+        },
+        {
+          "store": "generation",
+          "price": 27949
+        },
+        {
+          "store": "mariab",
+          "price": 31990
         },
         {
           "store": "nishatlinen",
-          "price": 27990
+          "price": 15990
         },
         {
           "store": "crossstitch",
-          "price": 3950
+          "price": 16950
+        },
+        {
+          "store": "khaadi",
+          "price": 30000
         }
       ]
     },
     {
       "segment": "kids",
-      "mine": 3429.3,
+      "mine": 3989.3,
       "market": 5000,
-      "gapPct": -31,
+      "gapPct": -20,
       "rivals": [
         {
           "store": "beechtree",
@@ -353,14 +420,74 @@
       ]
     },
     {
-      "segment": "2-piece",
-      "mine": 3899,
-      "market": 10925,
-      "gapPct": -64,
+      "segment": "kurta/shirt",
+      "mine": 3995,
+      "market": 6995,
+      "gapPct": -43,
+      "rivals": [
+        {
+          "store": "sapphireonline",
+          "price": 6990
+        },
+        {
+          "store": "beechtree",
+          "price": 4290
+        },
+        {
+          "store": "mariab",
+          "price": 1145
+        },
+        {
+          "store": "crossstitch",
+          "price": 7450
+        },
+        {
+          "store": "edenrobe",
+          "price": 9500
+        },
+        {
+          "store": "khaadi",
+          "price": 7000
+        }
+      ]
+    },
+    {
+      "segment": "dupatta/shawl",
+      "mine": 1499,
+      "market": 4350,
+      "gapPct": -66,
       "rivals": [
         {
           "store": "beechtree",
-          "price": 7490
+          "price": 2490
+        },
+        {
+          "store": "nishatlinen",
+          "price": 27990
+        },
+        {
+          "store": "crossstitch",
+          "price": 3950
+        },
+        {
+          "store": "khaadi",
+          "price": 4750
+        }
+      ]
+    },
+    {
+      "segment": "2-piece",
+      "mine": 4199,
+      "market": 10399,
+      "gapPct": -60,
+      "rivals": [
+        {
+          "store": "sapphireonline",
+          "price": 8990
+        },
+        {
+          "store": "beechtree",
+          "price": 6993
         },
         {
           "store": "sanasafinaz",
@@ -385,38 +512,10 @@
       ]
     },
     {
-      "segment": "3-piece",
-      "mine": 6649.3,
-      "market": 16950,
-      "gapPct": -61,
-      "rivals": [
-        {
-          "store": "sanasafinaz",
-          "price": 14999
-        },
-        {
-          "store": "generation",
-          "price": 27949
-        },
-        {
-          "store": "mariab",
-          "price": 32990
-        },
-        {
-          "store": "nishatlinen",
-          "price": 15990
-        },
-        {
-          "store": "crossstitch",
-          "price": 16950
-        }
-      ]
-    },
-    {
       "segment": "trousers",
-      "mine": 1499,
-      "market": 5970,
-      "gapPct": -75,
+      "mine": 1099,
+      "market": 4000,
+      "gapPct": -73,
       "rivals": [
         {
           "store": "beechtree",
@@ -425,6 +524,10 @@
         {
           "store": "crossstitch",
           "price": 2950
+        },
+        {
+          "store": "khaadi",
+          "price": 4000
         }
       ]
     }
@@ -592,16 +695,23 @@
     {
       "name": "limelight",
       "products": 250,
-      "onSale": 113,
+      "onSale": 106,
       "medianDiscountPct": 40,
       "soldOut": 0
     },
     {
+      "name": "sapphireonline",
+      "products": 250,
+      "onSale": 0,
+      "medianDiscountPct": null,
+      "soldOut": null
+    },
+    {
       "name": "beechtree",
       "products": 250,
-      "onSale": 39,
+      "onSale": 30,
       "medianDiscountPct": 30,
-      "soldOut": 118
+      "soldOut": 127
     },
     {
       "name": "sanasafinaz",
@@ -622,21 +732,21 @@
       "products": 250,
       "onSale": 7,
       "medianDiscountPct": 25,
-      "soldOut": 10
+      "soldOut": 8
     },
     {
       "name": "nishatlinen",
       "products": 250,
       "onSale": 0,
       "medianDiscountPct": null,
-      "soldOut": 1
+      "soldOut": 2
     },
     {
       "name": "crossstitch",
       "products": 250,
       "onSale": 46,
       "medianDiscountPct": 25,
-      "soldOut": 36
+      "soldOut": 37
     },
     {
       "name": "edenrobe",
@@ -644,8 +754,15 @@
       "onSale": 120,
       "medianDiscountPct": 40,
       "soldOut": 118
+    },
+    {
+      "name": "khaadi",
+      "products": 250,
+      "onSale": 0,
+      "medianDiscountPct": null,
+      "soldOut": null
     }
   ],
-  "scanCredits": 8,
-  "briefSeconds": 2.9
+  "scanCredits": 10,
+  "briefSeconds": 2.7
 }

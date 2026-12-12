@@ -159,8 +159,8 @@ export function AskOcularis({ brand, brandName, examples }: { brand: string; bra
             <p className="text-[15px] leading-relaxed text-fg">{answer.text}</p>
             {answer.links.length > 0 && (
               <ul className="mt-3 space-y-1 border-t border-line pt-3 text-xs">
-                {answer.links.map((l) => (
-                  <li key={l.url} className="break-words">
+                {answer.links.map((l, i) => (
+                  <li key={`${i}-${l.url}`} className="break-words">
                     <a href={l.url} target="_blank" rel="noreferrer" className="text-accent underline underline-offset-2">
                       {l.label}
                     </a>

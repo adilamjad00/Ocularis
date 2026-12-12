@@ -1,7 +1,7 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 /* Ocularis: a calm, light workspace. Near-black type and buttons, one blue for links and accents,
-   and the nazar-bead colours kept for the mark and the hero backdrop. */
+   and the Ocularis-bead colours kept for the mark and the hero backdrop. */
 @theme {
   --color-canvas: #ffffff;
   --color-panel: #ffffff;
@@ -23,7 +23,7 @@
   --font-display: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-serif: ui-serif, Georgia, "Times New Roman", serif;
+  --font-serif: ui-serif, Georgia, 'Times New Roman', serif;
 
   --animate-rise: rise 0.7s cubic-bezier(0.2, 0.7, 0.1, 1) both;
 
@@ -66,13 +66,21 @@
 
 /* A faint dot grid behind page heads. */
 .starfield {
-  background-image: radial-gradient(circle at 1px 1px, rgb(17 17 20 / 0.07) 1px, transparent 0);
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgb(17 17 20 / 0.07) 1px,
+    transparent 0
+  );
   background-size: 24px 24px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black 20%, transparent 75%);
+  mask-image: radial-gradient(
+    ellipse 70% 60% at 50% 30%,
+    black 20%,
+    transparent 75%
+  );
 }
 
-/* The hero's backdrop: a soft wash in the nazar-bead blues, behind the product window. */
-.backdrop-nazar {
+/* The hero's backdrop: a soft wash in the Ocularis-bead blues, behind the product window. */
+.backdrop-Ocularis {
   background:
     radial-gradient(60% 80% at 15% 20%, #c9dcff 0%, transparent 60%),
     radial-gradient(50% 70% at 85% 30%, #a9c6ff 0%, transparent 60%),
@@ -80,12 +88,24 @@
     linear-gradient(180deg, #eef3ff, #dbe6ff);
 }
 
-.delay-1 { animation-delay: 60ms; }
-.delay-2 { animation-delay: 120ms; }
-.delay-3 { animation-delay: 180ms; }
-.delay-4 { animation-delay: 240ms; }
-.delay-5 { animation-delay: 320ms; }
-.delay-6 { animation-delay: 420ms; }
+.delay-1 {
+  animation-delay: 60ms;
+}
+.delay-2 {
+  animation-delay: 120ms;
+}
+.delay-3 {
+  animation-delay: 180ms;
+}
+.delay-4 {
+  animation-delay: 240ms;
+}
+.delay-5 {
+  animation-delay: 320ms;
+}
+.delay-6 {
+  animation-delay: 420ms;
+}
 
 /* Long-form pages (docs, case study). */
 .prose-canvas p,

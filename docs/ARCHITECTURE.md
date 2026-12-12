@@ -21,7 +21,7 @@ Ocularis is a batch pipeline plus a question-answering agent. Scripts read the w
 |---|---|---|---|
 | Onboard | `npm run scout` | Scrape with `llm_extract` on the brand URL, from the brand's country (10) | `brand.json`: name, country, currency, market, segment mode |
 | Rivals | `npm run scout` | Answers with `json_format` (20) | `stores.json`: 5 to 8 rivals, plus owner `--add`/`--drop` |
-| Catalog | `npm run scan -- <id>` | Scrape of `<store>/products.json?limit=250&country=<CC>` (1 each) | `snapshots/<ISO time>.json` |
+| Catalog | `npm run scan -- <id>` | Scrape of `<store>/products.json?limit=250&country=<CC>` (1 each), or of a category page's HTML for a store with a `listing` in `stores.json` (1 each) | `snapshots/<ISO time>.json` |
 | Segments | `npm run scan` (type mode, new types only) | none (Groq) | `segments.json`: product type → segment |
 | Complaints | `npm run radar -- <id>` | Search with page text (~20 per query) | `pains.json` |
 | Compare | `npm run scan` / `brief` | none | price position table, change list |
@@ -71,6 +71,8 @@ Pure modules have unit tests next to them (`*.test.ts`). Modules that import the
 ## Why the catalog uses the product feed
 
 The plan was Map, then Batch with `llm_extract` per product. Measured: 10 credits and 6 to 26 seconds per product page. A scan of 8 stores at 30 products each would cost about 2,400 credits, against roughly 350 available. All eight target rivals run Shopify, which publishes `/products.json`: 250 products with price, compare-at price and stock for one plain scrape. Scrape through Olostep, not a direct fetch: the stores rate-limit direct requests from a single machine.
+
+Khaadi and Sapphire run Salesforce Commerce Cloud, which has no feed. Its category pages take `?sz=250`, so one HTML scrape holds 250 product tiles with name, link and price (`parseListing` in `catalog.ts`). Tiles show no stock, so such a store is saved with `stock: false` and its sold-out count is unknown, never zero; the sold-out fact skips it.
 
 ## How the brief stays honest
 

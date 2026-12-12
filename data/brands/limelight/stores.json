@@ -7,7 +7,8 @@
   {
     "id": "sapphireonline",
     "url": "https://pk.sapphireonline.pk",
-    "feed": false
+    "feed": false,
+    "listing": "https://pk.sapphireonline.pk/collections/woman?sz=250&start=0"
   },
   {
     "id": "beechtree",
@@ -43,5 +44,11 @@
     "id": "edenrobe",
     "url": "https://edenrobe.com",
     "feed": true
+  },
+  {
+    "id": "khaadi",
+    "url": "https://pk.khaadi.com",
+    "feed": false,
+    "listing": "https://pk.khaadi.com/ready-to-wear/?sz=250&start=0"
   }
 ]

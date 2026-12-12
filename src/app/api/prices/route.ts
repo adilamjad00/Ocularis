@@ -30,7 +30,7 @@ export async function GET(request: Request) {
   return new Response(toCsv(rows), {
     headers: {
       "content-type": "text/csv; charset=utf-8",
-      "content-disposition": `attachment; filename="nazar-prices-${brief.brand}-${day}.csv"`,
+      "content-disposition": `attachment; filename="Ocularis-prices-${brief.brand}-${day}.csv"`,
     },
   });
 }

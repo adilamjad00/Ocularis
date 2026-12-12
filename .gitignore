@@ -7,3 +7,6 @@ data/cache
 *.tsbuildinfo
 data/gate-report.json
 data/email
+
+# Demo film: renders, recordings and audio are large
+brag-output/

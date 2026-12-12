@@ -1,6 +1,8 @@
 // Run first: confirms the key works and shows the real response shape and credits.
 // Usage: npm run first-call -- https://example-brand.pk
-import { olostep } from "../src/lib/olostep";
+import { client } from "../src/lib/olostep";
+
+const olostep = client();
 
 const url = process.argv[2] ?? "https://www.olostep.com";
 

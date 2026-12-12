@@ -84,7 +84,7 @@ export function buildFacts(
   }
 
   for (const store of [own, ...rivals]) {
-    const s = summarize(store.items);
+    const s = summarize(store);
     if (pct(s.onSale, s.products) >= 10) {
       const deepest = store.items.filter((i) => i.was).sort((a, b) => a.price / a.was! - b.price / b.was!);
       add(
@@ -92,7 +92,7 @@ export function buildFacts(
         deepest.slice(0, 3).map((i) => link(store.name, i)),
       );
     }
-    if (store !== own && pct(s.soldOut, s.products) >= 15) {
+    if (store !== own && s.soldOut !== null && pct(s.soldOut, s.products) >= 15) {
       const gone = store.items.filter((i) => !i.available);
       const bySegment = new Map<string, number>();
       for (const i of gone) if (i.segment !== "other") bySegment.set(i.segment, (bySegment.get(i.segment) ?? 0) + 1);

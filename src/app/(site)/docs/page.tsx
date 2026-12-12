@@ -58,7 +58,7 @@ export default function Docs() {
         </p>
         <Code label="PowerShell or any shell">{`Copy-Item .env.example .env   # then fill in the keys
 npm install
-npm run scan                  # snapshot Limelight and its rivals, about 8 credits
+npm run scan                  # snapshot Limelight and its rivals, about 10 credits
 npm run radar                 # complaint themes, about 60 credits the first time
 npm run brief                 # write data/brands/limelight/brief.json
 npm run dev                   # open http://localhost:3000`}</Code>
@@ -74,6 +74,10 @@ npm run dev                   # open http://localhost:3000`}</Code>
           <code>types</code> so the model builds segments from the stores&apos; own product types. Correct the rival list with{" "}
           <code>--add</code> and <code>--drop</code>.
         </p>
+        <Note>
+          No terminal needed to try it: <Link href="/try">Try it on your store</Link> runs the same steps on your own
+          Olostep key and shows the brief in your browser.
+        </Note>
         <Code label="ColourPop, United States">{`npm run scout -- https://colourpop.com US USD types --add https://kyliecosmetics.com --drop ulta
 npm run scan -- colourpop
 npm run radar -- colourpop 1   # one search, about 20 credits
@@ -162,7 +166,7 @@ npm run email -- limelight you@example.com   # optional`}</Code>
 // stream
 {"type":"tool","name":"store_overview","input":{},"summary":"our brand and 6 rivals","ms":1}
 {"type":"answer","text":"…","links":[],"unchecked":[],"model":"openai/gpt-oss-120b","seconds":0.8}`}</Code>
-        <Code label="POST /api/run?brand=<id>">{`{"type":"step","label":"Read 8 stores","detail":"…","ms":1200,"credits":0}
+        <Code label="POST /api/run?brand=<id>">{`{"type":"step","label":"Read 10 stores","detail":"…","ms":1200,"credits":0}
 {"type":"step","label":"Compare prices and stock","detail":"…","ms":40,"credits":0}
 {"type":"done","brief":{ … },"credits":0}`}</Code>
         <Code label="GET /api/prices?brand=<id>">{`segment,Limelight (PKR),rivals median,gap %,Beechtree,…
@@ -186,6 +190,7 @@ kurta/shirt,3519,5870,-40,4290,…`}</Code>
             [<code key="3">AI_FALLBACK_MODEL</code>, "Used when AI_MODEL reaches Groq's daily token cap (default openai/gpt-oss-20b)"],
             [<code key="4">AI_PROVIDER_KEY</code>, "Groq API key"],
             [<code key="5">LIVE_SCAN</code>, "1 lets Run now read stores live. Leave unset on a public site"],
+            [<code key="8">TRY_CACHE</code>, "Local only: 1 lets Try it on your store reuse the disk cache while testing"],
             [<code key="6">RESEND_API_KEY, EMAIL_FROM, EMAIL_TO</code>, "Optional: send the morning email"],
             [<code key="7">SITE_URL</code>, "Public address used in emails and link previews"],
           ]}
@@ -196,7 +201,7 @@ kurta/shirt,3519,5870,-40,4290,…`}</Code>
         <Table
           head={["Step", "Measured cost"]}
           rows={[
-            ["Full scan, 8 stores, about 2,000 products", "8 Olostep credits"],
+            ["Full scan, 10 stores, 2,499 products", "10 Olostep credits"],
             ["Rival discovery (Answers)", "20 credits, about 17 seconds"],
             ["Complaint search, 5 pages", "18 to 25 credits"],
             ["New brand in a new country, end to end", "about 55 credits"],
