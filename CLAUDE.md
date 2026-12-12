@@ -32,6 +32,7 @@ Run test, typecheck and build before handing work back. A dev server is usually 
 - There's **no `PK` country**. Scrape with `country: "SG"` (`SCRAPE_COUNTRY`) to get PKR prices from stores that pick currency by location, such as Khaadi.
 - Shopify feeds need **`&country=PK`** in the URL, or some stores (Sana Safinaz) add about 15% for foreign visitors.
 - Text output **hard-wraps long lines**, putting raw newlines inside JSON strings. `parseFeed` replaces them before parsing.
+- Check a store's `/meta.json` (free) for its real currency and country: `gymshark.com` is Gymshark US in USD, and its UK store blocks reads.
 - Map's first 200 URLs may hold no product pages; ask again with `includeUrls`.
 - Answers returns `json_content` as a string; parse it.
 - Documented prices: scrape 1, `llm_extract` 10, map 1, search 15, answers 20, batch 1 per URL. Monitors: not documented.
@@ -39,6 +40,8 @@ Run test, typecheck and build before handing work back. A dev server is usually 
 ## Groq gotchas
 
 - Segmenting a new brand: one call proposes the segment names, then every product type is assigned from that list as an enum. Free-form names per batch drifted ("liner" vs "lip liner") and dropped eyeshadow.
+- Free tier also caps **200,000 tokens per day per model**. `groqModel()` wraps the model in middleware that sends a call to `AI_FALLBACK_MODEL` on a daily-limit 429. Testing burns this fast: one evening of building used it up.
+- Give the agent structure, not flags: the smaller model ignored a `role` field and named the brand as its own rival until the overview returned `ourBrand` and `rivals` apart.
 - Free tier: **8,000 tokens per minute**. Keep `maxOutputTokens` small, use `reasoningEffort: "low"` for simple labelling, and allow retries so the SDK waits out the limit.
 - Given a long list, the model **silently skips items**. Label in batches of 20 and ask again for missing ids.
 - Strict structured output rejects the whole response if one enum value is off. Give every enum an escape value (`other`, `none`) and filter in code.

@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import type { AskEvent } from "@/lib/agent";
+import type { AskEvent, Turn } from "@/lib/agent";
 
 type ToolStep = Extract<AskEvent, { type: "tool" }>;
-type Answer = Extract<AskEvent, { type: "answer" }>;
+type Answer = Extract<AskEvent, { type: "answer" }> & { question: string };
 
 const TOOL_LABELS: Record<string, string> = {
   store_overview: "Looked at every store",
@@ -26,10 +26,16 @@ export function AskNazar({ brand, examples }: { brand: string; examples: string[
   const [steps, setSteps] = useState<ToolStep[]>([]);
   const [answer, setAnswer] = useState<Answer | null>(null);
   const [error, setError] = useState<string | null>(null);
+  // The last two answered turns, sent with the next question so follow-ups work.
+  const [history, setHistory] = useState<Turn[]>([]);
+  const [asked, setAsked] = useState("");
 
   async function submit(text: string) {
     if (busy || text.trim().length < 3) return;
-    setQuestion(text);
+    const earlier = answer ? [...history, { question: answer.question, answer: answer.text }].slice(-2) : history;
+    setHistory(earlier);
+    setQuestion("");
+    setAsked(text);
     setBusy(true);
     setSteps([]);
     setAnswer(null);
@@ -38,7 +44,7 @@ export function AskNazar({ brand, examples }: { brand: string; examples: string[
       const res = await fetch("/api/ask", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ brand, question: text }),
+        body: JSON.stringify({ brand, question: text, history: earlier }),
       });
       if (!res.ok || !res.body) {
         const body = await res.json().catch(() => null);
@@ -55,7 +61,7 @@ export function AskNazar({ brand, examples }: { brand: string; examples: string[
         for (const line of lines.filter(Boolean)) {
           const event = JSON.parse(line) as AskEvent;
           if (event.type === "tool") setSteps((s) => [...s, event]);
-          if (event.type === "answer") setAnswer(event);
+          if (event.type === "answer") setAnswer({ ...event, question: text });
           if (event.type === "error") setError(event.message);
         }
       }
@@ -89,7 +95,7 @@ export function AskNazar({ brand, examples }: { brand: string; examples: string[
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
           maxLength={300}
-          placeholder="Where are we priced above our rivals?"
+          placeholder={answer ? "Ask a follow-up, such as: and on another segment?" : "Where are we priced above our rivals?"}
           className="min-w-0 flex-1 rounded-md border border-stone-700 bg-stone-900 px-3 py-2 text-sm placeholder:text-stone-500 focus:border-amber-400 focus:outline-none"
         />
         <button
@@ -113,6 +119,31 @@ export function AskNazar({ brand, examples }: { brand: string; examples: string[
           </button>
         ))}
       </div>
+
+      {history.length > 0 && (
+        <div className="mt-4 space-y-2 border-l-2 border-stone-800 pl-3 text-sm text-stone-400">
+          {history.map((t, i) => (
+            <p key={i}>
+              <span className="text-stone-300">{t.question}</span> {t.answer}
+            </p>
+          ))}
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => {
+              setHistory([]);
+              setAnswer(null);
+              setAsked("");
+              setSteps([]);
+            }}
+            className="text-xs text-amber-300 underline disabled:opacity-60"
+          >
+            Start a new conversation
+          </button>
+        </div>
+      )}
+
+      {asked && <p className="mt-4 text-sm font-medium text-stone-200">{asked}</p>}
 
       {steps.length > 0 && (
         <ol className="mt-4 space-y-1 text-sm" aria-live="polite">

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { changes, complaints, findProducts, linksIn, priceGaps, unsupportedNumbers, type AskData } from "./ask";
+import { changes, complaints, findProducts, linksIn, priceGaps, storeOverview, unsupportedNumbers, type AskData } from "./ask";
 import type { Item } from "./catalog";
 
 const item = (id: number, segment: string, price: number, was: number | null = null, available = true): Item => ({
@@ -42,6 +42,12 @@ test("finds products by store name, segment and sort", () => {
   assert.deepEqual(products.map((p) => p.title), ["lipstick 4", "blush 7"]);
   const missing = findProducts(data, { store: "nobody", sort: "cheapest", inStockOnly: false, limit: 5 });
   assert.ok("error" in missing);
+});
+
+test("the store overview marks the brand apart from its rivals", () => {
+  const overview = storeOverview(data);
+  assert.equal(overview.ourBrand?.store, "Own Co");
+  assert.deepEqual(overview.rivals.map((r) => r.id), ["rival"]);
 });
 
 test("complaints and changes filter by store", () => {

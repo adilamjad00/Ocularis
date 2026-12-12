@@ -123,7 +123,13 @@ export function diff(before: Item[], after: Item[]): Change[] {
 }
 
 // A short id from a store's address: pk.sapphireonline.pk -> sapphireonline, www.limelight.pk -> limelight.
-export const storeId = (url: string) => new URL(url).hostname.replace(/^(www|pk)\./, "").split(".")[0]!;
+// "www.", "shop." and country subdomains ("pk.", "uk.") name a store's front door, not the store.
+// Only with three or more labels, so a short domain such as hm.com keeps its name.
+export const storeId = (url: string) => {
+  const labels = new URL(url).hostname.split(".");
+  if (labels.length > 2 && /^(?:www|shop|store|[a-z]{2})$/.test(labels[0]!)) labels.shift();
+  return labels[0]!;
+};
 
 // The brand first, then its rivals. feed is false once a store has shown it has no product feed.
 export type WatchList = { id: string; url: string; feed: boolean | null; name?: string; source?: string }[];

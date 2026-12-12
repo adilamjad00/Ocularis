@@ -3,7 +3,7 @@ import { advise } from "./advise";
 import { brandPath, readBrandJson, type Brand } from "./brands";
 import { buildFacts, type Brief } from "./brief";
 import { diff, pricePosition, summarize, type Store, type WatchList } from "./catalog";
-import type { Theme } from "./pains";
+import { brandName, type Theme } from "./pains";
 
 export type Snapshot = { takenAt: string; stores: Store[] };
 export type Pains = { themes: Theme[]; credits: number };
@@ -19,6 +19,25 @@ async function snapshotFiles(brand: string): Promise<string[]> {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
     throw error;
   }
+}
+
+// Price position at every saved scan, per segment, for the trend chart. Segments with one point are kept:
+// the page decides what is worth drawing.
+export async function priceHistory(brand: string, upTo: Snapshot): Promise<NonNullable<Brief["history"]>> {
+  const files = (await snapshotFiles(brand)).reverse();
+  const snapshots = await Promise.all(files.map((f) => readBrandJson<Snapshot>(brand, "snapshots", f)));
+  const series = new Map<string, { at: string; mine: number; market: number }[]>();
+  for (const snap of [...snapshots.filter((s): s is Snapshot => s !== null), upTo]) {
+    if (Date.parse(snap.takenAt) > Date.parse(upTo.takenAt)) continue;
+    const [own, ...rivals] = snap.stores;
+    if (!own) continue;
+    for (const p of pricePosition(own, rivals)) {
+      const points = series.get(p.segment) ?? [];
+      if (!points.some((x) => x.at === snap.takenAt)) points.push({ at: snap.takenAt, mine: p.mine, market: p.market });
+      series.set(p.segment, points);
+    }
+  }
+  return [...series].map(([segment, points]) => ({ segment, points: points.sort((a, b) => a.at.localeCompare(b.at)) }));
 }
 
 // The newest snapshot, and one at least 6 hours older when there is one, so changes mean "overnight".
@@ -58,7 +77,15 @@ export async function makeBrief(
 ) {
   const [own, ...rivals] = now.stores;
   if (!own) throw new Error("The snapshot has no stores");
-  const facts = buildFacts(own, rivals, previous?.stores, pains?.themes, brand.currency);
+  // Facts are built from store ids ("wearetala"); readers and the model should see names ("TALA").
+  const names = now.stores.map((s) => [s.name, s.name === brand.id ? brand.name : brandName(s.name)] as const);
+  const named = (text: string) =>
+    names.reduce((t, [id, name]) => t.replace(new RegExp(`(^|[^a-z0-9.])${id}(?![a-z0-9])`, "g"), `$1${name}`), text);
+  const facts = buildFacts(own, rivals, previous?.stores, pains?.themes, brand.currency).map((f) => ({
+    ...f,
+    text: named(f.text),
+    links: f.links.map((l) => ({ ...l, label: l.label.replace(/^[a-z0-9]+(?=: )/, (id) => named(id)) })),
+  }));
   const t0 = Date.now();
   const { actions, model } = await advise(brand, facts);
   const result: Brief = {
@@ -70,6 +97,7 @@ export async function makeBrief(
     market: brand.market,
     currency: brand.currency,
     model,
+    history: await priceHistory(brand.id, now),
     actions,
     position: pricePosition(own, rivals),
     pains: pains?.themes ?? [],

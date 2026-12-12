@@ -6,3 +6,4 @@ data/cache
 *.log
 *.tsbuildinfo
 data/gate-report.json
+data/email

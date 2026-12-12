@@ -1,0 +1,401 @@
+{
+  "generatedAt": "2026-12-12T14:06:26.478Z",
+  "snapshotAt": "2026-12-12T13:56:20.393Z",
+  "previousAt": null,
+  "brand": "wearetala",
+  "brandName": "TALA",
+  "market": "United Kingdom",
+  "currency": "GBP",
+  "model": "openai/gpt-oss-20b",
+  "history": [
+    {
+      "segment": "hoodies",
+      "points": [
+        {
+          "at": "2026-12-12T13:56:20.393Z",
+          "mine": 59,
+          "market": 53
+        }
+      ]
+    },
+    {
+      "segment": "tops",
+      "points": [
+        {
+          "at": "2026-12-12T13:56:20.393Z",
+          "mine": 44,
+          "market": 39
+        }
+      ]
+    },
+    {
+      "segment": "jackets",
+      "points": [
+        {
+          "at": "2026-12-12T13:56:20.393Z",
+          "mine": 64,
+          "market": 60
+        }
+      ]
+    },
+    {
+      "segment": "leggings",
+      "points": [
+        {
+          "at": "2026-12-12T13:56:20.393Z",
+          "mine": 59,
+          "market": 44
+        }
+      ]
+    },
+    {
+      "segment": "shorts",
+      "points": [
+        {
+          "at": "2026-12-12T13:56:20.393Z",
+          "mine": 48,
+          "market": 31
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "title": "Enhance Product Quality",
+      "why": "Customer complaints about TALA product quality need urgent remediation to retain brand reputation and reduce returns.",
+      "facts": [
+        {
+          "id": "f12",
+          "text": "Customers complain about TALA, product quality: 2 complaints across 1 web pages.",
+          "links": [
+            {
+              "label": "uk.trustpilot.com: \"I recently had an issue with a sports top I purchased from Tala — the colour faded significantly after the first wash, even though I washed...\"",
+              "url": "https://uk.trustpilot.com/review/wearetala.com?page=7"
+            },
+            {
+              "label": "uk.trustpilot.com: \"The clothing arrived stained and with a seam already coming apart; customer service took ages to respond and offered me a mere £15 off my ne...\"",
+              "url": "https://uk.trustpilot.com/review/wearetala.com?page=7"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Improve Delivery Reliability",
+      "why": "Late or missing delivery complaints must be resolved quickly to maintain customer trust and reduce churn.",
+      "facts": [
+        {
+          "id": "f13",
+          "text": "Customers complain about TALA, late or missing delivery: 2 complaints across 1 web pages.",
+          "links": [
+            {
+              "label": "uk.trustpilot.com: \"One of my orders unfortunately got lost in transit. I reached out to the team and Melanie was incredibly helpful! Sadly my parcel couldn't b...\"",
+              "url": "https://uk.trustpilot.com/review/wearetala.com?page=7"
+            },
+            {
+              "label": "uk.trustpilot.com: \"Eventually after much chasing and a requested refund they decided to send me the exchange. Yet to be delivered. Will never use this company...\"",
+              "url": "https://uk.trustpilot.com/review/wearetala.com?page=7"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Re‑introduce Sweatshirts",
+      "why": "TALA lacks sweatshirts while competitors have sold them out, missing a selling opportunity.",
+      "facts": [
+        {
+          "id": "f10",
+          "text": "Adanola has 57 of 247 newest listings sold out, 12 of them sweatshirts; among TALA's newest listings, 0 sweatshirts are in stock.",
+          "links": [
+            {
+              "label": "Adanola: Relaxed Quarter Zip Sweatshirt - Marshmallow White, GBP 20",
+              "url": "https://adanola.com/products/retro-as-oversized-funnel-neck-zip-sweatshirt-marshmallow-white-classic-red"
+            },
+            {
+              "label": "Adanola: Oversized Sweatshirt - Mocha Brown, GBP 18",
+              "url": "https://adanola.com/products/classics-oversized-sweatshirt-mocha-brown-blush-pink"
+            },
+            {
+              "label": "Adanola: Oversized Full Zip Sweatshirt - Eden Green, GBP 20",
+              "url": "https://adanola.com/products/as-bold-oversized-full-zip-sweatshirt-eden-green"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "position": [
+    {
+      "segment": "hoodies",
+      "mine": 59,
+      "market": 53,
+      "gapPct": 11,
+      "rivals": [
+        {
+          "store": "alphalete",
+          "price": 60
+        },
+        {
+          "store": "thegymking",
+          "price": 30
+        },
+        {
+          "store": "ryderwear",
+          "price": 53
+        },
+        {
+          "store": "adanola",
+          "price": 55
+        },
+        {
+          "store": "aybl",
+          "price": 50
+        }
+      ]
+    },
+    {
+      "segment": "tops",
+      "mine": 44,
+      "market": 39,
+      "gapPct": 13,
+      "rivals": [
+        {
+          "store": "alphalete",
+          "price": 42
+        },
+        {
+          "store": "thegymking",
+          "price": 15.2
+        },
+        {
+          "store": "ryderwear",
+          "price": 40
+        },
+        {
+          "store": "bambooclothing",
+          "price": 40
+        },
+        {
+          "store": "adanola",
+          "price": 38
+        },
+        {
+          "store": "aybl",
+          "price": 30
+        }
+      ]
+    },
+    {
+      "segment": "jackets",
+      "mine": 64,
+      "market": 60,
+      "gapPct": 7,
+      "rivals": [
+        {
+          "store": "alphalete",
+          "price": 52
+        },
+        {
+          "store": "thegymking",
+          "price": 62
+        },
+        {
+          "store": "ryderwear",
+          "price": 58
+        },
+        {
+          "store": "bambooclothing",
+          "price": 175
+        },
+        {
+          "store": "adanola",
+          "price": 75
+        },
+        {
+          "store": "aybl",
+          "price": 42
+        }
+      ]
+    },
+    {
+      "segment": "leggings",
+      "mine": 59,
+      "market": 44,
+      "gapPct": 34,
+      "rivals": [
+        {
+          "store": "alphalete",
+          "price": 60
+        },
+        {
+          "store": "thegymking",
+          "price": 15
+        },
+        {
+          "store": "ryderwear",
+          "price": 39
+        },
+        {
+          "store": "bambooclothing",
+          "price": 49
+        },
+        {
+          "store": "adanola",
+          "price": 50
+        },
+        {
+          "store": "aybl",
+          "price": 38
+        }
+      ]
+    },
+    {
+      "segment": "shorts",
+      "mine": 48,
+      "market": 31,
+      "gapPct": 55,
+      "rivals": [
+        {
+          "store": "alphalete",
+          "price": 42
+        },
+        {
+          "store": "thegymking",
+          "price": 8.75
+        },
+        {
+          "store": "ryderwear",
+          "price": 28
+        },
+        {
+          "store": "bambooclothing",
+          "price": 18
+        },
+        {
+          "store": "adanola",
+          "price": 36
+        },
+        {
+          "store": "aybl",
+          "price": 34
+        }
+      ]
+    }
+  ],
+  "pains": [
+    {
+      "brand": "wearetala",
+      "category": "refunds and exchanges",
+      "quotes": [
+        {
+          "id": "s2",
+          "url": "https://uk.trustpilot.com/review/wearetala.com?page=7",
+          "text": "further to previous complaint, I haven't received my refund over their 10 working day SLA."
+        },
+        {
+          "id": "s6",
+          "url": "https://uk.trustpilot.com/review/wearetala.com?page=7",
+          "text": "Horrible company, do not order unless you want them to ignore multiple emails, and contact attempts. I bought from them and their delivery came too late so I had to return it. I sent the return with the label they provided, and 40 days later I still have NOT received my refund. Apparently they can't find my return although royal mail clearly delivered it. Since then Ive reached out multiple times and I have been ignored multiple times. Horrible Experience, they owe me my refund!"
+        },
+        {
+          "id": "s8",
+          "url": "https://uk.trustpilot.com/review/wearetala.com?page=7",
+          "text": "Been waiting for my exchange for over a month despite chasing 3 times. I even had the privilege of having to pay for the return. Not good when their sizing is so rubbish so I expect I’ll have to return again and pay AGAIN!"
+        }
+      ],
+      "count": 3,
+      "pages": 1
+    },
+    {
+      "brand": "wearetala",
+      "category": "product quality",
+      "quotes": [
+        {
+          "id": "s1",
+          "url": "https://uk.trustpilot.com/review/wearetala.com?page=7",
+          "text": "I recently had an issue with a sports top I purchased from Tala — the colour faded significantly after the first wash, even though I washed it exactly as instructed. I reached out to their customer service team, and they were incredibly helpful and responsive throughout the whole process. They took the issue seriously, asked for photos to investigate, and processed a refund for me without any hassle."
+        },
+        {
+          "id": "s4",
+          "url": "https://uk.trustpilot.com/review/wearetala.com?page=7",
+          "text": "The clothing arrived stained and with a seam already coming apart; customer service took ages to respond and offered me a mere £15 off my next purchase. In the meantime, the leggings' fabric has worn down so much that they’ll last two months at most. I contacted customer service again, but they just explained how pilling happens and offered no actual help regarding my issue. The quality is extremely poor for the price, and customer service gets zero points; where is the sustainability in a product that becomes unusable after just a month of wear? You’re better off spending your money elsewhere."
+        }
+      ],
+      "count": 2,
+      "pages": 1
+    },
+    {
+      "brand": "wearetala",
+      "category": "late or missing delivery",
+      "quotes": [
+        {
+          "id": "s5",
+          "url": "https://uk.trustpilot.com/review/wearetala.com?page=7",
+          "text": "One of my orders unfortunately got lost in transit. I reached out to the team and Melanie was incredibly helpful! Sadly my parcel couldn't be located, so she quickly arranged for a new parcel to be put together and shipped out. Whilst I was quite sad the parcel was lost, I was super impressed with how efficiently this was handled!"
+        },
+        {
+          "id": "s10",
+          "url": "https://uk.trustpilot.com/review/wearetala.com?page=7",
+          "text": "Eventually after much chasing and a requested refund they decided to send me the exchange. Yet to be delivered. Will never use this company again! Awful awful awful."
+        }
+      ],
+      "count": 2,
+      "pages": 1
+    }
+  ],
+  "painCredits": 19,
+  "stores": [
+    {
+      "name": "wearetala",
+      "products": 250,
+      "onSale": 0,
+      "medianDiscountPct": null,
+      "soldOut": 101
+    },
+    {
+      "name": "alphalete",
+      "products": 250,
+      "onSale": 0,
+      "medianDiscountPct": null,
+      "soldOut": 2
+    },
+    {
+      "name": "thegymking",
+      "products": 250,
+      "onSale": 154,
+      "medianDiscountPct": 58,
+      "soldOut": 0
+    },
+    {
+      "name": "ryderwear",
+      "products": 250,
+      "onSale": 127,
+      "medianDiscountPct": 40,
+      "soldOut": 0
+    },
+    {
+      "name": "bambooclothing",
+      "products": 246,
+      "onSale": 90,
+      "medianDiscountPct": 50,
+      "soldOut": 27
+    },
+    {
+      "name": "adanola",
+      "products": 247,
+      "onSale": 78,
+      "medianDiscountPct": 55,
+      "soldOut": 57
+    },
+    {
+      "name": "aybl",
+      "products": 250,
+      "onSale": 0,
+      "medianDiscountPct": null,
+      "soldOut": 22
+    }
+  ],
+  "scanCredits": 7,
+  "briefSeconds": 1.8
+}

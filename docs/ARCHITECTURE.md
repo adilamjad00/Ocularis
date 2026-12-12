@@ -38,6 +38,14 @@ Limelight uses fashion rules on product titles (`segmentOf`, mode `titles`). Any
 
 `POST /api/ask` with `{ brand, question }` (3 to 300 characters) streams NDJSON: one `tool` event per call, then `answer` or `error`. `agent.ts` runs a Groq tool loop, capped at 6 steps, over five read-only tools in `ask.ts`: store overview, price gaps, product search, complaints, and changes. Tools read the saved snapshot and complaints only, never Olostep, and return small objects to stay inside Groq's token limit. `unsupportedNumbers` checks that every figure in the answer appears in a tool result or the question; if not, the agent tries once more and the page flags what it couldn't check. Links shown under an answer are only https URLs that tools returned. One question every 5 seconds per server.
 
+## Price history, sharing and email
+
+`makeBrief` adds `history`: the price position at every saved scan, per segment, so the page can draw the brand's median against its rivals' over time (`price-history.tsx`, small multiples with a hover readout and a table view; colors validated for the dark surface). Each brand's page is `/?brand=<id>`, with its own title and link preview from `generateMetadata`. `npm run email` turns a saved brief into an email (`src/lib/email.ts`, all scraped text escaped, only https links) and sends it through Resend when keyed.
+
+## Model fallback
+
+Groq caps each model's tokens per day. `groqModel()` returns `AI_MODEL` wrapped in middleware: a daily-limit 429 sends the same call to `AI_FALLBACK_MODEL`, and the brief and answers record the model that actually answered. Per-minute limits are left to the SDK's retries. Live runs apply the brand's saved `segments.json` and never call the model for new segments.
+
 ## Live run
 
 `POST /api/run?brand=<id>` streams NDJSON events (`step`, then `done` with the brief, or `error`). The page's "Run now" button shows them as a trace. Steps: read stores, compare with the previous scan, gather complaints, write actions. With `LIVE_SCAN=1` the first step reads each store's feed (cached per hour, so about 8 credits an hour at most); otherwise it replays the newest snapshot and spends nothing. The run never writes files, so it works on a read-only deploy. One run every 10 seconds at most. `src/lib/run.ts` holds the logic shared with `npm run brief`.

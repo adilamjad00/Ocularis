@@ -16,7 +16,7 @@ An AI agent that watches any online brand's rivals and customers from live web d
 
 ## Problem
 
-Online brands change prices, run sales and sell out daily. Merchandising teams check rival sites by hand, if at all, and customer complaints sit unread on review sites. By the time anyone notices, the season has moved on. We started with Pakistani fashion, where no tool does this, and made it work for any Shopify store in any country: the demo also watches a US makeup brand.
+Online brands change prices, run sales and sell out daily. Merchandising teams check rival sites by hand, if at all, and customer complaints sit unread on review sites. By the time anyone notices, the season has moved on. We started with Pakistani fashion, where no tool does this, and made it work for any Shopify store in any country: the demo also watches a US makeup brand and a UK activewear brand.
 
 ## What it does
 
@@ -50,7 +50,7 @@ Every response is cached on disk, so reruns are free. Our first design read prod
 
 ## Business case
 
-A daily scan costs about 8 credits per brand; weekly complaint checks about 60. That is roughly 500 credits a month per brand, well inside Olostep's $8 Starter plan of 5,000 credits. Adding a brand in a new country and category (ColourPop, US makeup) took about 54 credits. Next: wholesale leads and brand mentions.
+A daily scan costs about 8 credits per brand; weekly complaint checks about 60. That is roughly 500 credits a month per brand, well inside Olostep's $8 Starter plan of 5,000 credits. Adding a brand in a new country and category took about 54 to 60 credits (ColourPop, US makeup; TALA, UK activewear). Next: wholesale leads and brand mentions.
 
 ## Built with
 
@@ -69,7 +69,7 @@ Olostep (Answers, Scrape, Search, Map), Next.js 16, React 19, Tailwind 4, TypeSc
 
 I built Nazar for the Olostep "Agents at Work" hackathon: an AI agent that watches a brand's market overnight, writes a morning brief, and answers questions by picking its own tools.
 
-For Limelight, a Pakistani fashion label, it read about 2,000 products across 8 stores for 8 Olostep credits, found customer complaints on public review sites, and turned it all into three actions, each linked to the products and reviews behind it. Then I pointed it at ColourPop, a US makeup brand: new country, new currency, new category, about 54 credits.
+For Limelight, a Pakistani fashion label, it read about 2,000 products across 8 stores for 8 Olostep credits, found customer complaints on public review sites, and turned it all into three actions, each linked to the products and reviews behind it. Then I pointed it at ColourPop, a US makeup brand, and TALA, a UK activewear brand: new countries, currencies and categories, about 55 credits each.
 
 What I learned: measure before you build. My first design used AI extraction per product page and would have cost ~2,400 credits a scan. Reading each store's product feed did the same job for 8.
 
@@ -84,6 +84,6 @@ Code: https://github.com/adilamjad00/Nazar
 
 Built Nazar for Olostep's Agents at Work hackathon: it watches any Shopify brand's rivals and customers overnight, writes 3 actions each morning, and answers questions with its own tools.
 
-Pakistani fashion and US makeup in the demo. 8 stores, ~2,000 products, 8 credits. Every number computed in code and linked to its source.
+Pakistani fashion, US makeup and UK activewear in the demo. 8 stores, ~2,000 products, 8 credits. Every number computed in code and linked to its source.
 
 https://nazar-olostep.vercel.app

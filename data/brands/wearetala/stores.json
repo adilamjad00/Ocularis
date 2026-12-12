@@ -1,0 +1,44 @@
+[
+  {
+    "id": "wearetala",
+    "url": "https://wearetala.com",
+    "feed": true,
+    "source": "brand"
+  },
+  {
+    "id": "alphalete",
+    "url": "https://alphalete.uk",
+    "feed": true,
+    "source": "found by Olostep Answers (as rivals of Gymshark)"
+  },
+  {
+    "id": "thegymking",
+    "url": "https://thegymking.com",
+    "feed": true,
+    "source": "found by Olostep Answers (as rivals of Gymshark)"
+  },
+  {
+    "id": "ryderwear",
+    "url": "https://uk.ryderwear.com",
+    "feed": true,
+    "source": "found by Olostep Answers (as rivals of Gymshark)"
+  },
+  {
+    "id": "bambooclothing",
+    "url": "https://bambooclothing.co.uk",
+    "feed": true,
+    "source": "found by Olostep Answers (as rivals of Gymshark)"
+  },
+  {
+    "id": "adanola",
+    "url": "https://adanola.com",
+    "feed": true,
+    "source": "added by owner"
+  },
+  {
+    "id": "aybl",
+    "url": "https://aybl.com",
+    "feed": true,
+    "source": "added by owner"
+  }
+]

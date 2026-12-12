@@ -11,6 +11,10 @@ let nextAllowed = 0;
 const Body = z.object({
   brand: z.string().refine(isBrandId),
   question: z.string().trim().min(3).max(300),
+  history: z
+    .array(z.object({ question: z.string().max(300), answer: z.string().max(1_000) }))
+    .max(2)
+    .default([]),
 });
 
 export async function POST(request: Request) {
@@ -30,7 +34,12 @@ export async function POST(request: Request) {
       try {
         const { now, previous } = await loadSnapshots(brand.id);
         const pains = await loadPains(brand.id);
-        await ask({ brand, stores: now.stores, previous: previous?.stores ?? null, themes: pains?.themes ?? [] }, body.data.question, send);
+        await ask(
+          { brand, stores: now.stores, previous: previous?.stores ?? null, themes: pains?.themes ?? [] },
+          body.data.question,
+          send,
+          body.data.history,
+        );
       } catch (error) {
         // Details stay in the server log; the page gets a plain message.
         console.error("ask failed", error);

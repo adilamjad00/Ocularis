@@ -111,6 +111,10 @@ const NAMES: Record<string, string> = {
   rarebeauty: "Rare Beauty",
   elfcosmetics: "e.l.f. Cosmetics",
   lagirlusa: "L.A. Girl",
+  thegymking: "Gym King",
+  bambooclothing: "BAM Clothing",
+  wearetala: "TALA",
+  aybl: "AYBL",
 };
 
 // Store ids are hostnames; searches and readers need the brand's own name.

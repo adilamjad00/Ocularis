@@ -1,5 +1,5 @@
 import { createGroq } from "@ai-sdk/groq";
-import { generateText, Output } from "ai";
+import { APICallError, generateText, Output, wrapLanguageModel } from "ai";
 import { z } from "zod";
 import type { Brand } from "./brands";
 import { ground, type Action, type Fact } from "./brief";
@@ -20,11 +20,36 @@ const system = (brand: Brand) =>
   "Complaints about the brand itself point to fixes; complaints about a rival are a chance to win its " +
   "customers. Return exactly three actions on different topics. Prefer changes since the last scan when there are any.";
 
+// Groq's free tier caps each model's tokens per day. When the main model hits that cap, the same call goes to
+// AI_FALLBACK_MODEL, which has its own allowance. Per-minute limits are left to the SDK, which waits and retries.
+const isDailyLimit = (error: unknown) =>
+  APICallError.isInstance(error) && error.statusCode === 429 && /per day/i.test(error.message);
+
 export function groqModel() {
-  const model = process.env.AI_MODEL;
-  if (!model || !process.env.AI_PROVIDER_KEY) throw new Error("Set AI_MODEL and AI_PROVIDER_KEY in .env");
-  return { id: model, model: createGroq({ apiKey: process.env.AI_PROVIDER_KEY })(model) };
+  const main = process.env.AI_MODEL;
+  if (!main || !process.env.AI_PROVIDER_KEY) throw new Error("Set AI_MODEL and AI_PROVIDER_KEY in .env");
+  const groq = createGroq({ apiKey: process.env.AI_PROVIDER_KEY });
+  const fallback = process.env.AI_FALLBACK_MODEL ?? "openai/gpt-oss-20b";
+  const model = wrapLanguageModel({
+    model: groq(main),
+    middleware: {
+      specificationVersion: "v4",
+      wrapGenerate: async ({ doGenerate, params }) => {
+        try {
+          return await doGenerate();
+        } catch (error) {
+          if (!isDailyLimit(error) || fallback === main) throw error;
+          console.warn(`${main} reached its daily limit; using ${fallback}`);
+          return groq(fallback).doGenerate(params);
+        }
+      },
+    },
+  });
+  return { id: main, model };
 }
+
+// The model that actually answered, which differs from AI_MODEL after a fallback.
+export const servedBy = (result: { response: { modelId: string } }, fallbackId: string) => result.response.modelId || fallbackId;
 
 // Snippets are scraped text, so the model may only return labels from fixed lists; code validates them again.
 async function labelBatch(snippets: Snippet[], brands: { id: string; name: string }[]): Promise<Label[]> {
@@ -149,9 +174,10 @@ export async function segmentTypes(
 export async function advise(brand: Brand, facts: Fact[]): Promise<{ actions: Action[]; model: string }> {
   const { id, model } = groqModel();
   let actions: Action[] = [];
+  let used = id;
   // A second attempt covers a draft that failed the grounding check.
   for (let attempt = 0; attempt < 2 && actions.length < 3; attempt++) {
-    const { output } = await generateText({
+    const result = await generateText({
       model,
       system: system(brand),
       prompt:
@@ -162,9 +188,12 @@ export async function advise(brand: Brand, facts: Fact[]): Promise<{ actions: Ac
       maxRetries: 3, // waits out Groq's per-minute token limit
       abortSignal: AbortSignal.timeout(60_000),
     });
-    const grounded = ground(output.actions, facts).slice(0, 3);
-    if (grounded.length > actions.length) actions = grounded;
+    const grounded = ground(result.output.actions, facts).slice(0, 3);
+    if (grounded.length > actions.length) {
+      actions = grounded;
+      used = servedBy(result, id);
+    }
   }
   if (!actions.length) throw new Error("The model produced no action that matched the facts");
-  return { actions, model: id };
+  return { actions, model: used };
 }

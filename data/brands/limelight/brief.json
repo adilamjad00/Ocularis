@@ -1,20 +1,246 @@
 {
-  "generatedAt": "2026-12-12T13:28:11.839Z",
+  "generatedAt": "2026-12-12T14:06:39.550Z",
   "snapshotAt": "2026-12-12T13:27:35.541Z",
   "previousAt": "2026-12-12T11:31:49.605Z",
   "brand": "limelight",
   "brandName": "Limelight",
   "market": "Pakistan",
   "currency": "PKR",
-  "model": "openai/gpt-oss-120b",
+  "model": "openai/gpt-oss-20b",
+  "history": [
+    {
+      "segment": "kurta/shirt",
+      "points": [
+        {
+          "at": "2026-12-12T11:31:49.605Z",
+          "mine": 3499,
+          "market": 5870
+        },
+        {
+          "at": "2026-12-12T12:18:22.902Z",
+          "mine": 3499,
+          "market": 5870
+        },
+        {
+          "at": "2026-12-12T13:27:35.541Z",
+          "mine": 3519,
+          "market": 5870
+        }
+      ]
+    },
+    {
+      "segment": "dupatta/shawl",
+      "points": [
+        {
+          "at": "2026-12-12T11:31:49.605Z",
+          "mine": 1399,
+          "market": 3950
+        },
+        {
+          "at": "2026-12-12T12:18:22.902Z",
+          "mine": 1449,
+          "market": 3950
+        },
+        {
+          "at": "2026-12-12T13:27:35.541Z",
+          "mine": 1449,
+          "market": 3950
+        }
+      ]
+    },
+    {
+      "segment": "kids",
+      "points": [
+        {
+          "at": "2026-12-12T11:31:49.605Z",
+          "mine": 3289,
+          "market": 7000
+        },
+        {
+          "at": "2026-12-12T12:18:22.902Z",
+          "mine": 3429.3,
+          "market": 4499
+        },
+        {
+          "at": "2026-12-12T13:27:35.541Z",
+          "mine": 3429.3,
+          "market": 5000
+        }
+      ]
+    },
+    {
+      "segment": "2-piece",
+      "points": [
+        {
+          "at": "2026-12-12T11:31:49.605Z",
+          "mine": 3899,
+          "market": 10925
+        },
+        {
+          "at": "2026-12-12T12:18:22.902Z",
+          "mine": 3899,
+          "market": 10925
+        },
+        {
+          "at": "2026-12-12T13:27:35.541Z",
+          "mine": 3899,
+          "market": 10925
+        }
+      ]
+    },
+    {
+      "segment": "3-piece unstitched",
+      "points": [
+        {
+          "at": "2026-12-12T11:31:49.605Z",
+          "mine": 2999,
+          "market": 9999
+        },
+        {
+          "at": "2026-12-12T12:18:22.902Z",
+          "mine": 2999,
+          "market": 9999
+        },
+        {
+          "at": "2026-12-12T13:27:35.541Z",
+          "mine": 3649.5,
+          "market": 9999
+        }
+      ]
+    },
+    {
+      "segment": "3-piece",
+      "points": [
+        {
+          "at": "2026-12-12T11:31:49.605Z",
+          "mine": 6649.3,
+          "market": 16950
+        },
+        {
+          "at": "2026-12-12T12:18:22.902Z",
+          "mine": 6649.3,
+          "market": 16950
+        },
+        {
+          "at": "2026-12-12T13:27:35.541Z",
+          "mine": 6649.3,
+          "market": 16950
+        }
+      ]
+    },
+    {
+      "segment": "trousers",
+      "points": [
+        {
+          "at": "2026-12-12T11:31:49.605Z",
+          "mine": 1499,
+          "market": 6045
+        },
+        {
+          "at": "2026-12-12T12:18:22.902Z",
+          "mine": 1499,
+          "market": 5970
+        },
+        {
+          "at": "2026-12-12T13:27:35.541Z",
+          "mine": 1499,
+          "market": 5970
+        }
+      ]
+    }
+  ],
   "actions": [
     {
-      "title": "Fix Fabric and Stitching Quality",
-      "why": "Customers have lodged 5 complaints about fabric and stitching. Resolving these issues will improve product perception and reduce future returns.",
+      "title": "Restock 2‑piece inventory to avoid stock‑outs",
+      "why": "Limelight has only 11 2‑piece items in stock while Beechtree sold out 60 of its 2‑piece items. Restocking will reduce potential loss of sales and meet customer demand.",
+      "facts": [
+        {
+          "id": "f15",
+          "text": "Beechtree has 118 of 250 newest listings sold out, 60 of them 2-piece; among Limelight's newest listings, 11 2-piece are in stock.",
+          "links": [
+            {
+              "label": "Beechtree: 2 PIECE SOLID POPLIN VISCOSE SUIT (PRET), PKR 10,990",
+              "url": "https://beechtree.pk/products/bt2260001pr0205-beige"
+            },
+            {
+              "label": "Beechtree: 2 PIECE EMBROIDERED TWO TONE MISSOURI SUIT (PRET), PKR 9,990",
+              "url": "https://beechtree.pk/products/bt1260002pr0110aa-shocking-pink"
+            },
+            {
+              "label": "Beechtree: 2 PIECE EMBROIDERED TWO WAY SLUB SUIT (HIGH CASUAL), PKR 10,990",
+              "url": "https://beechtree.pk/products/bt1260006hc3045aa-hot-pink"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Cap discount on new listings to protect margin",
+      "why": "Limelight offers 40% discount on 113 of 250 new listings, higher than Beechtree’s 30% and comparable to premium Sana Safinaz’s 50%. Reducing the discount will preserve margin while keeping price advantage.",
+      "facts": [
+        {
+          "id": "f13",
+          "text": "Limelight has 113 of 250 newest listings on sale, median discount 40%.",
+          "links": [
+            {
+              "label": "Limelight: Metallic Gold Earrings, PKR 269.7",
+              "url": "https://www.limelight.pk/products/i6615er-fre-gdn"
+            },
+            {
+              "label": "Limelight: Heart Pompom Drop Earrings, PKR 239.7",
+              "url": "https://www.limelight.pk/products/i5508er-fre-spk"
+            },
+            {
+              "label": "Limelight: Pompom Earrings, PKR 119.7",
+              "url": "https://www.limelight.pk/products/i5510er-fre-brn"
+            }
+          ]
+        },
+        {
+          "id": "f14",
+          "text": "Beechtree has 39 of 250 newest listings on sale, median discount 30%.",
+          "links": [
+            {
+              "label": "Beechtree: 3 PIECE PRINTED LAWN SUIT-AQUA BREEZE (UNSTITCHED), PKR 2,495",
+              "url": "https://beechtree.pk/products/bt12603un004761-multi"
+            },
+            {
+              "label": "Beechtree: 3 PIECE PRINTED LAWN SUIT-SKY SERENITY (UNSTITCHED), PKR 2,495",
+              "url": "https://beechtree.pk/products/bt12603un004837-multi"
+            },
+            {
+              "label": "Beechtree: 3 PIECE EMBROIDERED LENO KARRA SUIT-PAISLEY MAJESTY (UNSTITCHED), PKR 3,245",
+              "url": "https://beechtree.pk/products/bt12603un004916-black"
+            }
+          ]
+        },
+        {
+          "id": "f16",
+          "text": "Sana Safinaz has 49 of 249 newest listings on sale, median discount 50%.",
+          "links": [
+            {
+              "label": "Sana Safinaz: S2s2tre704exe, PKR 1,173",
+              "url": "https://sanasafinaz.com/products/s2s2tre704exe-s2s2tre704exe"
+            },
+            {
+              "label": "Sana Safinaz: SS23TSGE341, PKR 2,016",
+              "url": "https://sanasafinaz.com/products/ss23tsge341-ss23tsge341"
+            },
+            {
+              "label": "Sana Safinaz: F2w2tsge521, PKR 1,386",
+              "url": "https://sanasafinaz.com/products/f2w2tsge521-f2w2tsge521"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Improve fabric and stitching quality to reduce complaints",
+      "why": "There are 5 complaints about fabric and stitching, the highest complaint category. Addressing quality will improve customer satisfaction and reduce returns.",
       "facts": [
         {
           "id": "f21",
-          "text": "Customers complain about limelight, fabric and stitching quality: 5 complaints across 2 web pages.",
+          "text": "Customers complain about Limelight, fabric and stitching quality: 5 complaints across 2 web pages.",
           "links": [
             {
               "label": "trustpilot.com: \"They dont shrink their clothes. I bought a 2 piece khaddar suit from Limelight and it shrunk on the first wash. The sleeves, the daman, the...\"",
@@ -27,72 +253,6 @@
             {
               "label": "www.linkedin.com: \"I am extremely disappointed with the quality of the dress I purchased from limelight. I wore it for the very first time today, and within ju...\"",
               "url": "https://www.linkedin.com/feed/update/urn:li:activity:7512899060668997632/"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "title": "Target Rival Stock‑outs with Focused Promotions",
-      "why": "Crossstitch recently sold out and sanasafinaz faced complaints about wrong or damaged items; promoting limelight equivalents can capture those shoppers.",
-      "facts": [
-        {
-          "id": "f2",
-          "text": "Since the last scan crossstitch sold out: 1 items.",
-          "links": [
-            {
-              "label": "crossstitch: NOCTURNE BLACK SHIRT, PKR 7,950",
-              "url": "https://crossstitch.pk/products/nocturne-black-rtw"
-            }
-          ]
-        },
-        {
-          "id": "f25",
-          "text": "Customers complain about sanasafinaz, wrong or damaged item: 2 complaints across 1 web pages.",
-          "links": [
-            {
-              "label": "trustpilot.com: \"I am extremely disappointed with my online shopping experience with Sana Safinaz. I ordered a suit online, and when it arrived, it was fault...\"",
-              "url": "https://trustpilot.com/review/sanasafinaz.com"
-            },
-            {
-              "label": "trustpilot.com: \"My experience with Sana Safinaz was very disappointing. I ordered 9 articles, but I only received 7 — and one of them was missing the shalwa...\"",
-              "url": "https://trustpilot.com/review/sanasafinaz.com"
-            }
-          ]
-        },
-        {
-          "id": "f15",
-          "text": "beechtree has 118 of 250 newest listings sold out, 60 of them 2-piece; among limelight's newest listings, 11 2-piece are in stock.",
-          "links": [
-            {
-              "label": "beechtree: 2 PIECE SOLID POPLIN VISCOSE SUIT (PRET), PKR 10,990",
-              "url": "https://beechtree.pk/products/bt2260001pr0205-beige"
-            },
-            {
-              "label": "beechtree: 2 PIECE EMBROIDERED TWO TONE MISSOURI SUIT (PRET), PKR 9,990",
-              "url": "https://beechtree.pk/products/bt1260002pr0110aa-shocking-pink"
-            },
-            {
-              "label": "beechtree: 2 PIECE EMBROIDERED TWO WAY SLUB SUIT (HIGH CASUAL), PKR 10,990",
-              "url": "https://beechtree.pk/products/bt1260006hc3045aa-hot-pink"
-            }
-          ]
-        },
-        {
-          "id": "f20",
-          "text": "edenrobe has 118 of 250 newest listings sold out, 113 of them kurta/shirt; among limelight's newest listings, 54 kurta/shirt are in stock.",
-          "links": [
-            {
-              "label": "edenrobe: Embroidered Lawn Shirt - EWU5V1-31082AS, PKR 2,000",
-              "url": "https://edenrobe.com/products/embroidered-lawn-shirt-ewu5v1-31082as"
-            },
-            {
-              "label": "edenrobe: Printed Lawn Shirt - EWU6A1-36508S, PKR 1,000",
-              "url": "https://edenrobe.com/products/printed-lawn-shirt-ewu6a1-36508s"
-            },
-            {
-              "label": "edenrobe: Printed Lawn Shirt Trouser - EWU6A1-36555ST, PKR 1,500",
-              "url": "https://edenrobe.com/products/printed-lawn-shirt-trouser-ewu6a1-36555st"
             }
           ]
         }
@@ -487,5 +647,5 @@
     }
   ],
   "scanCredits": 8,
-  "briefSeconds": 30.1
+  "briefSeconds": 2.9
 }

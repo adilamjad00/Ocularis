@@ -15,6 +15,8 @@ export type Brief = {
   market: string;
   currency: string;
   model: string;
+  // Median price per segment at each saved scan, oldest first: own brand against the rivals' median.
+  history?: { segment: string; points: { at: string; mine: number; market: number }[] }[];
   actions: Action[];
   position: ReturnType<typeof pricePosition>;
   pains: Theme[];

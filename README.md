@@ -2,7 +2,7 @@
 
 **Your market, watched overnight.** Nazar watches an online brand's rivals and customers from live web data, powered by [Olostep](https://www.olostep.com), and writes a morning brief with three ranked actions. Every action links to the products behind it. Ask it questions and it picks its own tools to answer, showing each step.
 
-It works for any Shopify store in any country. The live demo watches two: **Limelight** (fashion, Pakistan, PKR) and **ColourPop** (makeup, United States, USD).
+It works for any Shopify store in any country. The live demo watches three: **Limelight** (fashion, Pakistan, PKR), **ColourPop** (makeup, United States, USD) and **TALA** (activewear, United Kingdom, GBP).
 
 Built for the Olostep "Agents at Work" hackathon (submission Sun 13 Dec 2026, 10:00 PKT).
 
@@ -22,6 +22,7 @@ Built for the Olostep "Agents at Work" hackathon (submission Sun 13 Dec 2026, 10
 |---|---|---|
 | Limelight | Pakistan, PKR, fashion | Beechtree, Sana Safinaz, Generation, Maria.B, Nishat Linen, Cross Stitch, Edenrobe |
 | ColourPop | United States, USD, makeup | Shop Miss A (found by Olostep), Kylie Cosmetics, Fenty Beauty, Rare Beauty, e.l.f. Cosmetics, Morphe (added by owner) |
+| TALA | United Kingdom, GBP, activewear | Alphalete, Gym King, Ryderwear, BAM Clothing (found by Olostep as Gymshark's rivals), Adanola, AYBL (added by owner) |
 
 ## Measured, not estimated
 
@@ -92,6 +93,10 @@ Every Olostep response is cached in `data/cache/`, so repeating a command costs 
 - **Ask Nazar** takes a question, streams each tool the agent calls, then the answer with its product links.
 - **Run now** streams each step (read stores, compare, gather complaints, write actions) with its seconds and credits, then shows fresh actions.
 - **Download CSV** under the price table exports price position by segment with each rival's median.
+- **Price history** draws the brand's median against its rivals' per segment across scans (hover for values, or show as a table). It fills in as daily scans add points.
+- **Copy link to this brief** shares the brand's page; the link previews with the brand and its first action.
+
+Email the brief: `npm run email -- <brand> [to]` writes `data/email/<brand>.html`, and sends it through Resend when `RESEND_API_KEY` and `EMAIL_FROM` are set. Run it after the morning brief, for example from Windows Task Scheduler.
 
 ## Limits worth knowing
 
@@ -101,7 +106,8 @@ Every Olostep response is cached in `data/cache/`, so repeating a command costs 
 - Limelight's segments come from product titles by fashion rules; other brands' from a model grouping product types. Anything unmatched goes to "other" and is left out. A segment can still mix unlike products, such as single eyeshadows and palettes.
 - Olostep Answers can return retailers rather than brand rivals (it suggested Ulta and Bluemercury for ColourPop), so the owner can correct the list.
 - The complaint radar reads only what 3 searches return: a handful of pages. Counts show what was found, not how common a problem is.
-- Groq's free tier allows 8,000 tokens a minute, so labelling runs in batches and may pause to wait.
+- Groq's free tier allows 8,000 tokens a minute, so labelling runs in batches and may pause to wait. It also caps each model at 200,000 tokens a day; when `AI_MODEL` hits that, calls switch to `AI_FALLBACK_MODEL` (`openai/gpt-oss-20b`), which writes plainer advice.
+- Gymshark could not be a demo brand: its UK store blocks automated reads, and `gymshark.com` is its US store, priced in dollars.
 - The model's wording changes every run. The grounding check stops invented figures, not weak advice.
 
 ## Docs

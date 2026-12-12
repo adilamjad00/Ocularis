@@ -25,7 +25,10 @@ const brief = (item: Item) => ({
 export const segmentsOf = (data: AskData) => [...new Set(data.stores.flatMap((s) => s.items.map((i) => i.segment)))].sort();
 
 export function storeOverview(data: AskData) {
-  return data.stores.map((s) => ({ store: nameOf(data, s.name), id: s.name, ...summarize(s.items) }));
+  // The brand and its rivals come back apart, so "which rival..." can never pick the brand itself.
+  const row = (s: Store) => ({ store: nameOf(data, s.name), id: s.name, ...summarize(s.items) });
+  const [own, ...rivals] = data.stores;
+  return { ourBrand: own ? row(own) : null, rivals: rivals.map(row) };
 }
 
 export function priceGaps(data: AskData, segment?: string) {
@@ -47,7 +50,7 @@ export function findProducts(
   q: { store?: string; segment?: string; sort: "cheapest" | "priciest" | "deepest_discount" | "newest"; inStockOnly: boolean; limit: number },
 ) {
   const store = findStore(data, q.store);
-  if (q.store && !store) return { error: `No store called "${q.store}". Stores: ${storeOverview(data).map((s) => s.store).join(", ")}` };
+  if (q.store && !store) return { error: `No store called "${q.store}". Stores: ${data.stores.map((s) => nameOf(data, s.name)).join(", ")}` };
   const items = (store ? [store] : data.stores).flatMap((s) =>
     s.items.map((i) => ({ store: nameOf(data, s.name), item: i })),
   );

@@ -1,66 +1,62 @@
 {
-  "generatedAt": "2026-12-12T13:29:32.799Z",
+  "generatedAt": "2026-12-12T14:06:46.078Z",
   "snapshotAt": "2026-12-12T13:27:44.472Z",
   "previousAt": null,
   "brand": "colourpop",
   "brandName": "ColourPop",
   "market": "United States",
   "currency": "USD",
-  "model": "openai/gpt-oss-120b",
-  "actions": [
+  "model": "openai/gpt-oss-20b",
+  "history": [
     {
-      "title": "Reduce eyeshadow price to match rivals",
-      "why": "Colourpop eyeshadow median price is $23 while rivals average $15, a 53% gap, making it less competitive; lowering the price or adding targeted discounts will improve market appeal.",
-      "facts": [
+      "segment": "eyeshadow",
+      "points": [
         {
-          "id": "f1",
-          "text": "eyeshadow: colourpop median is USD 23, the rivals' median is USD 15 across 3 rivals' newest listings (gap 53%).",
-          "links": [
-            {
-              "label": "colourpop: Fallen Eyeshadow Palette, USD 23",
-              "url": "https://colourpop.com/products/fallen-15-pan-eyeshadow-palette"
-            },
-            {
-              "label": "shopmissa: AOA Single Pressed Eyeshadow - Bunny, USD 1",
-              "url": "https://www.shopmissa.com/products/aoa-single-pressed-eyeshadow-bunny"
-            },
-            {
-              "label": "kyliecosmetics: Eyeshadow All-Over Blending Brush 07, USD 15.4",
-              "url": "https://kyliecosmetics.com/products/eyeshadow-all-over-blending-brush"
-            },
-            {
-              "label": "morphe: ChromaPlus 6-Pan Eyeshadow Palette, USD 16",
-              "url": "https://morphe.com/products/chromaplus-6-pan-eyeshadow-palette"
-            }
-          ]
-        },
-        {
-          "id": "f5",
-          "text": "shopmissa has 92 of 250 newest listings on sale, median discount 21%.",
-          "links": [
-            {
-              "label": "shopmissa: Official Key Items Lace Glasses & Mask Strap, USD 0.2",
-              "url": "https://www.shopmissa.com/products/oki-mask-strap-lanyard"
-            },
-            {
-              "label": "shopmissa: Nail Sanding Block - Orange, USD 0.25",
-              "url": "https://www.shopmissa.com/products/24-piece-slim-sanding-block-pack-orange"
-            },
-            {
-              "label": "shopmissa: Get Well Soon Flowers Greeting Card 1, USD 0.5",
-              "url": "https://www.shopmissa.com/products/get-well-soon-flowers-greeting-card-1"
-            }
-          ]
+          "at": "2026-12-12T13:27:44.472Z",
+          "mine": 23,
+          "market": 15
         }
       ]
     },
     {
-      "title": "Address product quality complaints",
-      "why": "There are 14 quality‑related complaints across two web pages, indicating a perception problem that can erode brand trust; strengthening quality control will reduce returns and boost satisfaction.",
+      "segment": "lipstick",
+      "points": [
+        {
+          "at": "2026-12-12T13:27:44.472Z",
+          "mine": 15,
+          "market": 16
+        }
+      ]
+    },
+    {
+      "segment": "lip gloss",
+      "points": [
+        {
+          "at": "2026-12-12T13:27:44.472Z",
+          "mine": 10,
+          "market": 20
+        }
+      ]
+    },
+    {
+      "segment": "blush",
+      "points": [
+        {
+          "at": "2026-12-12T13:27:44.472Z",
+          "mine": 6,
+          "market": 21
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "title": "Fix Product Quality Issues",
+      "why": "14 product quality complaints across 2 web pages show a quality concern.",
       "facts": [
         {
           "id": "f11",
-          "text": "Customers complain about colourpop, product quality: 14 complaints across 2 web pages.",
+          "text": "Customers complain about ColourPop, product quality: 14 complaints across 2 web pages.",
           "links": [
             {
               "label": "reddit.com: \"I also just got my mystery bundle with one of the palettes coming with broken shades :(\"",
@@ -79,24 +75,48 @@
       ]
     },
     {
-      "title": "Improve delivery reliability",
-      "why": "Six complaints about late or missing deliveries reveal logistics issues that risk customer churn; enhancing fulfillment and communication will cut these incidents.",
+      "title": "Restock Skincare Products",
+      "why": "Shop Miss A has 45 of 250 listings sold out, 7 of them skincare; among ColourPop's newest listings, only 1 skincare is in stock.",
       "facts": [
         {
-          "id": "f13",
-          "text": "Customers complain about colourpop, late or missing delivery: 6 complaints across 3 web pages.",
+          "id": "f6",
+          "text": "Shop Miss A has 45 of 250 newest listings sold out, 7 of them skincare; among ColourPop's newest listings, 1 skincare are in stock.",
           "links": [
             {
-              "label": "bbb.org: \"When I contacted Colourpop about this mistake, I was told I had to contact USPS, which I did, and THEY told me I had to contact Colourpop.\"",
-              "url": "https://bbb.org/us/ca/oxnard/profile/cosmetics-sales/colourpop-cosmetics-llc-1236-92014255/complaints"
+              "label": "Shop Miss A: AOA Compressed Facial Sponges – 50 pack, USD 12.55",
+              "url": "https://www.shopmissa.com/products/aoa-compressed-facial-sponges-50-pack"
             },
             {
-              "label": "reddit.com: \"It took them 3 days to get back to my through their email and they said they would re-ship in 3-5 business days. It was business day 7 today...\"",
-              "url": "https://reddit.com/r/ColourPop/comments/1fjczp7/anyone_else_having_a_lot_of_issues_with_colourpop"
+              "label": "Shop Miss A: Spa Treatment Mask - Purifying, USD 1",
+              "url": "https://www.shopmissa.com/products/spa-treatment-mask-purifying"
             },
             {
-              "label": "bbb.org: \"Unpursuable: - BBB is unable to locate the business. I ordered a eyeshadow palette and a highlighter from Colourpop thru the TikTok shop and...\"",
-              "url": "https://bbb.org/us/ca/oxnard/profile/cosmetics-sales/colourpop-cosmetics-llc-1236-92014255/complaints"
+              "label": "Shop Miss A: ESFOLIO Pure Skin Essence Mask- Green Tea, USD 1.33",
+              "url": "https://www.shopmissa.com/products/dabo-pure-skin-essence-mask-green-tea"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Reevaluate Discount Strategy",
+      "why": "Shop Miss A has 92 of 250 newest listings on sale with a median discount of 21%.",
+      "facts": [
+        {
+          "id": "f5",
+          "text": "Shop Miss A has 92 of 250 newest listings on sale, median discount 21%.",
+          "links": [
+            {
+              "label": "Shop Miss A: Official Key Items Lace Glasses & Mask Strap, USD 0.2",
+              "url": "https://www.shopmissa.com/products/oki-mask-strap-lanyard"
+            },
+            {
+              "label": "Shop Miss A: Nail Sanding Block - Orange, USD 0.25",
+              "url": "https://www.shopmissa.com/products/24-piece-slim-sanding-block-pack-orange"
+            },
+            {
+              "label": "Shop Miss A: Get Well Soon Flowers Greeting Card 1, USD 0.5",
+              "url": "https://www.shopmissa.com/products/get-well-soon-flowers-greeting-card-1"
             }
           ]
         }
@@ -465,5 +485,5 @@
     }
   ],
   "scanCredits": 7,
-  "briefSeconds": 2.9
+  "briefSeconds": 2.4
 }

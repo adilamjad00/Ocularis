@@ -1,4 +1,5 @@
-import { DEFAULT_BRAND, isBrandId, loadBrand, type Brand } from "@/lib/brands";
+import { DEFAULT_BRAND, isBrandId, loadBrand, readBrandJson, type Brand } from "@/lib/brands";
+import { applySegments } from "@/lib/catalog";
 import { brandName } from "@/lib/pains";
 import {
   changeCount,
@@ -68,6 +69,8 @@ async function readStores(
   );
   const stores = results.filter((s) => s !== null);
   if (stores[0]?.url !== watched[0]!.url) throw new Error("The brand's own store could not be read");
+  // Same segments as the saved scans, so prices stay comparable. New types are not sent to the model here.
+  if (brand.segments === "types") applySegments(stores, (await readBrandJson<Record<string, string>>(brand.id, "segments.json")) ?? {});
   const now: Snapshot = { takenAt: new Date().toISOString(), stores };
   return { now, previous: await previousTo(brand.id, now), credits };
 }

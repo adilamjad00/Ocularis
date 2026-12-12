@@ -72,6 +72,10 @@ test("compares own median price with the rivals", () => {
 
 test("builds a watch list from the scout result", () => {
   assert.equal(storeId("https://pk.sapphireonline.pk/sale"), "sapphireonline");
+  assert.equal(storeId("https://uk.dfyne.com"), "dfyne");
+  assert.equal(storeId("https://uk.ryderwear.com"), "ryderwear");
+  assert.equal(storeId("https://hm.com"), "hm");
+  assert.equal(storeId("https://bambooclothing.co.uk"), "bambooclothing");
   assert.deepEqual(
     watchList("https://www.limelight.pk/", ["https://beechtree.pk/x", null, "https://limelight.pk", "https://beechtree.pk"]),
     [

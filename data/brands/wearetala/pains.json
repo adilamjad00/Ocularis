@@ -1,0 +1,69 @@
+{
+  "generatedAt": "2026-12-12T13:57:00.259Z",
+  "queries": [
+    "TALA online order complaint"
+  ],
+  "credits": 19,
+  "seconds": 30,
+  "themes": [
+    {
+      "brand": "wearetala",
+      "category": "refunds and exchanges",
+      "quotes": [
+        {
+          "id": "s2",
+          "url": "https://uk.trustpilot.com/review/wearetala.com?page=7",
+          "text": "further to previous complaint, I haven't received my refund over their 10 working day SLA."
+        },
+        {
+          "id": "s6",
+          "url": "https://uk.trustpilot.com/review/wearetala.com?page=7",
+          "text": "Horrible company, do not order unless you want them to ignore multiple emails, and contact attempts. I bought from them and their delivery came too late so I had to return it. I sent the return with the label they provided, and 40 days later I still have NOT received my refund. Apparently they can't find my return although royal mail clearly delivered it. Since then Ive reached out multiple times and I have been ignored multiple times. Horrible Experience, they owe me my refund!"
+        },
+        {
+          "id": "s8",
+          "url": "https://uk.trustpilot.com/review/wearetala.com?page=7",
+          "text": "Been waiting for my exchange for over a month despite chasing 3 times. I even had the privilege of having to pay for the return. Not good when their sizing is so rubbish so I expect I’ll have to return again and pay AGAIN!"
+        }
+      ],
+      "count": 3,
+      "pages": 1
+    },
+    {
+      "brand": "wearetala",
+      "category": "product quality",
+      "quotes": [
+        {
+          "id": "s1",
+          "url": "https://uk.trustpilot.com/review/wearetala.com?page=7",
+          "text": "I recently had an issue with a sports top I purchased from Tala — the colour faded significantly after the first wash, even though I washed it exactly as instructed. I reached out to their customer service team, and they were incredibly helpful and responsive throughout the whole process. They took the issue seriously, asked for photos to investigate, and processed a refund for me without any hassle."
+        },
+        {
+          "id": "s4",
+          "url": "https://uk.trustpilot.com/review/wearetala.com?page=7",
+          "text": "The clothing arrived stained and with a seam already coming apart; customer service took ages to respond and offered me a mere £15 off my next purchase. In the meantime, the leggings' fabric has worn down so much that they’ll last two months at most. I contacted customer service again, but they just explained how pilling happens and offered no actual help regarding my issue. The quality is extremely poor for the price, and customer service gets zero points; where is the sustainability in a product that becomes unusable after just a month of wear? You’re better off spending your money elsewhere."
+        }
+      ],
+      "count": 2,
+      "pages": 1
+    },
+    {
+      "brand": "wearetala",
+      "category": "late or missing delivery",
+      "quotes": [
+        {
+          "id": "s5",
+          "url": "https://uk.trustpilot.com/review/wearetala.com?page=7",
+          "text": "One of my orders unfortunately got lost in transit. I reached out to the team and Melanie was incredibly helpful! Sadly my parcel couldn't be located, so she quickly arranged for a new parcel to be put together and shipped out. Whilst I was quite sad the parcel was lost, I was super impressed with how efficiently this was handled!"
+        },
+        {
+          "id": "s10",
+          "url": "https://uk.trustpilot.com/review/wearetala.com?page=7",
+          "text": "Eventually after much chasing and a requested refund they decided to send me the exchange. Yet to be delivered. Will never use this company again! Awful awful awful."
+        }
+      ],
+      "count": 2,
+      "pages": 1
+    }
+  ]
+}

@@ -2,7 +2,10 @@ import { DEFAULT_BRAND, isBrandId, listBrands } from "../lib/brands";
 import { brandName } from "../lib/pains";
 import { loadBrief } from "../lib/run";
 import { AskNazar } from "./ask-nazar";
+import { PriceHistory } from "./price-history";
 import { RunNow } from "./run-now";
+import { ShareLink } from "./share-link";
+import type { Metadata } from "next";
 
 const when = (iso: string) =>
   new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Karachi" }).format(
@@ -23,11 +26,30 @@ function examplesFor(brief: NonNullable<Awaited<ReturnType<typeof loadBrief>>>) 
   ];
 }
 
-export default async function Home({ searchParams }: { searchParams: Promise<{ brand?: string | string[] }> }) {
+type Props = { searchParams: Promise<{ brand?: string | string[] }> };
+
+// Only a brand with a saved folder is read; anything else shows the default.
+async function pick(searchParams: Props["searchParams"]) {
   const brands = await listBrands();
   const asked = (await searchParams).brand;
-  // Only a brand with a saved folder is read; anything else shows the default.
   const current = brands.find((b) => b.id === asked && isBrandId(asked)) ?? brands.find((b) => b.id === DEFAULT_BRAND) ?? brands[0];
+  return { brands, current };
+}
+
+const pathOf = (id: string) => (id === DEFAULT_BRAND ? "/" : `/?brand=${id}`);
+
+// A shared link previews as the brand's brief, led by its first action.
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const { current } = await pick(searchParams);
+  const brief = current ? await loadBrief(current.id) : null;
+  if (!current || !brief) return {};
+  const title = `${current.name} morning brief · Nazar`;
+  const description = `${current.market}, ${current.currency}. First action: ${brief.actions[0]?.title ?? "none yet"}. Every figure links to its source.`;
+  return { title, description, openGraph: { title, description, type: "article" }, twitter: { card: "summary", title, description } };
+}
+
+export default async function Home({ searchParams }: Props) {
+  const { brands, current } = await pick(searchParams);
   const brief = current ? await loadBrief(current.id) : null;
   const currency = brief?.currency ?? current?.currency ?? "PKR";
   const nameOf = (id: string) => (id === current?.id ? current.name : brandName(id));
@@ -44,7 +66,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ b
             {brands.map((b) => (
               <a
                 key={b.id}
-                href={b.id === DEFAULT_BRAND ? "/" : `/?brand=${b.id}`}
+                href={pathOf(b.id)}
                 aria-current={b.id === current?.id ? "page" : undefined}
                 className={
                   b.id === current?.id
@@ -61,7 +83,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ b
           <p className="mt-2 text-sm text-stone-400">
             {current!.market} · prices in {currency}. Store data read {when(brief.snapshotAt)} from {brief.stores.length} online
             stores.{" "}
-            {brief.previousAt ? `Compared with ${when(brief.previousAt)}.` : "First scan, so no changes to compare yet."}
+            {brief.previousAt ? `Compared with ${when(brief.previousAt)}.` : "First scan, so no changes to compare yet."}{" "}
+            <ShareLink path={pathOf(current!.id)} />
           </p>
         )}
       </header>
@@ -152,6 +175,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ b
               </table>
             </div>
           </section>
+
+          <PriceHistory history={brief.history ?? []} brandName={current!.name} currency={currency} />
 
           {brief.pains?.length > 0 && (
             <section className="mt-12" aria-labelledby="pains">
