@@ -3,7 +3,7 @@ import { numbers } from "./brief";
 import { diff, median, pricePosition, summarize, type Item, type Store } from "./catalog";
 import { brandName, type Theme } from "./pains";
 
-// The tools "Ask Nazar" can call. Each reads saved data only (never Olostep) and returns small, plain objects:
+// The tools "Ask Ocularis" can call. Each reads saved data only (never Olostep) and returns small, plain objects:
 // a few hundred tokens each, so a whole question fits Groq's per-minute token limit.
 export type AskData = { brand: Brand; stores: Store[]; previous: Store[] | null; themes: Theme[] };
 

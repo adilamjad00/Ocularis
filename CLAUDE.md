@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Working notes for coding agents on Nazar. Read [README.md](README.md) for what it is and [docs/PROGRESS.md](docs/PROGRESS.md) for what's left. It lists open work only: when a step lands, remove it from there.
+Working notes for coding agents on Ocularis. Read [README.md](README.md) for what it is and [docs/PROGRESS.md](docs/PROGRESS.md) for what's left. It lists open work only: when a step lands, remove it from there.
 
 @AGENTS.md
 
@@ -58,7 +58,8 @@ src/lib/        olostep.ts (client + cache), calls.ts (all Olostep calls),
                 pains.ts (complaint snippets + themes),
                 run.ts (load snapshots, make a brief; shared by script and API), csv.ts,
                 brands.ts (per-brand folders, ids), ask.ts (agent tools, pure) + agent.ts (tool loop)
-src/app/        page.tsx renders a brand's brief (?brand=id); run-now.tsx is "Run now"; ask-nazar.tsx is the chat
+src/app/        (site)/ launch, docs, hackathon (case study), about; brief/[brand]/ is the app,
+                with brief/ask.tsx (chat), run-now.tsx, price-history.tsx; _components/ shared UI (eye, header)
 src/app/api/    run/ streams a run; ask/ streams the agent's tool calls and answer; prices/ serves the CSV
 data/brands/    one folder per brand (brand, stores, segments, snapshots, pains, brief), committed: the demo reads them
 data/           cache/ and gate-report.json are ignored

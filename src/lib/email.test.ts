@@ -31,6 +31,6 @@ test("the email escapes scraped text and drops unsafe links", () => {
   assert.ok(!html.includes("<img"));
   assert.ok(html.includes("&lt;img src=x onerror=&quot;alert(1)&quot;&gt;"));
   assert.ok(!html.includes("javascript:"));
-  assert.ok(html.includes('href="https://nazar.example/?brand=own"'));
+  assert.ok(html.includes('href="https://nazar.example/brief/own"'));
   assert.ok(text.includes("1. Restock hoodies"));
 });

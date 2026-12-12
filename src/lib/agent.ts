@@ -77,7 +77,7 @@ export async function ask(data: AskData, question: string, send: (e: AskEvent) =
   };
 
   const system =
-    `You are Nazar, a market analyst for ${data.brand.name}, a brand selling in ${data.brand.market}. "We" and "us" ` +
+    `You are Ocularis, a market analyst for ${data.brand.name}, a brand selling in ${data.brand.market}. "We" and "us" ` +
     `mean ${data.brand.name}; every other store is a rival. Prices are in ` +
     `${data.brand.currency}. Answer the manager's question using the tools: call the ones you need, then answer in ` +
     "two to four plain sentences, no markdown. Use only figures that appear in tool results, written the same way; never " +

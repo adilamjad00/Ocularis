@@ -5,7 +5,7 @@ import type { Brief } from "@/lib/brief";
 
 type Series = NonNullable<Brief["history"]>[number];
 
-// Validated for the page's dark surface (#1c1917): blue for the brand, orange for the rivals' median.
+// Validated for the page's white surface (#ffffff); revalidated after the light redesign: blue for the brand, orange for the rivals' median.
 const OWN = "#338ced";
 const RIVALS = "#e76624";
 const W = 260;
@@ -44,10 +44,10 @@ function Panel({ series, currency }: { series: Series; currency: string }) {
   };
 
   return (
-    <figure className="rounded-lg border border-stone-800 p-3">
+    <figure className="rounded-lg border border-line bg-panel p-4">
       <figcaption className="flex items-baseline justify-between text-sm">
-        <span className="font-medium">{series.segment}</span>
-        <span className="text-xs text-stone-400 tabular-nums">
+        <span className="text-fg">{series.segment}</span>
+        <span className="font-mono text-[11px] text-subtle tabular-nums">
           {active ? `${time(active.at)}: ${num(active.mine)} vs ${num(active.market)} ${currency}` : `${points.length} scans`}
         </span>
       </figcaption>
@@ -59,9 +59,9 @@ function Panel({ series, currency }: { series: Series; currency: string }) {
         onPointerMove={onMove}
         onPointerLeave={() => setHover(null)}
       >
-        <line x1={PAD.left} x2={W - PAD.right} y1={H - PAD.bottom} y2={H - PAD.bottom} stroke="#44403c" strokeWidth={1} />
+        <line x1={PAD.left} x2={W - PAD.right} y1={H - PAD.bottom} y2={H - PAD.bottom} stroke="#d9d9df" strokeWidth={1} />
         {active && (
-          <line x1={x(Date.parse(active.at))} x2={x(Date.parse(active.at))} y1={PAD.top} y2={H - PAD.bottom} stroke="#78716c" strokeWidth={1} />
+          <line x1={x(Date.parse(active.at))} x2={x(Date.parse(active.at))} y1={PAD.top} y2={H - PAD.bottom} stroke="#8a8a96" strokeWidth={1} />
         )}
         {(["market", "mine"] as const).map((key) => (
           <g key={key}>
@@ -73,19 +73,19 @@ function Panel({ series, currency }: { series: Series; currency: string }) {
                 cy={y(p[key])}
                 r={hover === i ? 5 : 4}
                 fill={key === "mine" ? OWN : RIVALS}
-                stroke="#1c1917"
+                stroke="#ffffff"
                 strokeWidth={2}
               />
             ))}
-            <text x={W - PAD.right + 6} y={y(last[key]) + 4} className="fill-stone-300 text-[11px] tabular-nums">
+            <text x={W - PAD.right + 6} y={y(last[key]) + 4} className="fill-muted font-mono text-[10px] tabular-nums">
               {num(last[key])}
             </text>
           </g>
         ))}
-        <text x={PAD.left} y={H - 4} className="fill-stone-500 text-[10px]">
+        <text x={PAD.left} y={H - 4} className="fill-subtle font-mono text-[9px]">
           {time(points[0]!.at)}
         </text>
-        <text x={W - PAD.right} y={H - 4} textAnchor="end" className="fill-stone-500 text-[10px]">
+        <text x={W - PAD.right} y={H - 4} textAnchor="end" className="fill-subtle font-mono text-[9px]">
           {time(last.at)}
         </text>
       </svg>
@@ -96,20 +96,20 @@ function Panel({ series, currency }: { series: Series; currency: string }) {
 export function PriceHistory({ history, brandName, currency }: { history: Series[]; brandName: string; currency: string }) {
   const drawn = history.filter((s) => s.points.length >= 2).slice(0, 6);
   return (
-    <section className="mt-12" aria-labelledby="history">
-      <h2 id="history" className="text-lg font-semibold">
+    <section aria-labelledby="history">
+      <h2 id="history" className="text-lg font-semibold tracking-tight">
         Price history
       </h2>
       {drawn.length === 0 ? (
-        <p className="mt-1 text-sm text-stone-400">
+        <p className="mt-4 rounded-lg border border-dashed border-line-2 p-5 text-sm text-muted">
           One scan so far. Each daily scan adds a point here: {brandName}&apos;s median price per segment against its rivals&apos;.
         </p>
       ) : (
         <>
-          <p className="mt-1 text-sm text-stone-400">
+          <p className="mt-2 text-sm text-muted">
             Median in-stock price per segment at each scan, in {currency}. Each panel has its own scale.
           </p>
-          <ul className="mt-2 flex gap-4 text-xs text-stone-300" aria-label="Legend">
+          <ul className="mt-4 flex gap-5 text-xs text-muted" aria-label="Legend">
             <li className="flex items-center gap-1.5">
               <span className="inline-block h-0.5 w-4 rounded" style={{ background: OWN }} aria-hidden />
               {brandName}
@@ -119,26 +119,26 @@ export function PriceHistory({ history, brandName, currency }: { history: Series
               Rivals&apos; median
             </li>
           </ul>
-          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
             {drawn.map((s) => (
               <Panel key={s.segment} series={s} currency={currency} />
             ))}
           </div>
           <details className="mt-3 text-sm">
-            <summary className="cursor-pointer text-amber-300">Show as a table</summary>
+            <summary className="cursor-pointer font-mono text-[11px] text-accent">Show as a table</summary>
             <table className="mt-2 w-full tabular-nums">
-              <thead className="text-left text-stone-400">
-                <tr className="border-b border-stone-800">
-                  <th className="py-1 font-medium">Segment</th>
-                  <th className="py-1 font-medium">Scan</th>
-                  <th className="py-1 text-right font-medium">{brandName}</th>
-                  <th className="py-1 text-right font-medium">Rivals</th>
+              <thead className="text-left text-subtle">
+                <tr className="border-b border-line">
+                  <th className="py-1 font-normal">Segment</th>
+                  <th className="py-1 font-normal">Scan</th>
+                  <th className="py-1 text-right font-normal">{brandName}</th>
+                  <th className="py-1 text-right font-normal">Rivals</th>
                 </tr>
               </thead>
               <tbody>
                 {drawn.flatMap((s) =>
                   s.points.map((p) => (
-                    <tr key={`${s.segment}-${p.at}`} className="border-b border-stone-900">
+                    <tr key={`${s.segment}-${p.at}`} className="border-b border-line/60">
                       <td className="py-1">{s.segment}</td>
                       <td className="py-1">{time(p.at)}</td>
                       <td className="py-1 text-right">{num(p.mine)}</td>

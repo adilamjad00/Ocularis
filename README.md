@@ -1,12 +1,14 @@
-# Nazar
+# Ocularis
 
-**Your market, watched overnight.** Nazar watches an online brand's rivals and customers from live web data, powered by [Olostep](https://www.olostep.com), and writes a morning brief with three ranked actions. Every action links to the products behind it. Ask it questions and it picks its own tools to answer, showing each step.
+*Formerly Nazar, after the blue glass eye that keeps watch. Ocularis is Latin for "of the eyes".*
+
+**Your market, watched overnight.** Ocularis watches an online brand's rivals and customers from live web data, powered by [Olostep](https://www.olostep.com), and writes a morning brief with three ranked actions. Every action links to the products behind it. Ask it questions and it picks its own tools to answer, showing each step.
 
 It works for any Shopify store in any country. The live demo watches three: **Limelight** (fashion, Pakistan, PKR), **ColourPop** (makeup, United States, USD) and **TALA** (activewear, United Kingdom, GBP).
 
 Built for the Olostep "Agents at Work" hackathon (submission Sun 13 Dec 2026, 10:00 PKT).
 
-**Live: https://nazar-olostep.vercel.app** (switch brands, ask Nazar a question, or press "Run now"; the public site replays the saved scan and spends no credits)
+**Live: https://nazar-olostep.vercel.app** (a launch page, docs, a case study, and a brief per brand at `/brief/<id>` where you can ask Ocularis a question or press "Run now"; the public site replays the saved scan and spends no credits)
 
 ## What it does
 
@@ -16,7 +18,7 @@ Built for the Olostep "Agents at Work" hackathon (submission Sun 13 Dec 2026, 10
 4. **Spots changes.** Compares with the previous scan: price cuts and rises, new products, sell-outs, restocks.
 5. **Hears the customers.** Olostep Search finds public reviews and posts about the brand and its top rivals. A model sorts each comment into fixed complaint categories; code counts them and keeps the quotes and links.
 6. **Writes the brief.** A model picks and words three actions from computed facts. An action is dropped if it cites a missing fact or uses a number its facts don't contain.
-7. **Answers questions.** "Ask Nazar" is a tool-using agent: it chooses among five read-only tools (store overview, price gaps, product search, complaints, changes), up to 6 steps, and shows each call. Every figure in its answer must appear in a tool result, or the answer is retried and flagged.
+7. **Answers questions.** "Ask Ocularis" is a tool-using agent: it chooses among five read-only tools (store overview, price gaps, product search, complaints, changes), up to 6 steps, and shows each call. Every figure in its answer must appear in a tool result, or the answer is retried and flagged.
 
 | Demo brand | Market | Watched against |
 |---|---|---|
@@ -33,7 +35,7 @@ Built for the Olostep "Agents at Work" hackathon (submission Sun 13 Dec 2026, 10
 | Rival discovery (Answers) | 20 credits, about 17 seconds |
 | Complaint radar, 3 searches with 5 pages each | 62 credits (reported by Search) |
 | A new brand in a new country (ColourPop): onboard, rivals, scan, one complaint search | about 54 credits |
-| "Ask Nazar" answer | about 1 to 3 seconds on Groq, 0 Olostep credits |
+| "Ask Ocularis" answer | about 1 to 3 seconds on Groq, 0 Olostep credits |
 | Single product page via AI extraction | 10 credits, 6 to 26 seconds (not used in the scan) |
 
 Credit figures are Olostep's documented prices: only Search reports what it used. Times and counts come from real runs on 12 Dec 2026.
@@ -90,7 +92,7 @@ Every Olostep response is cached in `data/cache/`, so repeating a command costs 
 ### On the page
 
 - **Brand picker** switches between watched brands, each in its own market and currency.
-- **Ask Nazar** takes a question, streams each tool the agent calls, then the answer with its product links.
+- **Ask Ocularis** takes a question, streams each tool the agent calls, then the answer with its product links.
 - **Run now** streams each step (read stores, compare, gather complaints, write actions) with its seconds and credits, then shows fresh actions.
 - **Download CSV** under the price table exports price position by segment with each rival's median.
 - **Price history** draws the brand's median against its rivals' per segment across scans (hover for values, or show as a table). It fills in as daily scans add points.

@@ -9,7 +9,7 @@ const safeUrl = (url: string) => (/^https:\/\//.test(url) ? url : null);
 
 // The morning brief as an email: the three actions, each with its facts and up to two source links.
 export function briefEmail(brand: Brand, brief: Brief, siteUrl: string) {
-  const link = `${siteUrl.replace(/\/$/, "")}/?brand=${encodeURIComponent(brand.id)}`;
+  const link = `${siteUrl.replace(/\/$/, "")}/brief/${encodeURIComponent(brand.id)}`;
   const subject = `${brand.name} morning brief: ${brief.actions[0]?.title ?? "no actions today"}`;
 
   const text = [
@@ -21,11 +21,11 @@ export function briefEmail(brand: Brand, brief: Brief, siteUrl: string) {
       ...a.facts.map((f) => `   - ${f.text}`),
       "",
     ]),
-    `Full brief, sources and Ask Nazar: ${link}`,
+    `Full brief, sources and Ask Ocularis: ${link}`,
   ].join("\n");
 
   const html = `<!doctype html><html><body style="font-family:system-ui,sans-serif;color:#1c1917;max-width:600px;margin:auto">
-<p style="color:#b45309;font-weight:600;margin:0">Nazar</p>
+<p style="color:#2d5bff;font-weight:600;margin:0">Ocularis</p>
 <h1 style="font-size:22px;margin:4px 0 16px">${escape(brand.name)} morning brief</h1>
 <p style="color:#57534e;font-size:14px">${escape(brand.market)} · prices in ${escape(brand.currency)} · ${brief.stores.length} stores watched</p>
 <ol style="padding-left:20px">
@@ -44,8 +44,8 @@ ${brief.actions
   )
   .join("\n")}
 </ol>
-<p><a href="${escape(link)}" style="background:#f59e0b;color:#1c1917;padding:10px 16px;border-radius:6px;text-decoration:none;font-weight:600">Open the full brief</a></p>
-<p style="color:#78716c;font-size:12px">Every figure is computed from the stores' own product feeds and public reviews. Ask Nazar questions on the page.</p>
+<p><a href="${escape(link)}" style="background:#2d5bff;color:#ffffff;padding:10px 16px;border-radius:6px;text-decoration:none;font-weight:600">Open the full brief</a></p>
+<p style="color:#78716c;font-size:12px">Every figure is computed from the stores' own product feeds and public reviews. Ask Ocularis questions on the page.</p>
 </body></html>`;
 
   return { subject, text, html };

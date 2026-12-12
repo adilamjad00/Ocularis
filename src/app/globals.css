@@ -1,1 +1,128 @@
 @import "tailwindcss";
+
+/* Ocularis: a calm, light workspace. Near-black type and buttons, one blue for links and accents,
+   and the nazar-bead colours kept for the mark and the hero backdrop. */
+@theme {
+  --color-canvas: #ffffff;
+  --color-panel: #ffffff;
+  --color-panel-2: #f7f7f8;
+  --color-panel-3: #efeff2;
+  --color-line: #e8e8ec;
+  --color-line-2: #d9d9df;
+  --color-fg: #111114;
+  --color-muted: #55555f;
+  --color-subtle: #8a8a96;
+  --color-accent: #1a5fd6;
+  --color-brand: #2463eb;
+  --color-brand-2: #1d4fd0;
+  --color-own: #338ced;
+  --color-rival: #e76624;
+  --color-good: #16a34a;
+  --color-warn: #b45309;
+
+  --font-display: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif: ui-serif, Georgia, "Times New Roman", serif;
+
+  --animate-rise: rise 0.7s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  ::selection {
+    background: #cfe0ff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .font-display {
+    font-weight: 500;
+    letter-spacing: -0.025em;
+  }
+  /* Headlines are one sans face; the second clause sits in grey instead of italics. */
+  h1 em,
+  h2 em {
+    font-style: normal;
+    color: var(--color-subtle);
+  }
+}
+
+/* A faint dot grid behind page heads. */
+.starfield {
+  background-image: radial-gradient(circle at 1px 1px, rgb(17 17 20 / 0.07) 1px, transparent 0);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black 20%, transparent 75%);
+}
+
+/* The hero's backdrop: a soft wash in the nazar-bead blues, behind the product window. */
+.backdrop-nazar {
+  background:
+    radial-gradient(60% 80% at 15% 20%, #c9dcff 0%, transparent 60%),
+    radial-gradient(50% 70% at 85% 30%, #a9c6ff 0%, transparent 60%),
+    radial-gradient(70% 90% at 50% 110%, #2463eb 0%, transparent 65%),
+    linear-gradient(180deg, #eef3ff, #dbe6ff);
+}
+
+.delay-1 { animation-delay: 60ms; }
+.delay-2 { animation-delay: 120ms; }
+.delay-3 { animation-delay: 180ms; }
+.delay-4 { animation-delay: 240ms; }
+.delay-5 { animation-delay: 320ms; }
+.delay-6 { animation-delay: 420ms; }
+
+/* Long-form pages (docs, case study). */
+.prose-canvas p,
+.prose-canvas li {
+  color: var(--color-muted);
+  line-height: 1.75;
+}
+.prose-canvas strong {
+  color: var(--color-fg);
+  font-weight: 600;
+}
+.prose-canvas a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgb(26 95 214 / 0.35);
+}
+.prose-canvas a:hover {
+  text-decoration-color: currentColor;
+}
+.prose-canvas code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  color: var(--color-fg);
+  background: var(--color-panel-2);
+  border: 1px solid var(--color-line);
+  border-radius: 5px;
+  padding: 0.1em 0.35em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -15,8 +15,8 @@ export function ShareLink({ path }: { path: string }) {
     setTimeout(() => setState("idle"), 2_500);
   }
   return (
-    <button type="button" onClick={copy} className="text-amber-300 underline" aria-live="polite">
-      {state === "copied" ? "Link copied" : state === "failed" ? "Copy failed: use the address bar" : "Copy link to this brief"}
+    <button type="button" onClick={copy} className="rounded-md border border-line-2 px-3 py-1.5 text-sm text-fg hover:bg-panel-2" aria-live="polite">
+      {state === "copied" ? "Link copied" : state === "failed" ? "Copy failed: use the address bar" : "Copy link"}
     </button>
   );
 }

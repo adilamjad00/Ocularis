@@ -1,6 +1,6 @@
 # Architecture
 
-Nazar is a batch pipeline plus a question-answering agent. Scripts read the web through Olostep and save plain JSON to `data/brands/<id>/`, one folder per brand; a Next.js page renders each brand's brief. A model is used only behind validation: wording the brief's actions, labelling complaints, building segments for a new category, reading a brand profile in onboarding, and answering questions with read-only tools.
+Ocularis is a batch pipeline plus a question-answering agent. Scripts read the web through Olostep and save plain JSON to `data/brands/<id>/`, one folder per brand; a Next.js page renders each brand's brief. A model is used only behind validation: wording the brief's actions, labelling complaints, building segments for a new category, reading a brand profile in onboarding, and answering questions with read-only tools.
 
 ```
              Olostep                          plain code                    Groq
@@ -34,7 +34,7 @@ All paths above are inside `data/brands/<id>/`. A store with no product feed is 
 
 Limelight uses fashion rules on product titles (`segmentOf`, mode `titles`). Any other brand uses mode `types`: the model proposes 8 to 12 segment names from the commonest product types, then assigns every type from that list only (an enum with `other`). `cleanSegments` keeps the 10 names covering the most products, and known types keep their segment between scans so prices stay comparable. A product whose type says nothing ("Bundle", a collection name) takes the one segment its title names, if any.
 
-## Ask Nazar
+## Ask Ocularis
 
 `POST /api/ask` with `{ brand, question }` (3 to 300 characters) streams NDJSON: one `tool` event per call, then `answer` or `error`. `agent.ts` runs a Groq tool loop, capped at 6 steps, over five read-only tools in `ask.ts`: store overview, price gaps, product search, complaints, and changes. Tools read the saved snapshot and complaints only, never Olostep, and return small objects to stay inside Groq's token limit. `unsupportedNumbers` checks that every figure in the answer appears in a tool result or the question; if not, the agent tries once more and the page flags what it couldn't check. Links shown under an answer are only https URLs that tools returned. One question every 5 seconds per server.
 
@@ -64,7 +64,7 @@ Groq caps each model's tokens per day. `groqModel()` returns `AI_MODEL` wrapped 
 | `brief.ts` | `buildFacts` (all figures and source links), `ground` (validates model drafts), `Brief` type | no |
 | `advise.ts` | Groq calls with structured output: actions, complaint labels, segments | yes (Groq) |
 | `ask.ts` | The agent's tools and answer checks, pure | no |
-| `agent.ts` | The tool loop behind "Ask Nazar" | yes (Groq) |
+| `agent.ts` | The tool loop behind "Ask Ocularis" | yes (Groq) |
 
 Pure modules have unit tests next to them (`*.test.ts`). Modules that import the Olostep client can't be imported by tests, because the SDK throws without a key.
 
@@ -95,4 +95,4 @@ This stops invented numbers. It does not judge whether advice is sensible, so a 
 | `data/cache/*.json` | no | raw cached Olostep results |
 | `data/gate-report.json` | no | gate output |
 
-The page renders on request from the saved briefs (it reads `?brand=`), so it needs no API keys to show. "Run now" and "Ask Nazar" need the Groq key.
+Pages render on request from the saved briefs, so they need no API keys to show: `/` is the launch page, `/docs`, `/hackathon` and `/about` are content pages, and `/brief/<id>` is each brand's brief (old `/?brand=<id>` links redirect there). "Run now" and "Ask Ocularis" need the Groq key.

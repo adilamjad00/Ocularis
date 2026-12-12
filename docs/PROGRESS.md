@@ -35,7 +35,7 @@ The free tier caps each model at 200,000 tokens a day, and tonight's testing use
 ## Must do: submission
 
 - [ ] Commit and push tonight's work (third brand, follow-ups, price history, sharing, email, model fallback)
-- [ ] Check on the live site: three brands, Ask Nazar with a follow-up, Run now, CSV, Copy link
+- [ ] Check on the live site: three brands, Ask Ocularis with a follow-up, Run now, CSV, Copy link
 - [ ] Check whether the submission form can be edited after submitting
 - [ ] Record the backup video (2-minute script in [DEMO.md](DEMO.md)) on the live site
 - [ ] Put the video link in [SUBMISSION.md](SUBMISSION.md)

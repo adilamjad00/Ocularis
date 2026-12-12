@@ -8,7 +8,7 @@ Copy-paste text for the hackathon form and launch posts. Fill in the video link.
 
 ## Name and tagline
 
-**Nazar**: your market, watched overnight.
+**Ocularis**: your market, watched overnight.
 
 ## One line
 
@@ -25,7 +25,7 @@ Online brands change prices, run sales and sell out daily. Merchandising teams c
 3. **Compares.** Median price by segment against rivals, sale depth, sell-outs, and what changed since the last scan. For a new category the model proposes the segments from the stores' own product types and code checks them.
 4. **Hears the customers.** Olostep Search finds public reviews; the model sorts each comment into fixed complaint categories and code counts them, keeping every quote and link.
 5. **Writes the brief.** The model picks and words three actions from computed facts. Any action citing a missing fact or a number its facts don't contain is thrown out.
-6. **Answers questions.** "Ask Nazar" is a tool-using agent: it picks among five read-only tools, up to 6 steps, streams each call, and every figure in its answer must appear in a tool result.
+6. **Answers questions.** "Ask Ocularis" is a tool-using agent: it picks among five read-only tools, up to 6 steps, streams each call, and every figure in its answer must appear in a tool result.
 7. **Shows its work.** "Run now" streams each step with seconds and credits; the price table exports to CSV.
 
 ## How it uses Olostep
@@ -67,7 +67,7 @@ Olostep (Answers, Scrape, Search, Map), Next.js 16, React 19, Tailwind 4, TypeSc
 
 ## LinkedIn post
 
-I built Nazar for the Olostep "Agents at Work" hackathon: an AI agent that watches a brand's market overnight, writes a morning brief, and answers questions by picking its own tools.
+I built Ocularis for the Olostep "Agents at Work" hackathon: an AI agent that watches a brand's market overnight, writes a morning brief, and answers questions by picking its own tools.
 
 For Limelight, a Pakistani fashion label, it read about 2,000 products across 8 stores for 8 Olostep credits, found customer complaints on public review sites, and turned it all into three actions, each linked to the products and reviews behind it. Then I pointed it at ColourPop, a US makeup brand, and TALA, a UK activewear brand: new countries, currencies and categories, about 55 credits each.
 
@@ -82,7 +82,7 @@ Code: https://github.com/adilamjad00/Nazar
 
 ## X post
 
-Built Nazar for Olostep's Agents at Work hackathon: it watches any Shopify brand's rivals and customers overnight, writes 3 actions each morning, and answers questions with its own tools.
+Built Ocularis for Olostep's Agents at Work hackathon: it watches any Shopify brand's rivals and customers overnight, writes 3 actions each morning, and answers questions with its own tools.
 
 Pakistani fashion, US makeup and UK activewear in the demo. 8 stores, ~2,000 products, 8 credits. Every number computed in code and linked to its source.
 

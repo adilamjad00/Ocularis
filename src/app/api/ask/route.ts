@@ -23,7 +23,7 @@ export async function POST(request: Request) {
   const brand = await loadBrand(body.data.brand).catch(() => null);
   if (!brand) return Response.json({ error: "Unknown brand" }, { status: 404 });
   if (Date.now() < nextAllowed) {
-    return Response.json({ error: "Nazar is answering another question. Try again in a few seconds." }, { status: 429 });
+    return Response.json({ error: "Ocularis is answering another question. Try again in a few seconds." }, { status: 429 });
   }
   nextAllowed = Date.now() + 5_000;
 
@@ -43,7 +43,7 @@ export async function POST(request: Request) {
       } catch (error) {
         // Details stay in the server log; the page gets a plain message.
         console.error("ask failed", error);
-        send({ type: "error", message: "Nazar could not answer that. Try again or rephrase." });
+        send({ type: "error", message: "Ocularis could not answer that. Try again or rephrase." });
       } finally {
         controller.close();
       }
