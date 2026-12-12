@@ -1,0 +1,383 @@
+{
+  "generatedAt": "2026-12-12T11:39:30.198Z",
+  "snapshotAt": "2026-12-12T11:31:49.605Z",
+  "previousAt": null,
+  "brand": "limelight",
+  "model": "openai/gpt-oss-120b",
+  "actions": [
+    {
+      "title": "Trim 2‑Piece Discount",
+      "why": "Limelight’s 2‑piece median price is PKR 3,899 versus rivals’ PKR 10,925 (gap -64%). With a median discount of 40% across newest listings, the margin is being eroded while price advantage already exists. Reducing the discount protects profit and lets the low price be a selling point.",
+      "facts": [
+        {
+          "id": "f4",
+          "text": "2-piece: limelight median is PKR 3,899, the rivals' median is PKR 10,925 across 6 rivals' newest listings (gap -64%).",
+          "links": [
+            {
+              "label": "limelight: 2 Piece Lawn Suit- Embroidered (Pret), PKR 3,899",
+              "url": "https://www.limelight.pk/products/a2709st-xsl-299"
+            },
+            {
+              "label": "beechtree: 2 PIECE EMBROIDERED DORIA DOBBY SUIT (PRET), PKR 7,490",
+              "url": "https://beechtree.pk/products/bt2260001dp2037-multi"
+            },
+            {
+              "label": "sanasafinaz: Stitched Printed Crepe Shirt+ Shalwar, PKR 10,399",
+              "url": "https://sanasafinaz.com/products/stitched-printed-crepe-shirt-shalwar-fw26stp808p2t"
+            },
+            {
+              "label": "generation: Dusky Bloom Co-Ord Set, PKR 7,698",
+              "url": "https://generation.com.pk/products/w26w3042"
+            },
+            {
+              "label": "mariab: 2 Piece Embellished Bemberg Raw Silk Suit, PKR 14,990",
+              "url": "https://www.mariab.pk/products/sf-mc26-01-black"
+            },
+            {
+              "label": "nishatlinen: 2 Piece - Embroidered Suit - ST2STE-NAQ26WV1-15, PKR 11,990",
+              "url": "https://nishatlinen.com/products/st2ste-naq26wv1-15"
+            }
+          ]
+        },
+        {
+          "id": "f8",
+          "text": "limelight has 129 of 250 newest listings on sale, median discount 40%.",
+          "links": [
+            {
+              "label": "limelight: Grip Kurti-Embroidered (Pret), PKR 990",
+              "url": "https://www.limelight.pk/products/p8089tp-xsm-mtd"
+            },
+            {
+              "label": "limelight: Metallic Gold Earrings, PKR 270",
+              "url": "https://www.limelight.pk/products/i6615er-fre-gdn"
+            },
+            {
+              "label": "limelight: Heart Pompom Drop Earrings, PKR 240",
+              "url": "https://www.limelight.pk/products/i5508er-fre-spk"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Highlight Ultra‑Low Prices in Marketing",
+      "why": "The 3‑piece unstitched line sells at PKR 2,999 against rivals’ PKR 9,999 (gap -70%). Because limelight is already substantially cheaper, using the price gap in advertising will attract price‑sensitive shoppers without needing further discounts.",
+      "facts": [
+        {
+          "id": "f5",
+          "text": "3-piece unstitched: limelight median is PKR 2,999, the rivals' median is PKR 9,999 across 5 rivals' newest listings (gap -70%).",
+          "links": [
+            {
+              "label": "limelight: 3 Piece Slub Khaddar Paste Suit (Unstitched), PKR 2,999",
+              "url": "https://www.limelight.pk/products/u5461su-3pc-425"
+            },
+            {
+              "label": "beechtree: 3 PIECE EMBROIDERED KHADDAR SUIT-SAGE PASHIMINA (UNSTITCHED), PKR 4,893",
+              "url": "https://beechtree.pk/products/bt22602un004123-green"
+            },
+            {
+              "label": "sanasafinaz: Unstitched Embroidered 3 Piece Muzlin Suit, PKR 9,999",
+              "url": "https://sanasafinaz.com/products/unstitched-embroidered-3-piece-muzlin-suit-54"
+            },
+            {
+              "label": "mariab: 3 Piece Unstitched Embroidered Twill Linen Suit, PKR 12,290",
+              "url": "https://www.mariab.pk/products/mpt-3201-a"
+            },
+            {
+              "label": "nishatlinen: 3 Piece - Printed Embroidered Suit - 42503715, PKR 6,990",
+              "url": "https://nishatlinen.com/products/42503715"
+            },
+            {
+              "label": "crossstitch: INDIGO MUSE-3PC MARINA EMBROIDERED SUIT, PKR 11,950",
+              "url": "https://crossstitch.pk/products/indigo-muse-rts"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Replenish 2‑Piece Stock Immediately",
+      "why": "Only 13 2‑piece items are currently in stock (limelight), while a rival sold out 61 2‑pieces. Given the strong price advantage, a stock shortage could lose sales; prioritize production or reallocation to avoid out‑of‑stock situations.",
+      "facts": [
+        {
+          "id": "f4",
+          "text": "2-piece: limelight median is PKR 3,899, the rivals' median is PKR 10,925 across 6 rivals' newest listings (gap -64%).",
+          "links": [
+            {
+              "label": "limelight: 2 Piece Lawn Suit- Embroidered (Pret), PKR 3,899",
+              "url": "https://www.limelight.pk/products/a2709st-xsl-299"
+            },
+            {
+              "label": "beechtree: 2 PIECE EMBROIDERED DORIA DOBBY SUIT (PRET), PKR 7,490",
+              "url": "https://beechtree.pk/products/bt2260001dp2037-multi"
+            },
+            {
+              "label": "sanasafinaz: Stitched Printed Crepe Shirt+ Shalwar, PKR 10,399",
+              "url": "https://sanasafinaz.com/products/stitched-printed-crepe-shirt-shalwar-fw26stp808p2t"
+            },
+            {
+              "label": "generation: Dusky Bloom Co-Ord Set, PKR 7,698",
+              "url": "https://generation.com.pk/products/w26w3042"
+            },
+            {
+              "label": "mariab: 2 Piece Embellished Bemberg Raw Silk Suit, PKR 14,990",
+              "url": "https://www.mariab.pk/products/sf-mc26-01-black"
+            },
+            {
+              "label": "nishatlinen: 2 Piece - Embroidered Suit - ST2STE-NAQ26WV1-15, PKR 11,990",
+              "url": "https://nishatlinen.com/products/st2ste-naq26wv1-15"
+            }
+          ]
+        },
+        {
+          "id": "f10",
+          "text": "beechtree has 119 of 250 newest listings sold out, 61 of them 2-piece; among limelight's newest listings, 13 2-piece are in stock.",
+          "links": [
+            {
+              "label": "beechtree: 2 PIECE SOLID POPLIN VISCOSE SUIT (PRET), PKR 10,990",
+              "url": "https://beechtree.pk/products/bt2260001pr0205-beige"
+            },
+            {
+              "label": "beechtree: 2 PIECE EMBROIDERED TWO TONE MISSOURI SUIT (PRET), PKR 9,990",
+              "url": "https://beechtree.pk/products/bt1260002pr0110aa-shocking-pink"
+            },
+            {
+              "label": "beechtree: 2 PIECE EMBROIDERED TWO WAY SLUB SUIT (HIGH CASUAL), PKR 10,990",
+              "url": "https://beechtree.pk/products/bt1260006hc3045aa-hot-pink"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "position": [
+    {
+      "segment": "kurta/shirt",
+      "mine": 3499,
+      "market": 5870,
+      "gapPct": -40,
+      "rivals": [
+        {
+          "store": "beechtree",
+          "price": 4290
+        },
+        {
+          "store": "mariab",
+          "price": 1145
+        },
+        {
+          "store": "crossstitch",
+          "price": 7450
+        },
+        {
+          "store": "edenrobe",
+          "price": 9500
+        }
+      ]
+    },
+    {
+      "segment": "dupatta/shawl",
+      "mine": 1399,
+      "market": 3950,
+      "gapPct": -65,
+      "rivals": [
+        {
+          "store": "beechtree",
+          "price": 2490
+        },
+        {
+          "store": "nishatlinen",
+          "price": 27990
+        },
+        {
+          "store": "crossstitch",
+          "price": 3950
+        }
+      ]
+    },
+    {
+      "segment": "kids",
+      "mine": 3289,
+      "market": 7000,
+      "gapPct": -53,
+      "rivals": [
+        {
+          "store": "beechtree",
+          "price": 4499
+        },
+        {
+          "store": "mariab",
+          "price": 14990
+        },
+        {
+          "store": "edenrobe",
+          "price": 7000
+        }
+      ]
+    },
+    {
+      "segment": "2-piece",
+      "mine": 3899,
+      "market": 10925,
+      "gapPct": -64,
+      "rivals": [
+        {
+          "store": "beechtree",
+          "price": 7490
+        },
+        {
+          "store": "sanasafinaz",
+          "price": 10399
+        },
+        {
+          "store": "generation",
+          "price": 7848
+        },
+        {
+          "store": "mariab",
+          "price": 13990
+        },
+        {
+          "store": "nishatlinen",
+          "price": 11990
+        },
+        {
+          "store": "crossstitch",
+          "price": 11450
+        }
+      ]
+    },
+    {
+      "segment": "3-piece unstitched",
+      "mine": 2999,
+      "market": 9999,
+      "gapPct": -70,
+      "rivals": [
+        {
+          "store": "beechtree",
+          "price": 4893
+        },
+        {
+          "store": "sanasafinaz",
+          "price": 9999
+        },
+        {
+          "store": "mariab",
+          "price": 12290
+        },
+        {
+          "store": "nishatlinen",
+          "price": 6990
+        },
+        {
+          "store": "crossstitch",
+          "price": 11950
+        }
+      ]
+    },
+    {
+      "segment": "3-piece",
+      "mine": 6649.3,
+      "market": 16950,
+      "gapPct": -61,
+      "rivals": [
+        {
+          "store": "sanasafinaz",
+          "price": 14999
+        },
+        {
+          "store": "generation",
+          "price": 27949
+        },
+        {
+          "store": "mariab",
+          "price": 32990
+        },
+        {
+          "store": "nishatlinen",
+          "price": 15990
+        },
+        {
+          "store": "crossstitch",
+          "price": 16950
+        }
+      ]
+    },
+    {
+      "segment": "trousers",
+      "mine": 1499,
+      "market": 6045,
+      "gapPct": -75,
+      "rivals": [
+        {
+          "store": "beechtree",
+          "price": 8990
+        },
+        {
+          "store": "crossstitch",
+          "price": 3100
+        }
+      ]
+    }
+  ],
+  "stores": [
+    {
+      "name": "limelight",
+      "products": 250,
+      "onSale": 129,
+      "medianDiscountPct": 40,
+      "soldOut": 0
+    },
+    {
+      "name": "beechtree",
+      "products": 250,
+      "onSale": 38,
+      "medianDiscountPct": 30,
+      "soldOut": 119
+    },
+    {
+      "name": "sanasafinaz",
+      "products": 249,
+      "onSale": 49,
+      "medianDiscountPct": 50,
+      "soldOut": 47
+    },
+    {
+      "name": "generation",
+      "products": 250,
+      "onSale": 0,
+      "medianDiscountPct": null,
+      "soldOut": 2
+    },
+    {
+      "name": "mariab",
+      "products": 250,
+      "onSale": 7,
+      "medianDiscountPct": 25,
+      "soldOut": 10
+    },
+    {
+      "name": "nishatlinen",
+      "products": 250,
+      "onSale": 0,
+      "medianDiscountPct": null,
+      "soldOut": 1
+    },
+    {
+      "name": "crossstitch",
+      "products": 250,
+      "onSale": 46,
+      "medianDiscountPct": 25,
+      "soldOut": 36
+    },
+    {
+      "name": "edenrobe",
+      "products": 250,
+      "onSale": 121,
+      "medianDiscountPct": 40,
+      "soldOut": 139
+    }
+  ],
+  "scanCredits": 8,
+  "briefSeconds": 3.4
+}

@@ -1,0 +1,45 @@
+import { metered, olostep } from "./olostep";
+import { parseFeed } from "./catalog";
+import { SCRAPE_COUNTRY } from "./product";
+
+// Cache plain data only: SDK result objects carry the client, API key included.
+// Credit figures are Olostep's documented prices; only Search reports actual use.
+
+export async function mapSite(request: { url: string; topN: number; includeUrls?: string[] }) {
+  return metered("map", request, async () => {
+    const res = await olostep.maps.create(request);
+    const urls: string[] = [];
+    for await (const url of res.urls()) urls.push(url);
+    return { value: urls, credits: 1 };
+  });
+}
+
+// Returns the model's raw output. Validate it before use.
+export async function extractJson(url: string, schema: Record<string, unknown>, prompt: string) {
+  const request = { url, country: SCRAPE_COUNTRY, formats: ["json"], llmExtract: { schema, prompt } };
+  return metered("extract", request, async () => {
+    const res = await olostep.scrapes.create(request);
+    return { value: res.json_content ?? null, credits: 10 };
+  });
+}
+
+export async function answer(task: string, jsonFormat: Record<string, unknown>) {
+  const request = { task, jsonFormat };
+  return metered("answer", request, async () => {
+    const res = await olostep.answers.create(request);
+    return { value: { json: res.json_content ?? null, sources: res.sources }, credits: 20 };
+  });
+}
+
+// Shopify product feed: up to 250 products for one plain scrape, no model involved.
+// Cached per hour, so reruns are free and each new hour takes a fresh snapshot.
+export async function fetchFeed(origin: string) {
+  // country=PK asks Shopify for the Pakistani price. Without it Sana Safinaz added 15% for our location.
+  const url = `${origin}/products.json?limit=250&country=PK`;
+  return metered("feed", { url, hour: new Date().toISOString().slice(0, 13) }, async () => {
+    const res = await olostep.scrapes.create({ url, country: SCRAPE_COUNTRY, formats: ["text"] });
+    const items = parseFeed(res.text_content, origin);
+    if (!items.length) throw new Error(`No product feed at ${url}`);
+    return { value: items, credits: 1 };
+  });
+}

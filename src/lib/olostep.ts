@@ -12,13 +12,14 @@ export const olostep = new Olostep({
 
 const CACHE_DIR = path.join(process.cwd(), "data", "cache");
 
-export type Metered<T> = { value: T; credits: number; ms: number; cached: boolean };
+// credits is null when the API does not report it for that call.
+export type Metered<T> = { value: T; credits: number | null; ms: number; cached: boolean };
 
 // Disk cache keyed by call name and args. A repeat run costs zero credits.
 export async function metered<T>(
   name: string,
   args: unknown,
-  run: () => Promise<{ value: T; credits: number }>,
+  run: () => Promise<{ value: T; credits: number | null }>,
 ): Promise<Metered<T>> {
   const key = createHash("sha1").update(name + JSON.stringify(args)).digest("hex");
   const file = path.join(CACHE_DIR, `${name}-${key}.json`);

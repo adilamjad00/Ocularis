@@ -1,0 +1,121 @@
+import { z } from "zod";
+import { parseJson } from "./product";
+
+export type Item = {
+  id: number;
+  title: string;
+  url: string;
+  segment: string;
+  price: number; // what a shopper pays now
+  was: number | null; // pre-discount price, null when not on sale
+  available: boolean;
+};
+
+export type Store = { name: string; url: string; items: Item[] };
+
+const Feed = z.object({
+  products: z.array(
+    z.object({
+      id: z.number(),
+      title: z.string(),
+      handle: z.string(),
+      product_type: z.string().default(""),
+      tags: z.array(z.string()).default([]),
+      variants: z.array(
+        z.object({ price: z.coerce.number(), compare_at_price: z.coerce.number().nullish(), available: z.boolean() }),
+      ),
+    }),
+  ),
+});
+
+// Rough, comparable buckets across brands, read from the title, type and tags.
+export function segmentOf(text: string): string {
+  const t = text.toLowerCase();
+  if (/\b(girls?|boys?|kids|junior|infants?)\b/.test(t)) return "kids";
+  const pieces = t.match(/\b([123])\s*-?\s*(piece|pc)\b/)?.[1];
+  const kind = pieces
+    ? `${pieces}-piece`
+    : /\b(kurta|kurti|shirt)\b/.test(t)
+      ? "kurta/shirt"
+      : /\b(trousers?|pants)\b/.test(t)
+        ? "trousers"
+        : /\b(dupatta|shawl|scarf|stole)\b/.test(t)
+          ? "dupatta/shawl"
+          : "other";
+  return /\bunstitched\b/.test(t) && kind !== "other" ? `${kind} unstitched` : kind;
+}
+
+// A Shopify /products.json body. Returns [] when the text is not a product feed.
+export function parseFeed(raw: unknown, origin: string): Item[] {
+  // Olostep's text output hard-wraps long lines, leaving raw line breaks inside JSON strings.
+  const feed = Feed.safeParse(parseJson(typeof raw === "string" ? raw.replace(/[\r\n]+/g, " ") : raw));
+  if (!feed.success) return [];
+  return feed.data.products.flatMap((p) => {
+    const priced = p.variants.filter((v) => v.price > 0);
+    if (!priced.length) return [];
+    const cheapest = priced.reduce((a, b) => (b.price < a.price ? b : a));
+    const was = cheapest.compare_at_price ?? 0;
+    return {
+      id: p.id,
+      title: p.title,
+      url: `${origin}/products/${p.handle}`,
+      segment: segmentOf([p.title, p.product_type, ...p.tags].join(" ")),
+      price: cheapest.price,
+      was: was > cheapest.price ? was : null,
+      available: priced.some((v) => v.available),
+    };
+  });
+}
+
+export function median(values: number[]): number | null {
+  if (!values.length) return null;
+  const s = [...values].sort((a, b) => a - b);
+  const mid = Math.floor(s.length / 2);
+  return s.length % 2 ? s[mid]! : Math.round((s[mid - 1]! + s[mid]!) / 2);
+}
+
+export function summarize(items: Item[]) {
+  const onSale = items.filter((i) => i.was !== null);
+  return {
+    products: items.length,
+    onSale: onSale.length,
+    medianDiscountPct: median(onSale.map((i) => Math.round((1 - i.price / i.was!) * 100))),
+    soldOut: items.filter((i) => !i.available).length,
+  };
+}
+
+// Median in-stock price per segment, own brand against the rivals' middle.
+export function pricePosition(own: Store, rivals: Store[], minItems = 5) {
+  const medianIn = (s: Store, segment: string) => {
+    const prices = s.items.filter((i) => i.available && i.segment === segment).map((i) => i.price);
+    return prices.length >= minItems ? median(prices) : null;
+  };
+  return [...new Set(own.items.map((i) => i.segment))].flatMap((segment) => {
+    const mine = segment === "other" ? null : medianIn(own, segment);
+    if (mine === null) return [];
+    const theirs = rivals.flatMap((r) => {
+      const price = medianIn(r, segment);
+      return price === null ? [] : [{ store: r.name, price }];
+    });
+    const market = median(theirs.map((t) => t.price));
+    if (market === null) return [];
+    return { segment, mine, market, gapPct: Math.round((mine / market - 1) * 100), rivals: theirs };
+  });
+}
+
+export type Change = { kind: "new" | "price_down" | "price_up" | "sold_out" | "restocked"; item: Item; from?: number };
+
+// The feed holds only the newest products, so a missing item is not reported as removed.
+export function diff(before: Item[], after: Item[]): Change[] {
+  const old = new Map(before.map((i) => [i.id, i]));
+  return after.flatMap((item): Change[] => {
+    const prev = old.get(item.id);
+    if (!prev) return [{ kind: "new", item }];
+    const changes: Change[] = [];
+    if (item.price !== prev.price) {
+      changes.push({ kind: item.price < prev.price ? "price_down" : "price_up", item, from: prev.price });
+    }
+    if (item.available !== prev.available) changes.push({ kind: item.available ? "restocked" : "sold_out", item });
+    return changes;
+  });
+}

@@ -2,14 +2,21 @@
   "name": "nazar",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "first-call": "tsx --env-file=.env scripts/first-call.ts"
+    "first-call": "tsx --env-file=.env scripts/first-call.ts",
+    "gate": "tsx --env-file=.env scripts/gate.ts",
+    "scout": "tsx --env-file=.env scripts/scout.ts",
+    "scan": "tsx --env-file=.env scripts/scan.ts",
+    "brief": "tsx --env-file=.env scripts/brief.ts",
+    "test": "tsx --test src/**/*.test.ts"
   },
   "dependencies": {
+    "@ai-sdk/groq": "^4.0.95",
     "@olostep/ai-sdk": "^0.1.2",
     "ai": "^7.1.5",
     "next": "^16.5.1",
